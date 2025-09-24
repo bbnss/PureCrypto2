@@ -41,7 +41,11 @@ Other free apps can be great, but sometimes they hit API limits or throttle the 
 
 ## Download
 
-You can download the APK from the repository Releases or get it on Google Play: https://play.google.com/store/apps/details?id=com.bbnss.purecrypto2
+You can download the APK from the repository Releases or get it on Google Play: 
+
+<a href="https://play.google.com/store/apps/details?id=com.bbnss.purecrypto2">
+  <img src="https://play.google.com/intl/en_us/badges/static/images/badges/it_badge_web_generic.png" alt="Get it on Google Play" width="180"/>
+</a>
 
 ---
 
