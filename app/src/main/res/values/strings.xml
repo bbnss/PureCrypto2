@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">PureCrypto2</string>
+    <string name="app_name" translatable="false">Specula</string>
     <string name="crypto_symbol">Symbol</string>
     <string name="crypto_rank">Rank</string>
     <string name="crypto_price">Price</string>

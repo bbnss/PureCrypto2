@@ -28,6 +28,6 @@ abstract class AppDatabase : RoomDatabase() {
 
     companion object {
         fun create(context: Context): AppDatabase =
-            Room.databaseBuilder(context.applicationContext, AppDatabase::class.java, "purecrypto.db").build()
+            Room.databaseBuilder(context.applicationContext, AppDatabase::class.java, "specula.db").build()
     }
 }

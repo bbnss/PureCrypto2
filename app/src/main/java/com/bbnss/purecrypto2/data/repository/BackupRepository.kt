@@ -22,7 +22,7 @@ data class BackupFile(
     val alerts: List<BackupAlert> = emptyList(),
 ) {
     companion object {
-        const val FORMAT = "purecrypto-backup"
+        const val FORMAT = "specula-backup"
     }
 }
 

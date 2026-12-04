@@ -19,7 +19,7 @@ from pathlib import Path
 
 TOP = 1000
 OUT = Path(__file__).resolve().parents[1] / "app/src/main/assets/coin_ids.json"
-UA = "PureCrypto2-tools/1.0"
+UA = "Specula-tools/1.0"
 
 
 def get(url):

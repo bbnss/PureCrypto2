@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Only the window/splash look: everything else is drawn by Compose (Material 3). -->
-    <style name="Theme.PureCrypto2" parent="android:Theme.Material.Light.NoActionBar">
+    <style name="Theme.Specula" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/window_background</item>
     </style>
 </resources>

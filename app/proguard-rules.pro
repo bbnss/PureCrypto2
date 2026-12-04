@@ -1,4 +1,4 @@
-# PureCrypto2 R8 rules.
+# Specula R8 rules.
 # Libraries in use (kotlinx.serialization, OkHttp, Room, WorkManager, Glance, Coil, Navigation)
 # ship their own consumer rules, so only project-specific rules belong here.
 

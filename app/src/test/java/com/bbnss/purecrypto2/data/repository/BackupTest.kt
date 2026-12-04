@@ -28,8 +28,8 @@ class BackupTest {
     @Test
     fun rejectsForeignOrCorruptFiles() {
         for (json in listOf("{}", "not json", """{"format":"other","exportedAt":1}""",
-            """{"format":"purecrypto-backup","exportedAt":1,"version":99}""",
-            """{"format":"purecrypto-backup","exportedAt":1,"transactions":[{"coinId":"b","symbol":"B","name":"B","type":"BUY","quantity":-1,"currency":"EUR","timestamp":1}]}""")) {
+            """{"format":"specula-backup","exportedAt":1,"version":99}""",
+            """{"format":"specula-backup","exportedAt":1,"transactions":[{"coinId":"b","symbol":"B","name":"B","type":"BUY","quantity":-1,"currency":"EUR","timestamp":1}]}""")) {
             try {
                 repo.parse(json)
                 fail("accepted: $json")

@@ -46,7 +46,7 @@ class AppContainer(context: Context) {
         .cache(Cache(File(appContext.cacheDir, "http"), 20L * 1024 * 1024))
         // Generic client name: no device or user details are sent.
         .addInterceptor { chain ->
-            chain.proceed(chain.request().newBuilder().header("User-Agent", "PureCrypto2/${BuildConfig.VERSION_NAME} (Android)").build())
+            chain.proceed(chain.request().newBuilder().header("User-Agent", "Specula/${BuildConfig.VERSION_NAME} (Android)").build())
         }
         .build()
 

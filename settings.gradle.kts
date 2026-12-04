@@ -13,6 +13,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "PureCrypto2"
+rootProject.name = "Specula"
 include(":app")
  

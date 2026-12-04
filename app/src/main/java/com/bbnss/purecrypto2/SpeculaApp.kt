@@ -10,7 +10,7 @@ import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import coil3.request.crossfade
 import com.bbnss.purecrypto2.di.AppContainer
 
-class PureCryptoApp : Application(), SingletonImageLoader.Factory {
+class SpeculaApp : Application(), SingletonImageLoader.Factory {
 
     lateinit var container: AppContainer
         private set
