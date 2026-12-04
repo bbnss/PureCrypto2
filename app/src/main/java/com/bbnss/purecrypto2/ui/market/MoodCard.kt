@@ -1,0 +1,213 @@
+package com.bbnss.purecrypto2.ui.market
+
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import com.bbnss.purecrypto2.R
+import com.bbnss.purecrypto2.core.format.Formatters
+import com.bbnss.purecrypto2.data.repository.MarketMood
+import com.bbnss.purecrypto2.domain.model.FearGreedLevel
+import com.bbnss.purecrypto2.ui.common.ChangeText
+import com.bbnss.purecrypto2.ui.common.currentLocale
+import com.bbnss.purecrypto2.ui.icons.AppIcons
+import com.bbnss.purecrypto2.ui.theme.tabular
+import kotlin.math.cos
+import kotlin.math.sin
+
+@Composable
+fun fearGreedLabel(level: FearGreedLevel): String = stringResource(
+    when (level) {
+        FearGreedLevel.EXTREME_FEAR -> R.string.fng_extreme_fear
+        FearGreedLevel.FEAR -> R.string.fng_fear
+        FearGreedLevel.NEUTRAL -> R.string.fng_neutral
+        FearGreedLevel.GREED -> R.string.fng_greed
+        FearGreedLevel.EXTREME_GREED -> R.string.fng_extreme_greed
+    },
+)
+
+private val GaugeColors = listOf(Color(0xFFD93025), Color(0xFFF29900), Color(0xFFFBBC04), Color(0xFF9CCC65), Color(0xFF1E8E3E))
+
+@Composable
+fun MoodCard(mood: MarketMood, expanded: Boolean, onToggle: () -> Unit, modifier: Modifier = Modifier) {
+    val locale = currentLocale()
+    val fng = mood.fearGreed
+    val global = mood.global
+    Card(
+        modifier = modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+    ) {
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .clickable(onClick = onToggle)
+                .padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = if (expanded) 4.dp else 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(stringResource(R.string.mood_title), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+            if (!expanded) {
+                // Collapsed: the essentials on one line.
+                val summary = listOfNotNull(
+                    fng?.let { "${fearGreedLabel(it.level)} ${it.value}" },
+                    global?.totalMarketCap?.let { stringResource(R.string.mood_cap_short, Formatters.compact(it, global.currency, locale)) },
+                ).joinToString(" · ")
+                Text(summary, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+            }
+            Icon(
+                if (expanded) AppIcons.ExpandLess else AppIcons.ExpandMore,
+                contentDescription = stringResource(if (expanded) R.string.a11y_collapse else R.string.a11y_expand),
+                modifier = Modifier.padding(start = 4.dp),
+            )
+        }
+        AnimatedVisibility(expanded) {
+            Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.width(124.dp)) {
+                        if (fng != null) {
+                            FearGreedGauge(fng.value, Modifier.size(width = 104.dp, height = 56.dp))
+                            Text(
+                                fng.value.toString(),
+                                style = MaterialTheme.typography.titleLarge.tabular(),
+                                fontWeight = FontWeight.Bold,
+                            )
+                            Text(
+                                fearGreedLabel(fng.level),
+                                style = MaterialTheme.typography.labelMedium,
+                                textAlign = TextAlign.Center,
+                            )
+                            fng.history.getOrNull(1)?.let { yesterday ->
+                                Text(
+                                    stringResource(R.string.fng_yesterday, yesterday),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                        } else {
+                            Text(Formatters.PLACEHOLDER, style = MaterialTheme.typography.headlineSmall)
+                        }
+                    }
+                    Spacer(Modifier.width(12.dp))
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.weight(1f)) {
+                        MoodStat(stringResource(R.string.mood_market_cap)) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text(
+                                    Formatters.compact(global?.totalMarketCap, global?.currency, locale),
+                                    style = MaterialTheme.typography.bodyMedium.tabular(),
+                                    fontWeight = FontWeight.Medium,
+                                )
+                                if (global?.marketCapChange24h != null) {
+                                    Spacer(Modifier.width(6.dp))
+                                    ChangeText(global.marketCapChange24h, style = MaterialTheme.typography.bodySmall)
+                                }
+                            }
+                        }
+                        MoodStat(stringResource(R.string.mood_volume)) {
+                            Text(
+                                Formatters.compact(global?.totalVolume24h, global?.currency, locale),
+                                style = MaterialTheme.typography.bodyMedium.tabular(),
+                                fontWeight = FontWeight.Medium,
+                            )
+                        }
+                        MoodStat(stringResource(R.string.mood_btc_dominance)) {
+                            Text(
+                                global?.btcDominance?.let { Formatters.plain(it, 1, locale) + "%" } ?: Formatters.PLACEHOLDER,
+                                style = MaterialTheme.typography.bodyMedium.tabular(),
+                                fontWeight = FontWeight.Medium,
+                            )
+                        }
+                        MoodStat(stringResource(R.string.mood_btc_fees)) {
+                            Text(
+                                mood.fees?.let { stringResource(R.string.mood_fees_value, it.fastest, it.halfHour, it.hour) }
+                                    ?: Formatters.PLACEHOLDER,
+                                style = MaterialTheme.typography.bodyMedium.tabular(),
+                                fontWeight = FontWeight.Medium,
+                            )
+                        }
+                    }
+                }
+                val sources = listOfNotNull(
+                    mood.fearGreedSource?.let { stringResource(R.string.mood_source_fng, it) },
+                    global?.let { stringResource(R.string.mood_source_global, it.source.displayName) },
+                    mood.fees?.let { stringResource(R.string.mood_source_fees) },
+                ).joinToString(" · ")
+                if (sources.isNotEmpty()) {
+                    Spacer(Modifier.height(8.dp))
+                    Text(sources, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun MoodStat(label: String, value: @Composable () -> Unit) {
+    Column {
+        Text(label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        value()
+    }
+}
+
+/** Semicircular gauge 0..100 split into the five standard bands, with a needle. */
+@Composable
+fun FearGreedGauge(value: Int, modifier: Modifier = Modifier) {
+    val needle = MaterialTheme.colorScheme.onSurface
+    val description = stringResource(R.string.a11y_fng, value, fearGreedLabel(FearGreedLevel.fromValue(value)))
+    Box(modifier.semantics { contentDescription = description }, contentAlignment = Alignment.BottomCenter) {
+        Canvas(Modifier.matchParentSize()) {
+            val stroke = size.height * 0.2f
+            val diameter = minOf(size.width, size.height * 2) - stroke
+            val topLeft = Offset((size.width - diameter) / 2, size.height - diameter / 2 - stroke / 2)
+            val bands = listOf(0 to 25, 25 to 45, 45 to 56, 56 to 76, 76 to 100)
+            bands.forEachIndexed { i, (from, to) ->
+                drawArc(
+                    color = GaugeColors[i],
+                    startAngle = 180f + from * 1.8f + 1f,
+                    sweepAngle = (to - from) * 1.8f - 2f,
+                    useCenter = false,
+                    topLeft = topLeft,
+                    size = Size(diameter, diameter),
+                    style = Stroke(width = stroke, cap = StrokeCap.Butt),
+                )
+            }
+            val angle = Math.toRadians(180.0 + value.coerceIn(0, 100) * 1.8)
+            val center = Offset(size.width / 2, size.height - stroke / 2)
+            val length = diameter / 2 - stroke * 0.2f
+            drawLine(
+                needle,
+                center,
+                Offset(center.x + (length * cos(angle)).toFloat(), center.y + (length * sin(angle)).toFloat()),
+                strokeWidth = stroke * 0.25f,
+                cap = StrokeCap.Round,
+            )
+            drawCircle(needle, radius = stroke * 0.3f, center = center)
+        }
+    }
+}

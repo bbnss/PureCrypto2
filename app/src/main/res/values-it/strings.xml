@@ -1,16 +1,179 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="crypto_symbol">Simbolo</string>
-    <string name="crypto_rank">Rank</string>
-    <string name="crypto_price">Prezzo</string>
-    <string name="crypto_market_cap">Capitalizzazione</string>
-    <string name="crypto_volume_24h">Volume 24h</string>
-    <string name="crypto_circulating_supply">Supply in circolazione</string>
-    <string name="crypto_total_supply">Supply totale</string>
-    <string name="crypto_max_supply">Supply massimo</string>
-    <string name="crypto_change_1h">Variazione 1h</string>
-    <string name="crypto_change_24h">Variazione 24h</string>
-    <string name="crypto_change_7d">Variazione 7d</string>
-    <string name="close_button">Chiudi</string>
-    <string name="not_available">N/A</string>
+    <!-- Navigazione -->
+    <string name="nav_market">Mercato</string>
+    <string name="nav_portfolio">Portfolio</string>
+    <string name="nav_alerts">Avvisi</string>
+    <string name="nav_settings">Impostazioni</string>
+    <string name="coming_soon">In arrivo</string>
+
+    <!-- Azioni comuni -->
+    <string name="action_retry">Riprova</string>
+    <string name="action_details">Dettagli</string>
+    <string name="action_cancel">Annulla</string>
+    <string name="action_save">Salva</string>
+    <string name="action_remove">Rimuovi</string>
+    <string name="action_refresh_now">Aggiorna ora</string>
+    <string name="action_manage_sources">Gestisci fonti</string>
+    <string name="time_just_now">adesso</string>
+
+    <!-- Mercato -->
+    <string name="search_hint">Cerca crypto</string>
+    <string name="search_other_results">Altri risultati</string>
+    <string name="search_no_results">Nessuna crypto trovata.</string>
+    <string name="filter_all">Tutte</string>
+    <string name="filter_favorites">Preferiti</string>
+    <string name="favorites_empty">Nessun preferito. Tieni premuta una crypto o tocca la stella nella sua pagina.</string>
+    <string name="favorite_added">%1$s aggiunta ai preferiti</string>
+    <string name="favorite_removed">%1$s rimossa dai preferiti</string>
+    <plurals name="market_count">
+        <item quantity="one">%d crypto</item>
+        <item quantity="many">%d crypto</item>
+        <item quantity="other">%d crypto</item>
+    </plurals>
+    <string name="market_loading">Caricamento prezzi…</string>
+    <string name="market_no_data">Ancora nessun prezzo e nessuna fonte raggiungibile. Controlla la connessione.</string>
+    <string name="sort_rank">Capitalizzazione</string>
+    <string name="sort_1h">Variazione 1h</string>
+    <string name="sort_24h">Variazione 24h</string>
+    <string name="sort_7d">Variazione 7g</string>
+    <string name="sort_name">Nome</string>
+    <string name="currency_btc">BTC · Bitcoin</string>
+    <string name="currency_sats">sats · Satoshi</string>
+
+    <!-- Stato dei dati -->
+    <string name="status_loading">Caricamento…</string>
+    <string name="status_no_connection">Nessuna connessione</string>
+    <string name="status_source_age">%1$s · %2$s</string>
+    <string name="status_offline_age">Offline · %1$s</string>
+    <string name="banner_offline">Nessuna fonte raggiungibile. Prezzi di %1$s.</string>
+    <string name="banner_stale">Prezzi non aggiornati (%1$s).</string>
+    <string name="banner_divergence">%1$s e %2$s differiscono del %3$s. I prezzi potrebbero essere imprecisi.</string>
+    <string name="banner_partial">Aggiornate solo le crypto principali (%1$s); le altre mostrano l\'ultimo prezzo noto.</string>
+    <string name="status_title">Stato dei dati</string>
+    <string name="status_current_source">Fonte</string>
+    <string name="status_none">Ancora nessuna</string>
+    <string name="status_data_time">Prezzi aggiornati</string>
+    <string name="status_downloaded">Scaricati</string>
+    <string name="status_crosscheck">Controllo incrociato</string>
+    <string name="status_crosscheck_ok">Le fonti concordano · %1$s</string>
+    <string name="status_crosscheck_diff">Differenza del %1$s con %2$s</string>
+    <string name="status_crosscheck_none">Non ancora eseguito</string>
+    <string name="status_explainer">Specula usa più fonti gratuite. Se una non risponde, smette di aggiornarsi o non concorda con un exchange indipendente, passa alla successiva.</string>
+    <string name="status_sources">Fonti</string>
+    <string name="provider_ok">Funziona · %1$s</string>
+    <string name="provider_paused">In pausa fino alle %1$s · %2$s</string>
+    <string name="provider_error">Errore: %1$s</string>
+    <string name="provider_disabled">Disattivata</string>
+    <string name="provider_standby">In attesa</string>
+
+    <!-- Umore del mercato -->
+    <string name="mood_title">Umore del mercato</string>
+    <string name="mood_cap_short">Cap %1$s</string>
+    <string name="mood_market_cap">Capitalizzazione totale</string>
+    <string name="mood_volume">Volume 24h</string>
+    <string name="mood_btc_dominance">Dominanza BTC</string>
+    <string name="mood_btc_fees">Commissioni BTC (veloce · 30m · 1h)</string>
+    <string name="mood_fees_value">%1$d · %2$d · %3$d sat/vB</string>
+    <string name="mood_source_fng">Fear &amp; Greed: %1$s</string>
+    <string name="mood_source_global">Mercato: %1$s</string>
+    <string name="mood_source_fees">Commissioni: mempool.space</string>
+    <string name="fng_extreme_fear">Paura estrema</string>
+    <string name="fng_fear">Paura</string>
+    <string name="fng_neutral">Neutrale</string>
+    <string name="fng_greed">Avidità</string>
+    <string name="fng_extreme_greed">Avidità estrema</string>
+    <string name="fng_yesterday">Ieri %1$d</string>
+
+    <!-- Dettaglio -->
+    <string name="range_day">24h</string>
+    <string name="range_week">7g</string>
+    <string name="range_month">30g</string>
+    <string name="range_year">1a</string>
+    <string name="chart_source">Grafico: %1$s</string>
+    <string name="chart_outdated">Grafico di %1$s, %2$s (fonti non disponibili)</string>
+    <string name="chart_unavailable">Grafico non disponibile</string>
+    <string name="detail_source">Prezzo da %1$s · %2$s</string>
+    <string name="detail_no_quote">Al momento non c\'è un prezzo per questa crypto.</string>
+    <string name="stat_market_cap">Capitalizzazione</string>
+    <string name="stat_volume">Volume 24h</string>
+    <string name="stat_high_24h">Massimo 24h</string>
+    <string name="stat_low_24h">Minimo 24h</string>
+    <string name="stat_change_1h">1h</string>
+    <string name="stat_change_24h">24h</string>
+    <string name="stat_change_7d">7g</string>
+    <string name="stat_ath">Massimo storico</string>
+    <string name="stat_from_ath">Dal massimo</string>
+    <string name="stat_circulating">In circolazione</string>
+    <string name="stat_max_supply">Offerta massima</string>
+    <string name="stat_unlimited">Nessun limite</string>
+
+    <!-- Impostazioni -->
+    <string name="settings_section_data">Dati</string>
+    <string name="settings_section_look">Aspetto</string>
+    <string name="settings_section_info">Informazioni</string>
+    <string name="settings_currency">Valuta</string>
+    <string name="settings_refresh">Aggiornamento automatico</string>
+    <string name="refresh_every_min">Ogni %1$d min con l\'app aperta</string>
+    <string name="settings_sources">Fonti dati</string>
+    <string name="settings_sources_summary">Ordine, stato e chiave API facoltativa</string>
+    <string name="settings_theme">Tema</string>
+    <string name="theme_system">Predefinito di sistema</string>
+    <string name="theme_light">Chiaro</string>
+    <string name="theme_dark">Scuro</string>
+    <string name="settings_dynamic_color">Colori dinamici</string>
+    <string name="settings_dynamic_color_summary">Usa i colori dello sfondo (Material You)</string>
+    <string name="settings_show_mood">Scheda umore del mercato</string>
+    <string name="settings_show_mood_summary">Fear &amp; Greed, capitalizzazione, dominanza e commissioni, espansa</string>
+    <string name="sources_intro">Le fonti vengono provate in questo ordine. Specula cambia fonte da solo quando una non risponde, invia dati fermi o non concorda con un exchange indipendente.</string>
+    <string name="provider_desc_coingecko">Mercato completo, grafici e ricerca. Fonte principale.</string>
+    <string name="provider_desc_coinpaprika">Mercato completo e dati globali, senza chiave.</string>
+    <string name="provider_desc_cmc">Mercato completo tramite l\'accesso pubblico, con limiti stretti.</string>
+    <string name="provider_desc_kraken">Prezzi di exchange delle crypto principali: ultima risorsa e controllo indipendente.</string>
+    <string name="sources_key_title">Chiave API CoinGecko (facoltativa)</string>
+    <string name="sources_key_explainer">Una chiave Demo gratuita alza i limiti di CoinGecko. Resta solo su questo telefono, è esclusa dai backup cloud e viene inviata solo a CoinGecko.</string>
+    <string name="sources_key_label">Chiave API Demo</string>
+    <string name="sources_key_get">Ottieni una chiave gratuita</string>
+
+    <!-- Info -->
+    <string name="about_title">Info su %1$s</string>
+    <string name="about_summary">Versione, licenza, privacy e fonti dei dati</string>
+    <string name="about_version">Versione %1$s</string>
+    <string name="about_tagline">Prezzi crypto da più fonti, verificati tra loro. Libera e open source, senza pubblicità né tracciamento.</string>
+    <string name="about_privacy_short">Nessun account e nessuna statistica d\'uso. Preferiti, portfolio e avvisi restano su questo telefono.</string>
+    <string name="about_project">Progetto</string>
+    <string name="about_source">Codice sorgente</string>
+    <string name="about_issues">Segnala un problema</string>
+    <string name="about_issues_summary">Segnalazioni su GitHub</string>
+    <string name="about_license">Licenza</string>
+    <string name="about_privacy">Informativa sulla privacy</string>
+    <string name="about_privacy_summary">A cosa si collega l\'app e perché</string>
+    <string name="about_data">Dati forniti da</string>
+    <string name="credit_prices">Prezzi, dati di mercato e grafici</string>
+    <string name="credit_kraken">Prezzi di exchange, grafici e controllo incrociato</string>
+    <string name="credit_fng">Indice Crypto Fear &amp; Greed</string>
+    <string name="credit_fees">Commissioni della rete Bitcoin</string>
+    <string name="about_disclaimer">Solo a scopo informativo, non è una consulenza finanziaria. I prezzi possono essere in ritardo o imprecisi.</string>
+    <string name="about_libraries">Librerie open source</string>
+
+    <!-- Accessibilità -->
+    <string name="a11y_back">Indietro</string>
+    <string name="a11y_search">Cerca</string>
+    <string name="a11y_close_search">Chiudi ricerca</string>
+    <string name="a11y_clear">Cancella</string>
+    <string name="a11y_expand">Espandi</string>
+    <string name="a11y_collapse">Comprimi</string>
+    <string name="a11y_favorite">Aggiungi ai preferiti</string>
+    <string name="a11y_unfavorite">Rimuovi dai preferiti</string>
+    <string name="a11y_is_favorite">Preferito</string>
+    <string name="a11y_change_up">in rialzo del %1$s</string>
+    <string name="a11y_change_down">in ribasso del %1$s</string>
+    <string name="a11y_change_flat">invariato</string>
+    <string name="a11y_change_unknown">variazione non disponibile</string>
+    <string name="a11y_fng">Indice Fear and Greed %1$d, %2$s</string>
+    <string name="a11y_chart">Grafico del prezzo %1$s: minimo %2$s, massimo %3$s, variazione %4$s</string>
+    <string name="a11y_move_up">Sposta %1$s in alto</string>
+    <string name="a11y_move_down">Sposta %1$s in basso</string>
+    <string name="a11y_show_key">Mostra chiave</string>
+    <string name="a11y_hide_key">Nascondi chiave</string>
 </resources>

@@ -12,6 +12,7 @@ import com.bbnss.purecrypto2.data.repository.ProviderPolicy
 import com.bbnss.purecrypto2.domain.model.ProviderId
 import com.bbnss.purecrypto2.domain.model.QuoteCurrency
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -61,8 +62,12 @@ data class AppSettings(
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
 
+/** Kept apart from the other settings so Android cloud backup can exclude it (see xml/backup_rules). */
+private val Context.secretStore: DataStore<Preferences> by preferencesDataStore(name = "secrets")
+
 class SettingsRepository(context: Context) {
     private val store = context.applicationContext.dataStore
+    private val secrets = context.applicationContext.secretStore
 
     private object Keys {
         val currency = stringPreferencesKey("currency")
@@ -81,11 +86,13 @@ class SettingsRepository(context: Context) {
         val briefingMinutes = intPreferencesKey("briefing_minutes")
     }
 
-    val settings: Flow<AppSettings> = store.data.map { it.toSettings() }.distinctUntilChanged()
+    val settings: Flow<AppSettings> = combine(store.data, secrets.data) { prefs, secret ->
+        prefs.toSettings(coinGeckoApiKey = secret[Keys.coinGeckoKey] ?: "")
+    }.distinctUntilChanged()
 
     suspend fun current(): AppSettings = settings.first()
 
-    private fun Preferences.toSettings(): AppSettings {
+    private fun Preferences.toSettings(coinGeckoApiKey: String): AppSettings {
         val defaults = AppSettings()
         val order = this[Keys.providerOrder]?.split(',')?.mapNotNull { ProviderId.fromName(it) }
             ?.let { (it + ProviderId.entries).distinct() } ?: defaults.providerOrder
@@ -98,7 +105,7 @@ class SettingsRepository(context: Context) {
             providerOrder = order,
             disabledProviders = this[Keys.disabledProviders]?.split(',')?.mapNotNull { ProviderId.fromName(it) }?.toSet()
                 ?: defaults.disabledProviders,
-            coinGeckoApiKey = this[Keys.coinGeckoKey] ?: "",
+            coinGeckoApiKey = coinGeckoApiKey,
             hideAmounts = this[Keys.hideAmounts] ?: defaults.hideAmounts,
             sortField = this[Keys.sortField]?.let { v -> SortField.entries.firstOrNull { it.name == v } } ?: defaults.sortField,
             sortAscending = this[Keys.sortAscending] ?: defaults.sortAscending,
@@ -120,7 +127,7 @@ class SettingsRepository(context: Context) {
         // Never allow disabling every source.
         if (updated.size < ProviderId.entries.size) prefs[Keys.disabledProviders] = updated.joinToString(",") { it.name }
     }
-    suspend fun setCoinGeckoApiKey(value: String) = store.edit { it[Keys.coinGeckoKey] = value.trim() }
+    suspend fun setCoinGeckoApiKey(value: String) = secrets.edit { it[Keys.coinGeckoKey] = value.trim() }
     suspend fun setHideAmounts(value: Boolean) = store.edit { it[Keys.hideAmounts] = value }
     suspend fun setSort(field: SortField, ascending: Boolean) = store.edit {
         it[Keys.sortField] = field.name

@@ -1,17 +1,188 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">Specula</string>
-    <string name="crypto_symbol">Symbol</string>
-    <string name="crypto_rank">Rank</string>
-    <string name="crypto_price">Price</string>
-    <string name="crypto_market_cap">Market Cap</string>
-    <string name="crypto_volume_24h">Volume 24h</string>
-    <string name="crypto_circulating_supply">Circulating Supply</string>
-    <string name="crypto_total_supply">Total Supply</string>
-    <string name="crypto_max_supply">Max Supply</string>
-    <string name="crypto_change_1h">Change 1h</string>
-    <string name="crypto_change_24h">Change 24h</string>
-    <string name="crypto_change_7d">Change 7d</string>
-    <string name="close_button">Close</string>
-    <string name="not_available">N/A</string>
+
+    <!-- Navigation -->
+    <string name="nav_market">Market</string>
+    <string name="nav_portfolio">Portfolio</string>
+    <string name="nav_alerts">Alerts</string>
+    <string name="nav_settings">Settings</string>
+    <string name="coming_soon">Coming soon</string>
+
+    <!-- Common actions -->
+    <string name="action_retry">Retry</string>
+    <string name="action_details">Details</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save</string>
+    <string name="action_remove">Remove</string>
+    <string name="action_refresh_now">Refresh now</string>
+    <string name="action_manage_sources">Manage sources</string>
+    <string name="time_just_now">just now</string>
+
+    <!-- Market -->
+    <string name="search_hint">Search coins</string>
+    <string name="search_other_results">More results</string>
+    <string name="search_no_results">No coins found.</string>
+    <string name="filter_all">All</string>
+    <string name="filter_favorites">Favourites</string>
+    <string name="favorites_empty">No favourites yet. Long-press a coin, or tap the star on its page.</string>
+    <string name="favorite_added">%1$s added to favourites</string>
+    <string name="favorite_removed">%1$s removed from favourites</string>
+    <plurals name="market_count">
+        <item quantity="one">%d coin</item>
+        <item quantity="other">%d coins</item>
+    </plurals>
+    <string name="market_loading">Loading prices…</string>
+    <string name="market_no_data">No prices yet and no source is reachable. Check your connection.</string>
+    <string name="sort_rank">Market cap</string>
+    <string name="sort_1h">1h change</string>
+    <string name="sort_24h">24h change</string>
+    <string name="sort_7d">7d change</string>
+    <string name="sort_name">Name</string>
+    <string name="currency_btc">BTC · Bitcoin</string>
+    <string name="currency_sats">sats · Satoshi</string>
+
+    <!-- Data status -->
+    <string name="status_loading">Loading…</string>
+    <string name="status_no_connection">No connection</string>
+    <string name="status_source_age">%1$s · %2$s</string>
+    <string name="status_offline_age">Offline · %1$s</string>
+    <string name="banner_offline">No source reachable. Showing prices from %1$s.</string>
+    <string name="banner_stale">Prices are out of date (%1$s).</string>
+    <string name="banner_divergence">%1$s and %2$s disagree by %3$s. Prices may be inaccurate.</string>
+    <string name="banner_partial">Only major coins updated (%1$s); the others show the last known price.</string>
+    <string name="status_title">Data status</string>
+    <string name="status_current_source">Source</string>
+    <string name="status_none">None yet</string>
+    <string name="status_data_time">Prices updated</string>
+    <string name="status_downloaded">Downloaded</string>
+    <string name="status_crosscheck">Cross-check</string>
+    <string name="status_crosscheck_ok">Sources agree · %1$s</string>
+    <string name="status_crosscheck_diff">%1$s difference with %2$s</string>
+    <string name="status_crosscheck_none">Not checked yet</string>
+    <string name="status_explainer">Specula uses several free sources. If one fails, stops updating or disagrees with an independent exchange, it switches to the next one.</string>
+    <string name="status_sources">Sources</string>
+    <string name="provider_ok">Working · %1$s</string>
+    <string name="provider_paused">Paused until %1$s · %2$s</string>
+    <string name="provider_error">Error: %1$s</string>
+    <string name="provider_disabled">Disabled</string>
+    <string name="provider_standby">Standby</string>
+
+    <!-- Market mood -->
+    <string name="mood_title">Market mood</string>
+    <string name="mood_cap_short">Cap %1$s</string>
+    <string name="mood_market_cap">Total market cap</string>
+    <string name="mood_volume">24h volume</string>
+    <string name="mood_btc_dominance">BTC dominance</string>
+    <string name="mood_btc_fees">BTC fees (fast · 30m · 1h)</string>
+    <string name="mood_fees_value">%1$d · %2$d · %3$d sat/vB</string>
+    <string name="mood_source_fng">Fear &amp; Greed: %1$s</string>
+    <string name="mood_source_global">Market: %1$s</string>
+    <string name="mood_source_fees">Fees: mempool.space</string>
+    <string name="fng_extreme_fear">Extreme fear</string>
+    <string name="fng_fear">Fear</string>
+    <string name="fng_neutral">Neutral</string>
+    <string name="fng_greed">Greed</string>
+    <string name="fng_extreme_greed">Extreme greed</string>
+    <string name="fng_yesterday">Yesterday %1$d</string>
+
+    <!-- Coin detail -->
+    <string name="range_day">24h</string>
+    <string name="range_week">7d</string>
+    <string name="range_month">30d</string>
+    <string name="range_year">1y</string>
+    <string name="chart_source">Chart: %1$s</string>
+    <string name="chart_outdated">Chart from %1$s, %2$s (sources unavailable)</string>
+    <string name="chart_unavailable">Chart not available</string>
+    <string name="detail_source">Price from %1$s · %2$s</string>
+    <string name="detail_no_quote">No price available for this coin right now.</string>
+    <string name="stat_market_cap">Market cap</string>
+    <string name="stat_volume">Volume 24h</string>
+    <string name="stat_high_24h">24h high</string>
+    <string name="stat_low_24h">24h low</string>
+    <string name="stat_change_1h">1h</string>
+    <string name="stat_change_24h">24h</string>
+    <string name="stat_change_7d">7d</string>
+    <string name="stat_ath">All-time high</string>
+    <string name="stat_from_ath">From ATH</string>
+    <string name="stat_circulating">Circulating</string>
+    <string name="stat_max_supply">Max supply</string>
+    <string name="stat_unlimited">No limit</string>
+
+    <!-- Settings -->
+    <string name="settings_section_data">Data</string>
+    <string name="settings_section_look">Appearance</string>
+    <string name="settings_section_info">Information</string>
+    <string name="settings_currency">Currency</string>
+    <string name="settings_refresh">Auto refresh</string>
+    <string name="refresh_every_min">Every %1$d min while the app is open</string>
+    <string name="settings_sources">Data sources</string>
+    <string name="settings_sources_summary">Order, status and optional API key</string>
+    <string name="settings_theme">Theme</string>
+    <string name="theme_system">System default</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_dynamic_color">Dynamic colours</string>
+    <string name="settings_dynamic_color_summary">Use colours from your wallpaper (Material You)</string>
+    <string name="settings_show_mood">Market mood card</string>
+    <string name="settings_show_mood_summary">Fear &amp; Greed, market cap, dominance and fees, expanded</string>
+    <string name="sources_intro">Sources are tried in this order. Specula switches automatically when one fails, sends frozen data or disagrees with an independent exchange.</string>
+    <string name="provider_desc_coingecko">Full market, charts and search. Primary source.</string>
+    <string name="provider_desc_coinpaprika">Full market and global data, no key needed.</string>
+    <string name="provider_desc_cmc">Full market via the public endpoint, with strict limits.</string>
+    <string name="provider_desc_kraken">Exchange prices for major coins: last resort and independent cross-check.</string>
+    <string name="sources_key_title">CoinGecko API key (optional)</string>
+    <string name="sources_key_explainer">A free Demo key raises CoinGecko\'s limits. It is stored only on this phone, excluded from cloud backups and sent only to CoinGecko.</string>
+    <string name="sources_key_label">Demo API key</string>
+    <string name="sources_key_get">Get a free key</string>
+
+    <!-- About -->
+    <string name="about_title">About %1$s</string>
+    <string name="about_summary">Version, licence, privacy and data sources</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_tagline">Crypto prices from several sources, checked against each other. Free and open source, no ads, no tracking.</string>
+    <string name="about_privacy_short">No account and no analytics. Your favourites, portfolio and alerts stay on this phone.</string>
+    <string name="about_project">Project</string>
+    <string name="about_source">Source code</string>
+    <string name="about_issues">Report a problem</string>
+    <string name="about_issues_summary">Issue tracker on GitHub</string>
+    <string name="about_license">Licence</string>
+    <string name="about_privacy">Privacy policy</string>
+    <string name="about_privacy_summary">What the app connects to, and why</string>
+    <string name="about_data">Data provided by</string>
+    <string name="credit_prices">Prices, market data and charts</string>
+    <string name="credit_kraken">Exchange prices and charts, cross-check</string>
+    <string name="credit_fng">Crypto Fear &amp; Greed Index</string>
+    <string name="credit_fees">Bitcoin network fees</string>
+    <string name="about_disclaimer">Information only, not financial advice. Prices may be delayed or inaccurate.</string>
+    <string name="about_libraries">Open source libraries</string>
+
+    <!-- Debug (debug builds only) -->
+    <string name="debug_title" translatable="false">Developer tools</string>
+    <string name="debug_summary" translatable="false">Simulate failing or frozen sources</string>
+    <string name="debug_failing" translatable="false">Source fails (network error)</string>
+    <string name="debug_frozen" translatable="false">Source sends frozen data (3 h old)</string>
+    <string name="debug_hint" translatable="false">Changes apply to the next refresh. Sources keep their cool-down after you switch a fault off.</string>
+    <string name="debug_force_refresh" translatable="false">Refresh now</string>
+
+    <!-- Accessibility -->
+    <string name="a11y_back">Back</string>
+    <string name="a11y_search">Search</string>
+    <string name="a11y_close_search">Close search</string>
+    <string name="a11y_clear">Clear</string>
+    <string name="a11y_expand">Expand</string>
+    <string name="a11y_collapse">Collapse</string>
+    <string name="a11y_favorite">Add to favourites</string>
+    <string name="a11y_unfavorite">Remove from favourites</string>
+    <string name="a11y_is_favorite">Favourite</string>
+    <string name="a11y_change_up">up %1$s</string>
+    <string name="a11y_change_down">down %1$s</string>
+    <string name="a11y_change_flat">unchanged</string>
+    <string name="a11y_change_unknown">change not available</string>
+    <string name="a11y_fng">Fear and Greed index %1$d, %2$s</string>
+    <string name="a11y_chart">%1$s price chart: low %2$s, high %3$s, change %4$s</string>
+    <string name="a11y_move_up">Move %1$s up</string>
+    <string name="a11y_move_down">Move %1$s down</string>
+    <string name="a11y_show_key">Show key</string>
+    <string name="a11y_hide_key">Hide key</string>
 </resources>
