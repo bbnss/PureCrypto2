@@ -1,26 +1,34 @@
-*.iml
-.gradle
-/local.properties
-/app/release/
-xPlayStore/
-new_app_logo.png
-PureCrypto2.png
-*.jks
-*.keystore
-/.idea/
+# Build output
+/build
+/app/build
+.gradle/
+.kotlin/
+.cxx/
+.externalNativeBuild
+/captures
 **/generated/
 **/intermediates/
 **/outputs/
 **/tmp/
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
+
+# IDE
+*.iml
+/.idea/
 .DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
+
+# Local machine config and secrets: never commit
 local.properties
+keystore.properties
+*.jks
+*.keystore
+.env
+.env.*
+
+# Release artifacts and private store assets
+/app/release/
+xPlayStore/
+new_app_logo.png
+PureCrypto2.png
+
+# Local assistant notes
+CLAUDE.md
