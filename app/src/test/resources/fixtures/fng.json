@@ -1,0 +1,44 @@
+{
+	"name": "Fear and Greed Index",
+	"data": [
+		{
+			"value": "6",
+			"value_classification": "Extreme Fear",
+			"timestamp": "1796342400",
+			"time_until_update": "57824"
+		},
+		{
+			"value": "13",
+			"value_classification": "Extreme Fear",
+			"timestamp": "1796256000"
+		},
+		{
+			"value": "12",
+			"value_classification": "Extreme Fear",
+			"timestamp": "1796169600"
+		},
+		{
+			"value": "12",
+			"value_classification": "Extreme Fear",
+			"timestamp": "1796083200"
+		},
+		{
+			"value": "19",
+			"value_classification": "Extreme Fear",
+			"timestamp": "1795996800"
+		},
+		{
+			"value": "11",
+			"value_classification": "Extreme Fear",
+			"timestamp": "1795910400"
+		},
+		{
+			"value": "10",
+			"value_classification": "Extreme Fear",
+			"timestamp": "1795824000"
+		}
+	],
+	"metadata": {
+		"error": null
+	}
+}
