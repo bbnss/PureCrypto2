@@ -62,6 +62,13 @@
     <string name="provider_ok">正常 · %1$s</string>
     <string name="provider_paused">暂停至 %1$s · %2$s</string>
     <string name="provider_error">错误：%1$s</string>
+    <string name="provider_err_rate_limited">请求过多</string>
+    <string name="provider_err_http">服务器错误（HTTP %1$d）</string>
+    <string name="provider_err_invalid">数据无效</string>
+    <string name="provider_err_stale">数据未更新</string>
+    <string name="provider_err_network">无网络连接</string>
+    <string name="provider_err_disagrees">价格与 %2$s 相差 %1$s</string>
+    <string name="provider_err_other">未知错误</string>
     <string name="provider_disabled">已停用</string>
     <string name="provider_standby">备用</string>
 

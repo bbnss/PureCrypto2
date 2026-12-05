@@ -6,7 +6,9 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
@@ -17,7 +19,9 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -117,7 +121,15 @@ fun SpeculaNavHost(pending: Any? = null, onPendingHandled: () -> Unit = {}) {
                                     }
                                 },
                                 icon = { Icon(item.icon, contentDescription = null) },
-                                label = { Text(stringResource(item.label)) },
+                                label = {
+                                    Text(
+                                        stringResource(item.label),
+                                        maxLines = 1,
+                                        // The minimum is a size on screen: 8sp would itself grow with the font scale.
+                                        autoSize = TextAutoSize.StepBased(minFontSize = with(LocalDensity.current) { 9.dp.toSp() }, maxFontSize = MaterialTheme.typography.labelMedium.fontSize),
+                                        modifier = Modifier.padding(horizontal = 4.dp),
+                                    )
+                                },
                             )
                         }
                     }

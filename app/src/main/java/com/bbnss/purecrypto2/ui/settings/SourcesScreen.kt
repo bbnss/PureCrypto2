@@ -46,6 +46,7 @@ import com.bbnss.purecrypto2.ui.common.AppScaffold
 import com.bbnss.purecrypto2.ui.common.relativeTime
 import com.bbnss.purecrypto2.ui.common.rememberNow
 import com.bbnss.purecrypto2.ui.icons.AppIcons
+import com.bbnss.purecrypto2.ui.market.providerErrorText
 import com.bbnss.purecrypto2.ui.theme.LocalMarketColors
 import java.util.Date
 
@@ -120,7 +121,7 @@ private fun ProviderCard(
                 Text(providerDescription(id), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 val (text, color) = when {
                     !enabled -> stringResource(R.string.provider_disabled) to MaterialTheme.colorScheme.outline
-                    state.cooldownUntil > now -> stringResource(R.string.provider_paused, timeFormat.format(Date(state.cooldownUntil)), state.lastError.orEmpty()) to
+                    state.cooldownUntil > now -> stringResource(R.string.provider_paused, timeFormat.format(Date(state.cooldownUntil)), providerErrorText(state.lastError)) to
                         MaterialTheme.colorScheme.error
                     state.lastSuccessAt != null -> stringResource(R.string.provider_ok, relativeTime(state.lastSuccessAt, now)) to LocalMarketColors.current.up
                     else -> stringResource(R.string.provider_standby) to MaterialTheme.colorScheme.onSurfaceVariant

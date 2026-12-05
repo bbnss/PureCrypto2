@@ -19,6 +19,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
@@ -54,6 +55,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -63,6 +65,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -346,7 +349,12 @@ private fun ListControls(
             TextButton(onClick = { menu = true }) {
                 Icon(AppIcons.Sort, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(6.dp))
-                Text(sortLabel(sortField) + if (ascending) " ↑" else " ↓")
+                Text(
+                    sortLabel(sortField) + if (ascending) " ↑" else " ↓",
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    autoSize = TextAutoSize.StepBased(minFontSize = with(LocalDensity.current) { 11.dp.toSp() }, maxFontSize = MaterialTheme.typography.labelLarge.fontSize),
+                )
             }
             DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                 SortField.entries.forEach { field ->
@@ -412,15 +420,22 @@ private fun CoinRow(coin: MarketCoin, currency: QuoteCurrency, isFavorite: Boole
                 maxLines = 1,
             )
         }
-        Sparkline(coin.sparkline7d.orEmpty(), Modifier.width(64.dp).height(28.dp))
-        Spacer(Modifier.width(12.dp))
-        Column(horizontalAlignment = Alignment.End, modifier = Modifier.width(112.dp)) {
+        // With large text the sparkline gives its room to the price, which shrinks rather than being cut.
+        val largeText = LocalDensity.current.fontScale > LARGE_TEXT_SCALE
+        if (!largeText) {
+            Sparkline(coin.sparkline7d.orEmpty(), Modifier.width(64.dp).height(28.dp))
+            Spacer(Modifier.width(12.dp))
+        }
+        Column(horizontalAlignment = Alignment.End, modifier = Modifier.width(if (largeText) 168.dp else 112.dp)) {
+            val priceStyle = MaterialTheme.typography.bodyLarge.tabular()
             Text(
                 Formatters.price(coin.price, currency, locale),
-                style = MaterialTheme.typography.bodyLarge.tabular(),
+                style = priceStyle,
                 fontWeight = FontWeight.Medium,
                 maxLines = 1,
+                autoSize = TextAutoSize.StepBased(minFontSize = with(LocalDensity.current) { 11.dp.toSp() }, maxFontSize = priceStyle.fontSize, stepSize = 0.5.sp),
                 textAlign = TextAlign.End,
+                modifier = Modifier.fillMaxWidth(),
             )
             ChangeText(coin.change24h, style = MaterialTheme.typography.bodySmall)
         }
@@ -485,3 +500,6 @@ private fun EmptyState(
         }
     }
 }
+
+/** Above this font scale the market rows drop the sparkline to keep the price readable. */
+private const val LARGE_TEXT_SCALE = 1.3f

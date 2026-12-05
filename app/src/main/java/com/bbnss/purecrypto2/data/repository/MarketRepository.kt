@@ -14,12 +14,13 @@ import com.bbnss.purecrypto2.domain.model.ProviderId
 import com.bbnss.purecrypto2.domain.model.QuoteCurrency
 import com.bbnss.purecrypto2.domain.model.SearchResult
 import com.bbnss.purecrypto2.domain.model.StoredCoin
+import java.util.Locale
+import kotlin.math.abs
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import kotlin.math.abs
 
 /** Which providers to use, in which order. Backed by the user's settings. */
 data class ProviderPolicy(
@@ -98,9 +99,9 @@ class MarketRepository(
                     val dataTimestamp = validateFreshness(provider, fetched.coins, now)
                     val check = crossCheck(provider, currency, fetched.coins, status, now)
                     if (check.gross) {
-                        val reason = "prices differ ${"%.1f".format(check.divergence!!.maxDiffPct)}% from ${check.divergence.otherSource.displayName}"
-                        health.suspend(provider.id, SUSPECT_COOLDOWN_MILLIS, reason)
-                        errors[provider.id] = reason
+                        val divergence = check.divergence!!
+                        health.suspend(provider.id, SUSPECT_COOLDOWN_MILLIS, ProviderError.Disagrees(divergence.maxDiffPct, divergence.otherSource))
+                        errors[provider.id] = "prices differ ${"%.1f".format(Locale.ROOT, divergence.maxDiffPct)}% from ${divergence.otherSource.displayName}"
                         continue
                     }
                     health.recordSuccess(provider.id)

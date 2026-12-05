@@ -65,6 +65,13 @@
     <string name="provider_ok">Работает · %1$s</string>
     <string name="provider_paused">Пауза до %1$s · %2$s</string>
     <string name="provider_error">Ошибка: %1$s</string>
+    <string name="provider_err_rate_limited">слишком много запросов</string>
+    <string name="provider_err_http">ошибка сервера (HTTP %1$d)</string>
+    <string name="provider_err_invalid">некорректные данные</string>
+    <string name="provider_err_stale">данные не обновляются</string>
+    <string name="provider_err_network">нет соединения</string>
+    <string name="provider_err_disagrees">цены отличаются на %1$s от %2$s</string>
+    <string name="provider_err_other">неизвестная ошибка</string>
     <string name="provider_disabled">Отключён</string>
     <string name="provider_standby">В резерве</string>
 

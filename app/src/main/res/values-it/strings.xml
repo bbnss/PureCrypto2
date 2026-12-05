@@ -64,6 +64,13 @@
     <string name="provider_ok">Funziona · %1$s</string>
     <string name="provider_paused">In pausa fino alle %1$s · %2$s</string>
     <string name="provider_error">Errore: %1$s</string>
+    <string name="provider_err_rate_limited">troppe richieste</string>
+    <string name="provider_err_http">errore del server (HTTP %1$d)</string>
+    <string name="provider_err_invalid">dati non validi</string>
+    <string name="provider_err_stale">dati fermi</string>
+    <string name="provider_err_network">nessuna connessione</string>
+    <string name="provider_err_disagrees">prezzi diversi del %1$s da %2$s</string>
+    <string name="provider_err_other">errore sconosciuto</string>
     <string name="provider_disabled">Disattivata</string>
     <string name="provider_standby">In attesa</string>
 

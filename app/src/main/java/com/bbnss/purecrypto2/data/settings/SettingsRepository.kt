@@ -1,6 +1,7 @@
 package com.bbnss.purecrypto2.data.settings
 
 import android.content.Context
+import android.content.res.Resources
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
@@ -11,12 +12,12 @@ import androidx.datastore.preferences.preferencesDataStore
 import com.bbnss.purecrypto2.data.repository.ProviderPolicy
 import com.bbnss.purecrypto2.domain.model.ProviderId
 import com.bbnss.purecrypto2.domain.model.QuoteCurrency
+import java.util.Locale
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
-import java.util.Locale
 
 enum class ThemeMode { SYSTEM, LIGHT, DARK }
 
@@ -98,7 +99,7 @@ class SettingsRepository(context: Context) {
         val order = this[Keys.providerOrder]?.split(',')?.mapNotNull { ProviderId.fromName(it) }
             ?.let { (it + ProviderId.entries).distinct() } ?: defaults.providerOrder
         return AppSettings(
-            currency = QuoteCurrency.fromName(this[Keys.currency]) ?: defaults.currency,
+            currency = QuoteCurrency.fromName(this[Keys.currency]) ?: AppSettings.defaultCurrency(systemLocale()),
             themeMode = this[Keys.themeMode]?.let { v -> ThemeMode.entries.firstOrNull { it.name == v } } ?: defaults.themeMode,
             dynamicColor = this[Keys.dynamicColor] ?: defaults.dynamicColor,
             refreshIntervalSec = this[Keys.refreshInterval] ?: defaults.refreshIntervalSec,
@@ -140,3 +141,9 @@ class SettingsRepository(context: Context) {
         it[Keys.briefingMinutes] = minutes.coerceIn(0, 24 * 60 - 1)
     }
 }
+
+/**
+ * The phone's own locale. The app's language may differ (per-app language, Android 13+): an Italian
+ * reading the app in English still pays in euros, and changing the language must not change the currency.
+ */
+private fun systemLocale(): Locale = Resources.getSystem().configuration.locales.takeUnless { it.isEmpty }?.get(0) ?: Locale.getDefault()

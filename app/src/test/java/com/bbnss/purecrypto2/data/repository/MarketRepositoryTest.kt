@@ -67,7 +67,7 @@ class MarketRepositoryTest {
         val outcome = repo.refresh(eur, force = true) as RefreshOutcome.Updated
         assertEquals(ProviderId.COINPAPRIKA, outcome.source)
         assertEquals(50_000.0, store.top(eur).first().coin.price, 0.0)
-        assertTrue(health.state(ProviderId.COINGECKO).lastError!!.contains("stale"))
+        assertEquals(ProviderError.Stale, health.state(ProviderId.COINGECKO).lastError)
     }
 
     @Test

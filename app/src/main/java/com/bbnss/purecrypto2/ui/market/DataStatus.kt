@@ -38,6 +38,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.bbnss.purecrypto2.R
 import com.bbnss.purecrypto2.core.format.Formatters
+import com.bbnss.purecrypto2.data.repository.ProviderError
 import com.bbnss.purecrypto2.data.repository.ProviderHealth
 import com.bbnss.purecrypto2.domain.model.MarketStatus
 import com.bbnss.purecrypto2.domain.model.ProviderId
@@ -179,11 +180,11 @@ fun DataStatusSheet(
                     state.cooldownUntil > now -> stringResource(
                         R.string.provider_paused,
                         timeFormat.format(Date(state.cooldownUntil)),
-                        state.lastError.orEmpty(),
+                        providerErrorText(state.lastError),
                     ) to MaterialTheme.colorScheme.error
                     state.lastSuccessAt != null -> stringResource(R.string.provider_ok, relativeTime(state.lastSuccessAt, now)) to
                         LocalMarketColors.current.up
-                    state.lastError != null -> stringResource(R.string.provider_error, state.lastError) to MaterialTheme.colorScheme.error
+                    state.lastError != null -> stringResource(R.string.provider_error, providerErrorText(state.lastError)) to MaterialTheme.colorScheme.error
                     else -> stringResource(R.string.provider_standby) to MaterialTheme.colorScheme.onSurfaceVariant
                 }
                 ProviderLine(id.displayName, text, color)
@@ -220,4 +221,20 @@ private fun ProviderLine(name: String, state: String, color: Color, icon: ImageV
         }
         if (icon != null) Icon(icon, contentDescription = null)
     }
+}
+
+/** A provider's last failure, in the user's language. */
+@Composable
+fun providerErrorText(error: ProviderError?): String = when (error) {
+    null, ProviderError.Other -> stringResource(R.string.provider_err_other)
+    ProviderError.RateLimited -> stringResource(R.string.provider_err_rate_limited)
+    is ProviderError.Http -> stringResource(R.string.provider_err_http, error.code)
+    ProviderError.InvalidData -> stringResource(R.string.provider_err_invalid)
+    ProviderError.Stale -> stringResource(R.string.provider_err_stale)
+    ProviderError.Network -> stringResource(R.string.provider_err_network)
+    is ProviderError.Disagrees -> stringResource(
+        R.string.provider_err_disagrees,
+        Formatters.percent(error.diffPercent, currentLocale(), signed = false),
+        error.other.displayName,
+    )
 }
