@@ -154,6 +154,95 @@
     <string name="about_disclaimer">Solo a scopo informativo, non è una consulenza finanziaria. I prezzi possono essere in ritardo o imprecisi.</string>
     <string name="about_libraries">Librerie open source</string>
 
+    <!-- Portfolio -->
+    <string name="portfolio_total_value">Valore totale</string>
+    <string name="portfolio_invested">Investito</string>
+    <string name="portfolio_gain">Guadagno</string>
+    <string name="portfolio_gain_other_currency">Guadagno non disponibile in %1$s: alcuni acquisti sono in %2$s.</string>
+    <string name="portfolio_gain_missing_price">Guadagno non disponibile: alcuni acquisti non hanno un prezzo.</string>
+    <plurals name="portfolio_unpriced">
+        <item quantity="one">%d crypto non ha ancora un prezzo ed è esclusa dal totale.</item>
+        <item quantity="many">%d crypto non hanno ancora un prezzo e sono escluse dal totale.</item>
+        <item quantity="other">%d crypto non hanno ancora un prezzo e sono escluse dal totale.</item>
+    </plurals>
+    <string name="portfolio_holdings">Posizioni</string>
+    <string name="portfolio_holdings_hint">Valore · guadagno</string>
+    <string name="portfolio_others">Altre</string>
+    <string name="portfolio_empty_title">Il portfolio è vuoto</string>
+    <string name="portfolio_empty_text">Registra acquisti e vendite per seguirne il valore e i guadagni. Tutto resta su questo telefono.</string>
+    <string name="portfolio_add">Aggiungi transazione</string>
+    <string name="portfolio_fab">Transazione</string>
+    <string name="portfolio_restore">Ripristina un backup</string>
+    <string name="portfolio_hide">Nascondi importi</string>
+    <string name="portfolio_show">Mostra importi</string>
+    <string name="a11y_more">Altre opzioni</string>
+    <string name="a11y_allocation">Ripartizione: %1$s</string>
+
+    <!-- Posizione nella pagina della crypto -->
+    <string name="position_title">La tua posizione</string>
+    <string name="position_quantity">Quantità</string>
+    <string name="position_value">Valore</string>
+    <string name="position_avg_cost">Prezzo medio</string>
+    <string name="position_closed">Al momento non ne possiedi.</string>
+    <string name="position_add">Aggiungi al portfolio</string>
+    <string name="position_transactions">Transazioni</string>
+    <string name="tx_row_buy">Acquisto di %1$s</string>
+    <string name="tx_row_sell">Vendita di %1$s</string>
+    <string name="tx_row_at">a %1$s</string>
+
+    <!-- Transazione -->
+    <string name="tx_new">Nuova transazione</string>
+    <string name="tx_edit">Modifica transazione</string>
+    <string name="tx_choose_coin">Scegli una crypto</string>
+    <string name="tx_change_coin">Cambia</string>
+    <string name="tx_buy">Acquisto</string>
+    <string name="tx_sell">Vendita</string>
+    <string name="tx_quantity">Quantità</string>
+    <string name="tx_price">Prezzo per 1 %1$s</string>
+    <string name="tx_price_hint">Facoltativo: senza prezzo il guadagno non si può calcolare.</string>
+    <string name="tx_currency">Valuta</string>
+    <string name="tx_date">Data</string>
+    <string name="tx_note">Nota (facoltativa)</string>
+    <string name="tx_total">Totale: %1$s</string>
+    <string name="tx_error_quantity">Inserisci una quantità maggiore di zero.</string>
+    <string name="tx_error_price">Inserisci un prezzo valido o lascia il campo vuoto.</string>
+    <string name="tx_error_sell">A quella data ne possedevi solo %1$s.</string>
+    <string name="tx_delete_title">Eliminare questa transazione?</string>
+    <string name="action_delete">Elimina</string>
+    <string name="action_ok">OK</string>
+
+    <!-- Backup -->
+    <string name="backup_title">Backup e ripristino</string>
+    <string name="backup_summary">Preferiti, portfolio e avvisi in un file</string>
+    <string name="backup_intro">Salva preferiti, portfolio e avvisi in un file JSON da tenere dove preferisci. Impostazioni e chiave API non sono incluse.</string>
+    <string name="backup_export_title">Esporta</string>
+    <string name="backup_export_button">Salva file di backup</string>
+    <string name="backup_restore_title">Ripristina</string>
+    <string name="backup_restore_text">Sostituisce preferiti, portfolio e avvisi attuali con quelli del file.</string>
+    <string name="backup_restore_button">Scegli file</string>
+    <string name="backup_confirm_title">Ripristinare questo backup?</string>
+    <string name="backup_confirm_text">Backup del %1$s: %2$s. I dati attuali verranno sostituiti.</string>
+    <plurals name="backup_favorites">
+        <item quantity="one">%d preferito</item>
+        <item quantity="many">%d preferiti</item>
+        <item quantity="other">%d preferiti</item>
+    </plurals>
+    <plurals name="backup_transactions">
+        <item quantity="one">%d transazione</item>
+        <item quantity="many">%d transazioni</item>
+        <item quantity="other">%d transazioni</item>
+    </plurals>
+    <plurals name="backup_alerts">
+        <item quantity="one">%d avviso</item>
+        <item quantity="many">%d avvisi</item>
+        <item quantity="other">%d avvisi</item>
+    </plurals>
+    <string name="backup_exported">Backup salvato</string>
+    <string name="backup_restored">Backup ripristinato</string>
+    <string name="backup_error_invalid">Questo file non è un backup di Specula.</string>
+    <string name="backup_error_newer">Questo backup viene da una versione più recente di Specula: aggiorna prima l\'app.</string>
+    <string name="backup_error_io">Impossibile leggere o scrivere il file.</string>
+
     <!-- Accessibilità -->
     <string name="a11y_back">Indietro</string>
     <string name="a11y_search">Cerca</string>

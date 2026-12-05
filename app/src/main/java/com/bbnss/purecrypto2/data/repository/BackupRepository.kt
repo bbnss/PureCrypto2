@@ -6,16 +6,20 @@ import com.bbnss.purecrypto2.domain.alerts.AlertType
 import com.bbnss.purecrypto2.domain.model.QuoteCurrency
 import com.bbnss.purecrypto2.domain.portfolio.Transaction
 import com.bbnss.purecrypto2.domain.portfolio.TxType
+import kotlinx.serialization.EncodeDefault
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
 
 /**
  * Backup file: favourites, transactions and alerts as plain JSON the user keeps wherever they want.
  * Settings and API keys are deliberately not included.
  */
+@OptIn(ExperimentalSerializationApi::class)
 @Serializable
 data class BackupFile(
-    val format: String = FORMAT,
-    val version: Int = 1,
+    /** Required, so an unrelated JSON file is never taken for a backup. */
+    val format: String,
+    @EncodeDefault val version: Int = 1,
     val exportedAt: Long,
     val favorites: List<BackupFavorite> = emptyList(),
     val transactions: List<BackupTransaction> = emptyList(),
@@ -56,7 +60,8 @@ data class BackupAlert(
     val createdAt: Long = 0,
 )
 
-class InvalidBackupException(message: String) : Exception(message)
+/** [newerVersion]: the file is valid but written by a later app version. */
+class InvalidBackupException(message: String, val newerVersion: Boolean = false) : Exception(message)
 
 class BackupRepository(
     private val watchlist: WatchlistRepository,
@@ -65,6 +70,7 @@ class BackupRepository(
 ) {
     suspend fun export(now: Long): String {
         val file = BackupFile(
+            format = BackupFile.FORMAT,
             exportedAt = now,
             favorites = watchlist.all().map { BackupFavorite(it.id, it.symbol, it.name, it.imageUrl) },
             transactions = portfolio.all().map {
@@ -85,7 +91,7 @@ class BackupRepository(
             throw InvalidBackupException("not a backup file")
         }
         if (file.format != BackupFile.FORMAT) throw InvalidBackupException("not a backup file")
-        if (file.version > 1) throw InvalidBackupException("backup from a newer app version")
+        if (file.version > 1) throw InvalidBackupException("backup from a newer app version", newerVersion = true)
         val badTx = file.transactions.any { it.quantity <= 0 || !it.quantity.isFinite() || (it.price != null && it.price < 0) }
         if (badTx) throw InvalidBackupException("invalid transactions")
         return file

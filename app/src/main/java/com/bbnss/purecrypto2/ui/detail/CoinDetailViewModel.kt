@@ -12,6 +12,9 @@ import com.bbnss.purecrypto2.di.AppContainer
 import com.bbnss.purecrypto2.domain.model.ChartRange
 import com.bbnss.purecrypto2.domain.model.QuoteCurrency
 import com.bbnss.purecrypto2.domain.model.StoredCoin
+import com.bbnss.purecrypto2.domain.portfolio.Holding
+import com.bbnss.purecrypto2.domain.portfolio.PortfolioCalculator
+import com.bbnss.purecrypto2.domain.portfolio.Transaction
 import com.bbnss.purecrypto2.ui.appViewModelFactory
 import com.bbnss.purecrypto2.ui.navigation.CoinRoute
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -46,11 +49,24 @@ data class CoinDetailUiState(
     val chart: ChartState = ChartState(),
     /** True once a first attempt to fetch the quote finished. */
     val quoteChecked: Boolean = false,
+    val transactions: List<Transaction> = emptyList(),
+    /** What the user holds now; null if nothing (or no transactions). */
+    val position: Holding? = null,
+    val otherCostCurrencies: Set<QuoteCurrency> = emptySet(),
+    val hideAmounts: Boolean = false,
+)
+
+private data class PositionData(
+    val transactions: List<Transaction>,
+    val position: Holding?,
+    val otherCostCurrencies: Set<QuoteCurrency>,
+    val hideAmounts: Boolean,
 )
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class CoinDetailViewModel(private val c: AppContainer, handle: SavedStateHandle) : ViewModel() {
     private val route = handle.toRoute<CoinRoute>()
+    val routeImageUrl: String? get() = route.imageUrl
     private val range = MutableStateFlow(ChartRange.DAY)
     private val chart = MutableStateFlow(ChartState())
     private val quoteChecked = MutableStateFlow(false)
@@ -61,9 +77,21 @@ class CoinDetailViewModel(private val c: AppContainer, handle: SavedStateHandle)
         c.market.observeCoin(cur, route.id).runningFold(null as StoredCoin?) { last, next -> next ?: last }
     }
 
+    private val positionData = combine(
+        currency, coin, c.portfolio.observeForCoin(route.id), c.settings.settings.map { it.hideAmounts }.distinctUntilChanged(),
+    ) { cur, stored, txs, hide ->
+        val prices = stored?.let { mapOf(route.id to it.coin) }.orEmpty()
+        PositionData(
+            transactions = txs,
+            position = PortfolioCalculator.compute(txs, prices, cur).holdings.firstOrNull(),
+            otherCostCurrencies = PortfolioCalculator.otherCostCurrencies(txs, cur),
+            hideAmounts = hide,
+        )
+    }
+
     val state: StateFlow<CoinDetailUiState> = combine(
-        currency, coin, c.watchlist.observeIsFavorite(route.id), combine(range, chart, ::Pair), quoteChecked,
-    ) { cur, stored, fav, (r, ch), checked ->
+        currency, coin, combine(c.watchlist.observeIsFavorite(route.id), quoteChecked, ::Pair), combine(range, chart, ::Pair), positionData,
+    ) { cur, stored, (fav, checked), (r, ch), pos ->
         CoinDetailUiState(
             id = route.id,
             symbol = stored?.coin?.symbol ?: route.symbol,
@@ -74,6 +102,10 @@ class CoinDetailViewModel(private val c: AppContainer, handle: SavedStateHandle)
             range = r,
             chart = ch,
             quoteChecked = checked,
+            transactions = pos.transactions,
+            position = pos.position,
+            otherCostCurrencies = pos.otherCostCurrencies,
+            hideAmounts = pos.hideAmounts,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), CoinDetailUiState(route.id, route.symbol, route.name))
 

@@ -51,6 +51,23 @@ object Formatters {
         }
     }
 
+    /** Like [price] with an explicit sign for gains: "+€12.30", "-€4.10". */
+    fun signedPrice(value: Double?, currency: QuoteCurrency, locale: Locale = Locale.getDefault()): String {
+        val text = price(value, currency, locale)
+        return if (value != null && value > 0 && text != PLACEHOLDER) "+$text" else text
+    }
+
+    /**
+     * A number for an editable field: no grouping, the locale's decimal separator, up to
+     * [maxSignificant] significant digits ("43975,12", "0,00004321").
+     */
+    fun editable(value: Double, locale: Locale = Locale.getDefault(), maxSignificant: Int = 10): String {
+        val text = BigDecimal(value).round(java.math.MathContext(maxSignificant, RoundingMode.HALF_EVEN))
+            .stripTrailingZeros().toPlainString()
+        val separator = DecimalFormatSymbols.getInstance(locale).decimalSeparator
+        return if (separator == '.') text else text.replace('.', separator)
+    }
+
     /** Short amount with K/M/B/T suffix: "€1.72T", "$950.3M", "₿12.5K". */
     fun compact(value: Double?, currency: QuoteCurrency?, locale: Locale = Locale.getDefault()): String {
         if (value == null || value.isNaN()) return PLACEHOLDER

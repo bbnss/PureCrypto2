@@ -30,7 +30,9 @@ import com.bbnss.purecrypto2.ui.detail.CoinDetailScreen
 import com.bbnss.purecrypto2.ui.icons.AppIcons
 import com.bbnss.purecrypto2.ui.market.MarketScreen
 import com.bbnss.purecrypto2.ui.portfolio.PortfolioScreen
+import com.bbnss.purecrypto2.ui.portfolio.TransactionScreen
 import com.bbnss.purecrypto2.ui.settings.AboutScreen
+import com.bbnss.purecrypto2.ui.settings.BackupScreen
 import com.bbnss.purecrypto2.ui.settings.DebugScreen
 import com.bbnss.purecrypto2.ui.settings.SettingsScreen
 import com.bbnss.purecrypto2.ui.settings.SourcesScreen
@@ -42,6 +44,15 @@ import kotlinx.serialization.Serializable
 @Serializable object SettingsRoute
 @Serializable data class CoinRoute(val id: String, val symbol: String, val name: String, val imageUrl: String? = null)
 @Serializable object SourcesRoute
+@Serializable object BackupRoute
+/** Add a transaction (optionally for a given coin), or edit [txId] when it isn't 0. */
+@Serializable data class TransactionRoute(
+    val txId: Long = 0,
+    val coinId: String? = null,
+    val symbol: String? = null,
+    val name: String? = null,
+    val imageUrl: String? = null,
+)
 @Serializable object AboutRoute
 @Serializable object DebugRoute
 
@@ -90,16 +101,31 @@ fun SpeculaNavHost() {
                 composable<MarketRoute> {
                     MarketScreen(onOpenCoin = openCoin, onManageSources = { nav.navigate(SourcesRoute) })
                 }
-                composable<PortfolioRoute> { PortfolioScreen() }
+                composable<PortfolioRoute> {
+                    PortfolioScreen(
+                        onOpenCoin = openCoin,
+                        onAddTransaction = { nav.navigate(TransactionRoute()) },
+                        onOpenBackup = { nav.navigate(BackupRoute) },
+                    )
+                }
                 composable<AlertsRoute> { AlertsScreen() }
                 composable<SettingsRoute> {
                     SettingsScreen(
                         onOpenSources = { nav.navigate(SourcesRoute) },
+                        onOpenBackup = { nav.navigate(BackupRoute) },
                         onOpenAbout = { nav.navigate(AboutRoute) },
                         onOpenDebug = if (BuildConfig.DEBUG) ({ nav.navigate(DebugRoute) }) else null,
                     )
                 }
-                composable<CoinRoute> { CoinDetailScreen(onBack = { nav.popBackStack() }) }
+                composable<CoinRoute> {
+                    CoinDetailScreen(
+                        onBack = { nav.popBackStack() },
+                        onAddTransaction = { coin -> nav.navigate(TransactionRoute(coinId = coin.id, symbol = coin.symbol, name = coin.name, imageUrl = coin.imageUrl)) },
+                        onEditTransaction = { id -> nav.navigate(TransactionRoute(txId = id)) },
+                    )
+                }
+                composable<TransactionRoute> { TransactionScreen(onDone = { nav.popBackStack() }) }
+                composable<BackupRoute> { BackupScreen(onBack = { nav.popBackStack() }) }
                 composable<SourcesRoute> { SourcesScreen(onBack = { nav.popBackStack() }) }
                 composable<AboutRoute> { AboutScreen(onBack = { nav.popBackStack() }) }
                 if (BuildConfig.DEBUG) {

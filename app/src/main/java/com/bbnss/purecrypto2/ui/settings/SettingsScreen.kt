@@ -42,6 +42,7 @@ private enum class SettingsDialog { CURRENCY, THEME, REFRESH }
 @Composable
 fun SettingsScreen(
     onOpenSources: () -> Unit,
+    onOpenBackup: () -> Unit,
     onOpenAbout: () -> Unit,
     onOpenDebug: (() -> Unit)?,
     vm: SettingsViewModel = viewModel(factory = SettingsViewModel.Factory),
@@ -56,6 +57,7 @@ fun SettingsScreen(
             ClickItem(stringResource(R.string.settings_currency), currencyLabel(s.currency)) { dialog = SettingsDialog.CURRENCY }
             ClickItem(stringResource(R.string.settings_refresh), refreshLabel(s.refreshIntervalSec)) { dialog = SettingsDialog.REFRESH }
             ClickItem(stringResource(R.string.settings_sources), stringResource(R.string.settings_sources_summary), chevron = true, onClick = onOpenSources)
+            ClickItem(stringResource(R.string.backup_title), stringResource(R.string.backup_summary), chevron = true, onClick = onOpenBackup)
 
             SectionTitle(stringResource(R.string.settings_section_look))
             ClickItem(stringResource(R.string.settings_theme), themeLabel(s.themeMode)) { dialog = SettingsDialog.THEME }

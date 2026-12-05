@@ -22,7 +22,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
@@ -60,6 +59,8 @@ import com.bbnss.purecrypto2.ui.common.currentLocale
 import com.bbnss.purecrypto2.ui.common.relativeTime
 import com.bbnss.purecrypto2.ui.common.rememberNow
 import com.bbnss.purecrypto2.ui.icons.AppIcons
+import com.bbnss.purecrypto2.ui.portfolio.CoinRef
+import com.bbnss.purecrypto2.ui.portfolio.PositionSection
 import com.bbnss.purecrypto2.ui.theme.LocalMarketColors
 import com.bbnss.purecrypto2.ui.theme.SpeculaGold
 import com.bbnss.purecrypto2.ui.theme.tabular
@@ -69,8 +70,8 @@ import java.util.Date
 @Composable
 fun CoinDetailScreen(
     onBack: () -> Unit,
-    actions: @Composable (symbol: String, name: String, imageUrl: String?) -> Unit = { _, _, _ -> },
-    bottomActions: @Composable (symbol: String, name: String, imageUrl: String?) -> Unit = { _, _, _ -> },
+    onAddTransaction: (CoinRef) -> Unit,
+    onEditTransaction: (Long) -> Unit,
     vm: CoinDetailViewModel = viewModel(factory = CoinDetailViewModel.Factory),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
@@ -104,7 +105,6 @@ fun CoinDetailScreen(
                     }
                 },
                 actions = {
-                    actions(state.symbol, state.name, coin?.imageUrl)
                     IconButton(onClick = vm::toggleFavorite) {
                         Icon(
                             if (state.isFavorite) AppIcons.Star else AppIcons.StarBorder,
@@ -147,7 +147,16 @@ fun CoinDetailScreen(
                     )
                 }
             }
-            bottomActions(state.symbol, state.name, coin?.imageUrl)
+            PositionSection(
+                symbol = state.symbol,
+                currency = state.currency,
+                transactions = state.transactions,
+                position = state.position,
+                hideAmounts = state.hideAmounts,
+                otherCostCurrencies = state.otherCostCurrencies,
+                onAdd = { onAddTransaction(CoinRef(state.id, state.symbol, state.name, coin?.imageUrl ?: vm.routeImageUrl)) },
+                onEdit = onEditTransaction,
+            )
             val stored = state.coin
             if (stored != null) {
                 Stats(stored.coin, state.currency)
@@ -336,10 +345,4 @@ private fun formatPointTime(time: Long, range: ChartRange): String {
     val date = Date(time)
     val day = DateFormat.getMediumDateFormat(context).format(date)
     return if (range == ChartRange.YEAR) day else day + " " + DateFormat.getTimeFormat(context).format(date)
-}
-
-/** Optional action row under the chart (portfolio / alert shortcuts). */
-@Composable
-fun DetailActionButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    OutlinedButton(onClick = onClick, modifier = modifier) { Text(text) }
 }

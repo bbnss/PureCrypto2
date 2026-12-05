@@ -88,6 +88,29 @@ object PortfolioCalculator {
         )
     }
 
+    /**
+     * Quantity of [coinId] held right after [at], ignoring transaction [excludeId] (the one being
+     * edited). Used to stop a sale of more coins than were owned at that date.
+     */
+    fun heldQuantity(transactions: List<Transaction>, coinId: String, at: Long, excludeId: Long = 0): Double {
+        var quantity = 0.0
+        transactions
+            .filter { it.coinId == coinId && it.id != excludeId && it.timestamp <= at }
+            .sortedWith(compareBy({ it.timestamp }, { it.id }))
+            .forEach { tx ->
+                quantity = when (tx.type) {
+                    TxType.BUY -> quantity + tx.quantity
+                    TxType.SELL -> (quantity - tx.quantity).coerceAtLeast(0.0)
+                }
+            }
+        return if (quantity <= DUST) 0.0 else quantity
+    }
+
+    /** Currencies other than [currency] used by priced purchases: why a gain can't be computed. */
+    fun otherCostCurrencies(transactions: List<Transaction>, currency: QuoteCurrency): Set<QuoteCurrency> =
+        transactions.filter { it.type == TxType.BUY && it.price != null && it.currency != currency }
+            .mapTo(LinkedHashSet()) { it.currency }
+
     private fun holding(coinId: String, txs: List<Transaction>, quote: MarketCoin?, currency: QuoteCurrency): Holding? {
         var quantity = 0.0
         var cost = 0.0

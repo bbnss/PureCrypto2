@@ -155,6 +155,91 @@
     <string name="about_disclaimer">Information only, not financial advice. Prices may be delayed or inaccurate.</string>
     <string name="about_libraries">Open source libraries</string>
 
+    <!-- Portfolio -->
+    <string name="portfolio_total_value">Total value</string>
+    <string name="portfolio_invested">Invested</string>
+    <string name="portfolio_gain">Gain</string>
+    <string name="portfolio_gain_other_currency">Gain not available in %1$s: some purchases are in %2$s.</string>
+    <string name="portfolio_gain_missing_price">Gain not available: some purchases have no price.</string>
+    <plurals name="portfolio_unpriced">
+        <item quantity="one">%d coin has no price yet and is not in the total.</item>
+        <item quantity="other">%d coins have no price yet and are not in the total.</item>
+    </plurals>
+    <string name="portfolio_holdings">Holdings</string>
+    <string name="portfolio_holdings_hint">Value · gain</string>
+    <string name="portfolio_others">Others</string>
+    <string name="portfolio_empty_title">Your portfolio is empty</string>
+    <string name="portfolio_empty_text">Record what you buy and sell to follow its value and your gains. Everything stays on this phone.</string>
+    <string name="portfolio_add">Add transaction</string>
+    <string name="portfolio_fab">Transaction</string>
+    <string name="portfolio_restore">Restore a backup</string>
+    <string name="portfolio_hide">Hide amounts</string>
+    <string name="portfolio_show">Show amounts</string>
+    <string name="a11y_more">More options</string>
+    <string name="a11y_allocation">Allocation: %1$s</string>
+
+    <!-- Position on the coin page -->
+    <string name="position_title">Your position</string>
+    <string name="position_quantity">Quantity</string>
+    <string name="position_value">Value</string>
+    <string name="position_avg_cost">Average cost</string>
+    <string name="position_closed">You don\'t hold any at the moment.</string>
+    <string name="position_add">Add to portfolio</string>
+    <string name="position_transactions">Transactions</string>
+    <string name="tx_row_buy">Bought %1$s</string>
+    <string name="tx_row_sell">Sold %1$s</string>
+    <string name="tx_row_at">at %1$s</string>
+
+    <!-- Transaction form -->
+    <string name="tx_new">New transaction</string>
+    <string name="tx_edit">Edit transaction</string>
+    <string name="tx_choose_coin">Choose a coin</string>
+    <string name="tx_change_coin">Change</string>
+    <string name="tx_buy">Buy</string>
+    <string name="tx_sell">Sell</string>
+    <string name="tx_quantity">Quantity</string>
+    <string name="tx_price">Price per %1$s</string>
+    <string name="tx_price_hint">Optional: without it the gain can\'t be calculated.</string>
+    <string name="tx_currency">Currency</string>
+    <string name="tx_date">Date</string>
+    <string name="tx_note">Note (optional)</string>
+    <string name="tx_total">Total: %1$s</string>
+    <string name="tx_error_quantity">Enter a quantity greater than zero.</string>
+    <string name="tx_error_price">Enter a valid price, or leave it empty.</string>
+    <string name="tx_error_sell">On that date you held only %1$s.</string>
+    <string name="tx_delete_title">Delete this transaction?</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_ok">OK</string>
+
+    <!-- Backup -->
+    <string name="backup_title">Backup and restore</string>
+    <string name="backup_summary">Favourites, portfolio and alerts in a file</string>
+    <string name="backup_intro">Save your favourites, portfolio and alerts in a JSON file and keep it wherever you like. Settings and the API key are not included.</string>
+    <string name="backup_export_title">Export</string>
+    <string name="backup_export_button">Save backup file</string>
+    <string name="backup_restore_title">Restore</string>
+    <string name="backup_restore_text">Replaces your current favourites, portfolio and alerts with those in the file.</string>
+    <string name="backup_restore_button">Choose file</string>
+    <string name="backup_confirm_title">Restore this backup?</string>
+    <string name="backup_confirm_text">Backup of %1$s: %2$s. Your current data will be replaced.</string>
+    <plurals name="backup_favorites">
+        <item quantity="one">%d favourite</item>
+        <item quantity="other">%d favourites</item>
+    </plurals>
+    <plurals name="backup_transactions">
+        <item quantity="one">%d transaction</item>
+        <item quantity="other">%d transactions</item>
+    </plurals>
+    <plurals name="backup_alerts">
+        <item quantity="one">%d alert</item>
+        <item quantity="other">%d alerts</item>
+    </plurals>
+    <string name="backup_exported">Backup saved</string>
+    <string name="backup_restored">Backup restored</string>
+    <string name="backup_error_invalid">This file is not a Specula backup.</string>
+    <string name="backup_error_newer">This backup comes from a newer version of Specula: update the app first.</string>
+    <string name="backup_error_io">Couldn\'t read or write the file.</string>
+
     <!-- Debug (debug builds only) -->
     <string name="debug_title" translatable="false">Developer tools</string>
     <string name="debug_summary" translatable="false">Simulate failing or frozen sources</string>
