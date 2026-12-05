@@ -2,8 +2,11 @@ package com.bbnss.purecrypto2.domain
 
 import com.bbnss.purecrypto2.core.format.Formatters
 import com.bbnss.purecrypto2.core.time.LocalDates
+import com.bbnss.purecrypto2.domain.model.ChartRange
+import com.bbnss.purecrypto2.domain.model.PricePoint
 import com.bbnss.purecrypto2.domain.model.QuoteCurrency
 import com.bbnss.purecrypto2.domain.portfolio.PortfolioCalculator
+import com.bbnss.purecrypto2.domain.portfolio.PriceLookup
 import com.bbnss.purecrypto2.domain.portfolio.Transaction
 import com.bbnss.purecrypto2.domain.portfolio.TxType
 import org.junit.Assert.assertEquals
@@ -77,5 +80,30 @@ class PortfolioHelpersTest {
         assertEquals("+$12.30", Formatters.signedPrice(12.3, QuoteCurrency.USD, Locale.US))
         assertEquals("-$4.10", Formatters.signedPrice(-4.1, QuoteCurrency.USD, Locale.US))
         assertEquals(Formatters.PLACEHOLDER, Formatters.signedPrice(null, QuoteCurrency.USD, Locale.US))
+    }
+}
+
+class PriceLookupTest {
+    private val hour = 60 * 60_000L
+    private val day = 24 * hour
+
+    @Test
+    fun rangeGrowsWithTheAgeAndStopsAtAYear() {
+        assertEquals(ChartRange.WEEK, PriceLookup.rangeFor(3 * day)!!.first)
+        assertEquals(ChartRange.MONTH, PriceLookup.rangeFor(20 * day)!!.first)
+        assertEquals(ChartRange.YEAR, PriceLookup.rangeFor(200 * day)!!.first)
+        assertEquals(null, PriceLookup.rangeFor(400 * day))
+        assertEquals(null, PriceLookup.rangeFor(-day))
+    }
+
+    @Test
+    fun closestPointWithinTolerance() {
+        val points = (0..10).map { PricePoint(it * day, 100.0 + it) }
+        val lookup = PriceLookup
+        assertEquals(103.0, lookup.closest(points, 3 * day + 5 * hour, 36 * hour)!!.price, 0.0)
+        assertEquals(104.0, lookup.closest(points, 3 * day + 13 * hour, 36 * hour)!!.price, 0.0)
+        // Far outside the data: nothing rather than a misleading price.
+        assertEquals(null, lookup.closest(points, 20 * day, 36 * hour))
+        assertEquals(null, lookup.closest(emptyList(), 0, 36 * hour))
     }
 }

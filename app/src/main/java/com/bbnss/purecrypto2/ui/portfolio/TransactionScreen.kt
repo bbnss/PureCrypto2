@@ -219,7 +219,7 @@ private fun TransactionForm(state: TxUiState, vm: TransactionViewModel, modifier
                 onValueChange = vm::setPrice,
                 label = { Text(stringResource(R.string.tx_price, coin.symbol)) },
                 isError = priceError,
-                supportingText = { Text(stringResource(if (priceError) R.string.tx_error_price else R.string.tx_price_hint)) },
+                supportingText = { Text(priceHint(state, priceError)) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Next),
                 modifier = Modifier.weight(1f),
@@ -291,6 +291,24 @@ private fun TransactionForm(state: TxUiState, vm: TransactionViewModel, modifier
         ) {
             DatePicker(pickerState)
         }
+    }
+}
+
+/** Error, or where the pre-filled price comes from while the user hasn't typed one. */
+@Composable
+private fun priceHint(state: TxUiState, error: Boolean): String {
+    val form = state.form
+    if (error) return stringResource(R.string.tx_error_price)
+    if (form.priceTouched || form.editingId != 0L) return stringResource(R.string.tx_price_hint)
+    return when (val s = state.suggestion) {
+        PriceSuggestion.Loading -> stringResource(R.string.tx_price_loading)
+        PriceSuggestion.Unavailable -> stringResource(R.string.tx_price_unavailable)
+        is PriceSuggestion.Historical -> stringResource(
+            R.string.tx_price_historical,
+            DateFormat.getDateInstance(DateFormat.MEDIUM, currentLocale()).format(Date(s.time)),
+            s.source?.displayName ?: "—",
+        )
+        else -> stringResource(R.string.tx_price_hint)
     }
 }
 

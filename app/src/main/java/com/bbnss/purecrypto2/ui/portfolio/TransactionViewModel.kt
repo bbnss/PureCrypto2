@@ -10,7 +10,10 @@ import com.bbnss.purecrypto2.core.format.Formatters
 import com.bbnss.purecrypto2.di.AppContainer
 import com.bbnss.purecrypto2.domain.model.QuoteCurrency
 import com.bbnss.purecrypto2.domain.model.SearchResult
+import com.bbnss.purecrypto2.core.time.LocalDates
+import com.bbnss.purecrypto2.domain.model.ProviderId
 import com.bbnss.purecrypto2.domain.portfolio.PortfolioCalculator
+import com.bbnss.purecrypto2.domain.portfolio.PriceLookup
 import com.bbnss.purecrypto2.domain.portfolio.Transaction
 import com.bbnss.purecrypto2.domain.portfolio.TxType
 import com.bbnss.purecrypto2.ui.appViewModelFactory
@@ -24,6 +27,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
@@ -61,9 +65,21 @@ data class TxErrors(
     val any get() = coin || quantity || price || sellExceeds != null
 }
 
+/** Where the pre-filled price comes from. */
+sealed interface PriceSuggestion {
+    data object None : PriceSuggestion
+    /** Today: the live price. */
+    data class Live(val price: Double?) : PriceSuggestion
+    data object Loading : PriceSuggestion
+    /** A past day: the chart point nearest to the transaction time. */
+    data class Historical(val price: Double, val time: Long, val source: ProviderId?) : PriceSuggestion
+    /** Too old for the free sources, or none answered. */
+    data object Unavailable : PriceSuggestion
+}
+
 data class TxUiState(
     val form: TxForm = TxForm(),
-    val currentPrice: Double? = null,
+    val suggestion: PriceSuggestion = PriceSuggestion.None,
     val held: Double = 0.0,
     val query: String = "",
     val results: List<SearchResult> = emptyList(),
@@ -79,9 +95,23 @@ class TransactionViewModel(private val c: AppContainer, handle: SavedStateHandle
 
     private val coinAndCurrency = form.map { it.coin?.id to it.currency }.distinctUntilChanged()
 
-    private val currentPrice = coinAndCurrency.flatMapLatest { (id, cur) ->
-        if (id == null) flowOf(null) else c.market.observeCoin(cur, id).map { it?.coin?.price }
-    }
+    // Today the live price; a past day the price from the chart history of that day.
+    private val suggestion: StateFlow<PriceSuggestion> = form
+        .map { f -> Triple(f.coin, f.currency, f.timestamp.takeIf { f.loaded }) }
+        .distinctUntilChanged()
+        .flatMapLatest { (coin, cur, time) ->
+            val now = System.currentTimeMillis()
+            when {
+                coin == null || time == null -> flowOf(PriceSuggestion.None)
+                LocalDates.toPickerDay(time) == LocalDates.toPickerDay(now) ->
+                    c.market.observeCoin(cur, coin.id).map { PriceSuggestion.Live(it?.coin?.price) }
+                else -> flow {
+                    emit(PriceSuggestion.Loading)
+                    emit(historicalPrice(coin, cur, time, now))
+                }
+            }
+        }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, PriceSuggestion.None)
 
     private val held = form.map { Triple(it.coin?.id, it.timestamp, it.editingId) }.distinctUntilChanged()
         .flatMapLatest { (id, time, editing) ->
@@ -98,8 +128,8 @@ class TransactionViewModel(private val c: AppContainer, handle: SavedStateHandle
         }
     }
 
-    val state: StateFlow<TxUiState> = combine(form, currentPrice, held, query, results) { f, price, h, q, r ->
-        TxUiState(f, price, h, q, r, validate(f, h), total(f))
+    val state: StateFlow<TxUiState> = combine(form, suggestion, held, query, results) { f, s, h, q, r ->
+        TxUiState(f, s, h, q, r, validate(f, h), total(f))
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), TxUiState())
 
     init {
@@ -131,11 +161,27 @@ class TransactionViewModel(private val c: AppContainer, handle: SavedStateHandle
         viewModelScope.launch {
             coinAndCurrency.collect { (id, cur) -> if (id != null) attempt { c.market.ensureCoins(cur, listOf(id)) } }
         }
+        // Pre-fill the price until the user types one.
         viewModelScope.launch {
-            currentPrice.collect { price ->
-                if (price != null) form.update { if (!it.priceTouched && it.editingId == 0L) it.copy(price = Formatters.editable(price)) else it }
+            suggestion.collect { s ->
+                form.update { f ->
+                    if (f.priceTouched || f.editingId != 0L) return@update f
+                    when (s) {
+                        is PriceSuggestion.Live -> s.price?.let { f.copy(price = Formatters.editable(it)) } ?: f
+                        is PriceSuggestion.Historical -> f.copy(price = Formatters.editable(s.price))
+                        PriceSuggestion.Loading, PriceSuggestion.Unavailable -> f.copy(price = "")
+                        PriceSuggestion.None -> f
+                    }
+                }
             }
         }
+    }
+
+    private suspend fun historicalPrice(coin: CoinRef, currency: QuoteCurrency, time: Long, now: Long): PriceSuggestion {
+        val (range, tolerance) = PriceLookup.rangeFor(now - time) ?: return PriceSuggestion.Unavailable
+        val history = attempt { c.market.history(coin.id, coin.symbol, currency, range) } ?: return PriceSuggestion.Unavailable
+        val point = PriceLookup.closest(history.points, time, tolerance) ?: return PriceSuggestion.Unavailable
+        return PriceSuggestion.Historical(point.price, point.time, history.source)
     }
 
     fun setQuery(value: String) {

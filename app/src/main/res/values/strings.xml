@@ -200,6 +200,9 @@
     <string name="tx_quantity">Quantity</string>
     <string name="tx_price">Price per %1$s</string>
     <string name="tx_price_hint">Optional: without it the gain can\'t be calculated.</string>
+    <string name="tx_price_loading">Looking up the price on that day…</string>
+    <string name="tx_price_historical">Price on %1$s from %2$s. You can change it.</string>
+    <string name="tx_price_unavailable">No price found for that day: enter it yourself. Free sources only go back one year.</string>
     <string name="tx_currency">Currency</string>
     <string name="tx_date">Date</string>
     <string name="tx_note">Note (optional)</string>

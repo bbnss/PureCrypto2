@@ -200,6 +200,9 @@
     <string name="tx_quantity">Quantità</string>
     <string name="tx_price">Prezzo per 1 %1$s</string>
     <string name="tx_price_hint">Facoltativo: senza prezzo il guadagno non si può calcolare.</string>
+    <string name="tx_price_loading">Cerco il prezzo di quel giorno…</string>
+    <string name="tx_price_historical">Prezzo del %1$s da %2$s. Puoi modificarlo.</string>
+    <string name="tx_price_unavailable">Nessun prezzo trovato per quel giorno: inseriscilo a mano. Le fonti gratuite arrivano fino a un anno fa.</string>
     <string name="tx_currency">Valuta</string>
     <string name="tx_date">Data</string>
     <string name="tx_note">Nota (facoltativa)</string>
