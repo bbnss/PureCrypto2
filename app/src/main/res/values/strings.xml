@@ -123,7 +123,7 @@
     <string name="settings_dynamic_color">Dynamic colours</string>
     <string name="settings_dynamic_color_summary">Use colours from your wallpaper (Material You)</string>
     <string name="settings_show_mood">Market mood card</string>
-    <string name="settings_show_mood_summary">Fear &amp; Greed, market cap, dominance and fees, expanded</string>
+    <string name="settings_show_mood_summary">Fear &amp; Greed and market cap above the list. Tap the card for more.</string>
     <string name="sources_intro">Sources are tried in this order. Specula switches automatically when one fails, sends frozen data or disagrees with an independent exchange.</string>
     <string name="provider_desc_coingecko">Full market, charts and search. Primary source.</string>
     <string name="provider_desc_coinpaprika">Full market and global data, no key needed.</string>

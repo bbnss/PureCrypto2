@@ -81,7 +81,8 @@ class SettingsRepository(context: Context) {
         val hideAmounts = booleanPreferencesKey("hide_amounts")
         val sortField = stringPreferencesKey("sort_field")
         val sortAscending = booleanPreferencesKey("sort_ascending")
-        val showMood = booleanPreferencesKey("show_mood")
+        // "show_mood" used to mean "expanded"; a new key so nobody finds the card hidden.
+        val showMood = booleanPreferencesKey("mood_card_visible")
         val briefingEnabled = booleanPreferencesKey("briefing_enabled")
         val briefingMinutes = intPreferencesKey("briefing_minutes")
     }

@@ -23,6 +23,8 @@ private val Context.container: AppContainer get() = (applicationContext as Specu
 class AlertCheckWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
         val c = applicationContext.container
+        // An alert that fires while notifications are off would switch itself off unseen: keep it waiting.
+        if (!Notifier.canNotify(applicationContext, Notifier.CHANNEL_ALERTS)) return Result.success()
         val alerts = c.alerts.enabled()
         if (alerts.isEmpty()) return Result.success()
         val now = System.currentTimeMillis()
@@ -61,7 +63,8 @@ class BriefingWorker(context: Context, params: WorkerParameters) : CoroutineWork
         val scheduledAt = inputData.getLong(KEY_AT, 0L)
         // Phone off or offline all morning: a "morning" briefing in the evening is just noise.
         val tooLate = scheduledAt > 0 && now - scheduledAt > MAX_DELAY_MILLIS
-        if (test || !tooLate) attempt { send(c, settings.currency) }
+        val canNotify = Notifier.canNotify(applicationContext, Notifier.CHANNEL_BRIEFING)
+        if (canNotify && (test || !tooLate)) attempt { send(c, settings.currency) }
         if (!test) BackgroundWork.scheduleNextBriefing(applicationContext, settings.briefingMinutes)
         return Result.success()
     }

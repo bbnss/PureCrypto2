@@ -161,12 +161,12 @@ fun MarketScreen(
                 item(key = "banner", contentType = "banner") {
                     DataBanner(state.status, now, onDetails = { showStatus = true }, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
                 }
-                if (!searching && state.query.isEmpty()) {
+                if (state.showMood && !searching && state.query.isEmpty()) {
                     item(key = "mood", contentType = "mood") {
                         MoodCard(
                             state.mood,
-                            expanded = state.showMood,
-                            onToggle = { vm.setShowMood(!state.showMood) },
+                            expanded = state.moodExpanded,
+                            onToggle = vm::toggleMood,
                             modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                         )
                     }

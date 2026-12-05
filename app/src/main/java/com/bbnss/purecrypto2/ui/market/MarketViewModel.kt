@@ -31,6 +31,7 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.Dispatchers
 
@@ -50,6 +51,8 @@ data class MarketUiState(
     val status: MarketStatus = MarketStatus(QuoteCurrency.USD),
     val mood: MarketMood = MarketMood(),
     val showMood: Boolean = true,
+    /** The mood card opens compact at every launch; this is just for the session. */
+    val moodExpanded: Boolean = false,
     val refreshing: Boolean = false,
     val loadingMore: Boolean = false,
     val canLoadMore: Boolean = false,
@@ -103,9 +106,11 @@ class MarketViewModel(private val c: AppContainer) : ViewModel() {
 
     private val controls = combine(query, filter, refreshing, loadingMore, otherResults, ::Controls)
 
+    private val moodExpanded = MutableStateFlow(false)
+
     val state: StateFlow<MarketUiState> = combine(
-        c.settings.settings, data, controls, c.market.providerHealth,
-    ) { s, d, ctl, health ->
+        c.settings.settings, data, controls, c.market.providerHealth, moodExpanded,
+    ) { s, d, ctl, health, expanded ->
         val q = ctl.query.trim()
         val base = when (ctl.filter) {
             MarketFilter.ALL -> d.top
@@ -128,6 +133,7 @@ class MarketViewModel(private val c: AppContainer) : ViewModel() {
             status = d.status,
             mood = d.mood,
             showMood = s.showMood,
+            moodExpanded = expanded,
             refreshing = ctl.refreshing,
             loadingMore = ctl.loadingMore,
             canLoadMore = ctl.filter == MarketFilter.ALL && q.isEmpty() && !d.status.partial &&
@@ -207,9 +213,7 @@ class MarketViewModel(private val c: AppContainer) : ViewModel() {
         viewModelScope.launch { c.settings.setCurrency(value) }
     }
 
-    fun setShowMood(value: Boolean) {
-        viewModelScope.launch { c.settings.setShowMood(value) }
-    }
+    fun toggleMood() = moodExpanded.update { !it }
 
     fun toggleFavorite(coin: MarketCoin) {
         val isFavorite = coin.id in state.value.favorites

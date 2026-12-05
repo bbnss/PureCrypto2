@@ -122,7 +122,7 @@
     <string name="settings_dynamic_color">Colori dinamici</string>
     <string name="settings_dynamic_color_summary">Usa i colori dello sfondo (Material You)</string>
     <string name="settings_show_mood">Scheda umore del mercato</string>
-    <string name="settings_show_mood_summary">Fear &amp; Greed, capitalizzazione, dominanza e commissioni, espansa</string>
+    <string name="settings_show_mood_summary">Fear &amp; Greed e capitalizzazione sopra la lista. Tocca la scheda per i dettagli.</string>
     <string name="sources_intro">Le fonti vengono provate in questo ordine. Specula cambia fonte da solo quando una non risponde, invia dati fermi o non concorda con un exchange indipendente.</string>
     <string name="provider_desc_coingecko">Mercato completo, grafici e ricerca. Fonte principale.</string>
     <string name="provider_desc_coinpaprika">Mercato completo e dati globali, senza chiave.</string>

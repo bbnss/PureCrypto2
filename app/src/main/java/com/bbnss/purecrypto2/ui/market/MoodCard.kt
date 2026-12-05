@@ -1,6 +1,6 @@
 package com.bbnss.purecrypto2.ui.market
 
-import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -27,6 +27,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -52,120 +53,170 @@ private const val MEMPOOL = "mempool.space"
 
 private val GaugeColors = listOf(Color(0xFFD93025), Color(0xFFF29900), Color(0xFFFBBC04), Color(0xFF9CCC65), Color(0xFF1E8E3E))
 
+/**
+ * Starts compact (gauge, value and total market cap on one row); tapping it shows everything.
+ * The sources stay visible in both forms because alternative.me and CoinGecko ask for credit next
+ * to their data.
+ */
 @Composable
 fun MoodCard(mood: MarketMood, expanded: Boolean, onToggle: () -> Unit, modifier: Modifier = Modifier) {
+    Card(
+        modifier = modifier.fillMaxWidth().animateContentSize(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+    ) {
+        if (expanded) FullMood(mood, onToggle) else CompactMood(mood, onToggle)
+    }
+}
+
+@Composable
+private fun CompactMood(mood: MarketMood, onToggle: () -> Unit) {
     val locale = currentLocale()
     val fng = mood.fearGreed
     val global = mood.global
-    Card(
-        modifier = modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clickable(onClickLabel = stringResource(R.string.a11y_expand), onClick = onToggle)
+            .padding(start = 12.dp, end = 8.dp, top = 10.dp, bottom = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .clickable(onClick = onToggle)
-                .padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = if (expanded) 4.dp else 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(stringResource(R.string.mood_title), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
-            if (!expanded) {
-                // Collapsed: the essentials on one line.
-                val summary = listOfNotNull(
-                    fng?.let { "${fearGreedLabel(it.level)} ${it.value}" },
-                    global?.totalMarketCap?.let { stringResource(R.string.mood_cap_short, Formatters.compact(it, global.currency, locale)) },
-                ).joinToString(" · ")
-                Text(summary, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
-            }
-            Icon(
-                if (expanded) AppIcons.ExpandLess else AppIcons.ExpandMore,
-                contentDescription = stringResource(if (expanded) R.string.a11y_collapse else R.string.a11y_expand),
-                modifier = Modifier.padding(start = 4.dp),
+        if (fng != null) {
+            // The gauge tells screen readers "Fear & greed 62, Greed": the texts beside it would repeat it.
+            FearGreedGauge(fng.value, Modifier.size(width = 52.dp, height = 28.dp))
+            Spacer(Modifier.width(10.dp))
+            Text(
+                fng.value.toString(),
+                style = MaterialTheme.typography.titleLarge.tabular(),
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.clearAndSetSemantics {},
             )
+            Spacer(Modifier.width(8.dp))
+            Column(Modifier.weight(1f)) {
+                Text(
+                    fearGreedLabel(fng.level),
+                    style = MaterialTheme.typography.labelLarge,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.clearAndSetSemantics {},
+                )
+                mood.fearGreedSource?.let {
+                    Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+            }
+        } else {
+            Text(stringResource(R.string.mood_title), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
         }
-        AnimatedVisibility(expanded) {
-            Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.width(124.dp)) {
-                        if (fng != null) {
-                            FearGreedGauge(fng.value, Modifier.size(width = 104.dp, height = 56.dp))
-                            Text(
-                                fng.value.toString(),
-                                style = MaterialTheme.typography.titleLarge.tabular(),
-                                fontWeight = FontWeight.Bold,
-                            )
-                            Text(
-                                fearGreedLabel(fng.level),
-                                style = MaterialTheme.typography.labelMedium,
-                                textAlign = TextAlign.Center,
-                            )
-                            fng.history.getOrNull(1)?.let { yesterday ->
-                                Text(
-                                    stringResource(R.string.fng_yesterday, yesterday),
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
-                        } else {
-                            Text(Formatters.PLACEHOLDER, style = MaterialTheme.typography.headlineSmall)
-                        }
+        if (global?.totalMarketCap != null) {
+            Spacer(Modifier.width(8.dp))
+            Column(horizontalAlignment = Alignment.End) {
+                Text(
+                    stringResource(R.string.mood_cap_short, Formatters.compact(global.totalMarketCap, global.currency, locale)),
+                    style = MaterialTheme.typography.bodyMedium.tabular(),
+                    fontWeight = FontWeight.Medium,
+                    maxLines = 1,
+                )
+                if (global.marketCapChange24h != null) ChangeText(global.marketCapChange24h, style = MaterialTheme.typography.labelSmall)
+            }
+        }
+        Icon(AppIcons.ExpandMore, contentDescription = null, modifier = Modifier.padding(start = 4.dp))
+    }
+}
+
+@Composable
+private fun FullMood(mood: MarketMood, onToggle: () -> Unit) {
+    val locale = currentLocale()
+    val fng = mood.fearGreed
+    val global = mood.global
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clickable(onClickLabel = stringResource(R.string.a11y_collapse), onClick = onToggle)
+            .padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(stringResource(R.string.mood_title), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+        Icon(AppIcons.ExpandLess, contentDescription = null, modifier = Modifier.padding(start = 4.dp))
+    }
+    Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.width(124.dp)) {
+                if (fng != null) {
+                    FearGreedGauge(fng.value, Modifier.size(width = 104.dp, height = 56.dp))
+                    Text(
+                        fng.value.toString(),
+                        style = MaterialTheme.typography.titleLarge.tabular(),
+                        fontWeight = FontWeight.Bold,
+                    )
+                    Text(
+                        fearGreedLabel(fng.level),
+                        style = MaterialTheme.typography.labelMedium,
+                        textAlign = TextAlign.Center,
+                    )
+                    fng.history.getOrNull(1)?.let { yesterday ->
+                        Text(
+                            stringResource(R.string.fng_yesterday, yesterday),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
                     }
-                    Spacer(Modifier.width(12.dp))
-                    Column(verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.weight(1f)) {
-                        MoodStat(stringResource(R.string.mood_market_cap)) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text(
-                                    Formatters.compact(global?.totalMarketCap, global?.currency, locale),
-                                    style = MaterialTheme.typography.bodyMedium.tabular(),
-                                    fontWeight = FontWeight.Medium,
-                                )
-                                if (global?.marketCapChange24h != null) {
-                                    Spacer(Modifier.width(6.dp))
-                                    ChangeText(global.marketCapChange24h, style = MaterialTheme.typography.bodySmall)
-                                }
-                            }
-                        }
-                        MoodStat(stringResource(R.string.mood_volume)) {
-                            Text(
-                                Formatters.compact(global?.totalVolume24h, global?.currency, locale),
-                                style = MaterialTheme.typography.bodyMedium.tabular(),
-                                fontWeight = FontWeight.Medium,
-                            )
-                        }
-                        MoodStat(stringResource(R.string.mood_btc_dominance)) {
-                            Text(
-                                global?.btcDominance?.let { Formatters.plain(it, 1, locale) + "%" } ?: Formatters.PLACEHOLDER,
-                                style = MaterialTheme.typography.bodyMedium.tabular(),
-                                fontWeight = FontWeight.Medium,
-                            )
-                        }
-                        MoodStat(stringResource(R.string.mood_btc_fees)) {
-                            Text(
-                                mood.fees?.let { stringResource(R.string.mood_fees_value, it.fastest, it.halfHour, it.hour) }
-                                    ?: Formatters.PLACEHOLDER,
-                                style = MaterialTheme.typography.bodyMedium.tabular(),
-                                fontWeight = FontWeight.Medium,
-                            )
+                } else {
+                    Text(Formatters.PLACEHOLDER, style = MaterialTheme.typography.headlineSmall)
+                }
+            }
+            Spacer(Modifier.width(12.dp))
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.weight(1f)) {
+                MoodStat(stringResource(R.string.mood_market_cap)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            Formatters.compact(global?.totalMarketCap, global?.currency, locale),
+                            style = MaterialTheme.typography.bodyMedium.tabular(),
+                            fontWeight = FontWeight.Medium,
+                        )
+                        if (global?.marketCapChange24h != null) {
+                            Spacer(Modifier.width(6.dp))
+                            ChangeText(global.marketCapChange24h, style = MaterialTheme.typography.bodySmall)
                         }
                     }
                 }
-                // alternative.me and CoinGecko ask for the source next to their data: one short line.
-                val sources = listOfNotNull(
-                    mood.fearGreedSource,
-                    global?.source?.displayName,
-                    mood.fees?.let { MEMPOOL },
-                ).distinct().joinToString(" · ")
-                if (sources.isNotEmpty()) {
-                    Spacer(Modifier.height(6.dp))
+                MoodStat(stringResource(R.string.mood_volume)) {
                     Text(
-                        stringResource(R.string.mood_sources, sources),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                        Formatters.compact(global?.totalVolume24h, global?.currency, locale),
+                        style = MaterialTheme.typography.bodyMedium.tabular(),
+                        fontWeight = FontWeight.Medium,
+                    )
+                }
+                MoodStat(stringResource(R.string.mood_btc_dominance)) {
+                    Text(
+                        global?.btcDominance?.let { Formatters.plain(it, 1, locale) + "%" } ?: Formatters.PLACEHOLDER,
+                        style = MaterialTheme.typography.bodyMedium.tabular(),
+                        fontWeight = FontWeight.Medium,
+                    )
+                }
+                MoodStat(stringResource(R.string.mood_btc_fees)) {
+                    Text(
+                        mood.fees?.let { stringResource(R.string.mood_fees_value, it.fastest, it.halfHour, it.hour) }
+                            ?: Formatters.PLACEHOLDER,
+                        style = MaterialTheme.typography.bodyMedium.tabular(),
+                        fontWeight = FontWeight.Medium,
                     )
                 }
             }
+        }
+        // alternative.me and CoinGecko ask for the source next to their data: one short line.
+        val sources = listOfNotNull(
+            mood.fearGreedSource,
+            global?.source?.displayName,
+            mood.fees?.let { MEMPOOL },
+        ).distinct().joinToString(" · ")
+        if (sources.isNotEmpty()) {
+            Spacer(Modifier.height(6.dp))
+            Text(
+                stringResource(R.string.mood_sources, sources),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
     }
 }

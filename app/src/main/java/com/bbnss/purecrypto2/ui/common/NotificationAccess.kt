@@ -21,6 +21,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import com.bbnss.purecrypto2.notify.Notifier
+import com.bbnss.purecrypto2.work.BackgroundWork
 
 /**
  * Notification permission and state, kept at the top of the UI so a request started on one screen
@@ -44,6 +45,8 @@ class NotificationAccess internal constructor(private val context: Context) {
 
     internal fun onResult(granted: Boolean) {
         refresh()
+        // Alerts already true were held back while notifications were off: check them now.
+        if (granted) BackgroundWork.checkAlertsNow(context)
         if (!granted && settingsIfDenied) openSettings()
         settingsIfDenied = false
     }
