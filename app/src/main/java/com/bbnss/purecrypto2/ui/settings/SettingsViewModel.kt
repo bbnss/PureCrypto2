@@ -27,6 +27,8 @@ class SettingsViewModel(private val c: AppContainer) : ViewModel() {
     fun setShowMood(value: Boolean) = launch { c.settings.setShowMood(value) }
     fun setProviderEnabled(id: ProviderId, enabled: Boolean) = launch { c.settings.setProviderEnabled(id, enabled) }
     fun setCoinGeckoKey(value: String) = launch { c.settings.setCoinGeckoApiKey(value) }
+    fun setBriefing(enabled: Boolean, minutes: Int) = launch { c.settings.setBriefing(enabled, minutes) }
+    fun setBackgroundInterval(minutes: Int) = launch { c.settings.setBackgroundInterval(minutes) }
 
     fun move(id: ProviderId, delta: Int) = launch {
         val order = c.settings.current().providerOrder.toMutableList()
@@ -51,5 +53,7 @@ class SettingsViewModel(private val c: AppContainer) : ViewModel() {
     companion object {
         val Factory = appViewModelFactory { SettingsViewModel(it) }
         val REFRESH_OPTIONS = listOf(60, 120, 300, 600)
+        /** WorkManager can't run periodic work more often than every 15 minutes. */
+        val BACKGROUND_OPTIONS = listOf(15, 30, 60, 120)
     }
 }

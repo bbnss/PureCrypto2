@@ -246,6 +246,69 @@
     <string name="backup_error_newer">Questo backup viene da una versione più recente di Specula: aggiorna prima l\'app.</string>
     <string name="backup_error_io">Impossibile leggere o scrivere il file.</string>
 
+    <!-- Avvisi -->
+    <string name="alerts_empty_title">Nessun avviso</string>
+    <string name="alerts_empty_text">Ricevi una notifica quando una crypto supera un prezzo o si muove molto.</string>
+    <string name="alerts_add">Crea avviso</string>
+    <string name="alerts_fab">Avviso</string>
+    <string name="alert_new">Nuovo avviso</string>
+    <string name="alert_edit">Modifica avviso</string>
+    <string name="alert_type_above">Il prezzo sale sopra</string>
+    <string name="alert_type_below">Il prezzo scende sotto</string>
+    <string name="alert_type_1h">Sale o scende in 1 ora</string>
+    <string name="alert_type_24h">Sale o scende in 24 ore</string>
+    <string name="alert_threshold_price">Prezzo</string>
+    <string name="alert_threshold_change">Variazione</string>
+    <string name="alert_now">Ora %1$s</string>
+    <string name="alert_already_met">Già vero adesso: riceverai l\'avviso al prossimo controllo.</string>
+    <string name="alert_repeat">Ripeti</string>
+    <string name="alert_repeat_summary">Avvisa ogni volta che succede. Se spento, l\'avviso si disattiva dopo la prima volta.</string>
+    <string name="alert_error_threshold">Inserisci un valore maggiore di zero.</string>
+    <string name="alert_delete_title">Eliminare questo avviso?</string>
+    <string name="cond_above">Sopra %1$s</string>
+    <string name="cond_below">Sotto %1$s</string>
+    <string name="cond_1h">±%1$s in 1h</string>
+    <string name="cond_24h">±%1$s in 24h</string>
+    <string name="alert_once">Una volta</string>
+    <string name="alert_repeating">Ripetuto</string>
+    <string name="alert_triggered">Scattato %1$s</string>
+    <string name="a11y_alert_switch">Avviso per %1$s</string>
+    <string name="alerts_notifications_off">Le notifiche sono disattivate: gli avvisi non possono arrivarti.</string>
+    <string name="action_turn_on">Attiva</string>
+    <plurals name="alerts_schedule">
+        <item quantity="one">Controllati circa ogni minuto con la connessione attiva. Il risparmio energetico può ritardare i controlli.</item>
+        <item quantity="many">Controllati circa ogni %1$d minuti con la connessione attiva. Il risparmio energetico può ritardare i controlli.</item>
+        <item quantity="other">Controllati circa ogni %1$d minuti con la connessione attiva. Il risparmio energetico può ritardare i controlli.</item>
+    </plurals>
+    <string name="action_battery_settings">Impostazioni batteria</string>
+
+    <!-- Notifiche -->
+    <string name="notif_channel_alerts">Avvisi di prezzo</string>
+    <string name="notif_channel_alerts_desc">Quando una crypto supera il tuo prezzo o si muove molto</string>
+    <string name="notif_channel_briefing">Riepilogo del mattino</string>
+    <string name="notif_channel_briefing_desc">Un riepilogo quotidiano delle tue crypto</string>
+    <string name="notif_above">%1$s è sopra %2$s</string>
+    <string name="notif_below">%1$s è sotto %2$s</string>
+    <string name="notif_move_1h">%1$s: %2$s in 1 ora</string>
+    <string name="notif_move_24h">%1$s: %2$s in 24 ore</string>
+    <string name="notif_now">Ora %1$s · 24h %2$s</string>
+    <string name="notif_alert_off">Questo avviso ora è disattivato.</string>
+    <string name="briefing_title">Il tuo riepilogo del mattino</string>
+    <string name="briefing_portfolio">Portfolio %1$s (%2$s in 24h)</string>
+    <string name="briefing_market">Capitalizzazione %1$s (%2$s in 24h)</string>
+    <string name="briefing_fng">Fear &amp; Greed %1$d · %2$s</string>
+
+    <!-- Impostazioni: notifiche -->
+    <string name="settings_section_notifications">Notifiche</string>
+    <string name="settings_briefing">Riepilogo del mattino</string>
+    <string name="settings_briefing_summary">Ogni giorno alle %1$s: preferiti, portfolio e umore del mercato</string>
+    <string name="settings_briefing_off">Un riepilogo quotidiano di preferiti, portfolio e umore del mercato</string>
+    <string name="settings_briefing_time">Orario del riepilogo</string>
+    <string name="settings_background">Controllo degli avvisi</string>
+    <string name="background_every_min">Circa ogni %1$d min</string>
+    <string name="settings_notifications_off">Le notifiche di Specula sono disattivate</string>
+    <string name="settings_notifications_off_summary">Tocca per aprire le impostazioni di sistema</string>
+
     <!-- Accessibilità -->
     <string name="a11y_back">Indietro</string>
     <string name="a11y_search">Cerca</string>

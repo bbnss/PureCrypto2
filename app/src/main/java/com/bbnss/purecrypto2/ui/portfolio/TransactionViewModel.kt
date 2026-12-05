@@ -17,21 +17,19 @@ import com.bbnss.purecrypto2.domain.portfolio.PriceLookup
 import com.bbnss.purecrypto2.domain.portfolio.Transaction
 import com.bbnss.purecrypto2.domain.portfolio.TxType
 import com.bbnss.purecrypto2.ui.appViewModelFactory
+import com.bbnss.purecrypto2.ui.common.coinChoices
 import com.bbnss.purecrypto2.ui.navigation.TransactionRoute
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -87,7 +85,7 @@ data class TxUiState(
     val total: Double? = null,
 )
 
-@OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
+@OptIn(ExperimentalCoroutinesApi::class)
 class TransactionViewModel(private val c: AppContainer, handle: SavedStateHandle) : ViewModel() {
     private val route = handle.toRoute<TransactionRoute>()
     private val form = MutableStateFlow(TxForm())
@@ -119,14 +117,7 @@ class TransactionViewModel(private val c: AppContainer, handle: SavedStateHandle
             else c.portfolio.observeForCoin(id).map { PortfolioCalculator.heldQuantity(it, id, time, excludeId = editing) }
         }
 
-    private val results = query.map { it.trim() }.distinctUntilChanged().debounce(300).mapLatest { q ->
-        val cur = c.settings.settings.first().currency
-        if (q.isEmpty()) {
-            c.market.observeTopList(cur).first().take(50).map { SearchResult(it.coin.id, it.coin.symbol, it.coin.name, it.coin.imageUrl, it.coin.rank) }
-        } else {
-            attempt { c.market.search(cur, q) }.orEmpty()
-        }
-    }
+    private val results = c.coinChoices(query)
 
     val state: StateFlow<TxUiState> = combine(form, suggestion, held, query, results) { f, s, h, q, r ->
         TxUiState(f, s, h, q, r, validate(f, h), total(f))

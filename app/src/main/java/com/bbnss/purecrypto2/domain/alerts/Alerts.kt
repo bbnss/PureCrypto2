@@ -49,6 +49,19 @@ object AlertEvaluator {
     const val COOLDOWN_1H_MILLIS = 60 * 60_000L
     const val COOLDOWN_24H_MILLIS = 6 * 60 * 60_000L
 
+    /** The value an alert of [type] watches: price or 1h/24h change. */
+    fun observed(type: AlertType, coin: MarketCoin): Double? = when (type) {
+        AlertType.PRICE_ABOVE, AlertType.PRICE_BELOW -> coin.price
+        AlertType.CHANGE_1H -> coin.change1h
+        AlertType.CHANGE_24H -> coin.change24h
+    }
+
+    fun isMet(type: AlertType, threshold: Double, observed: Double): Boolean = when (type) {
+        AlertType.PRICE_ABOVE -> observed >= threshold
+        AlertType.PRICE_BELOW -> observed <= threshold
+        AlertType.CHANGE_1H, AlertType.CHANGE_24H -> abs(observed) >= threshold
+    }
+
     /** [quotes] maps (coinId, currency) to the latest quote. */
     fun evaluate(alerts: List<Alert>, quotes: Map<Pair<String, QuoteCurrency>, MarketCoin>, now: Long): AlertEvaluation {
         val triggers = mutableListOf<AlertTrigger>()
@@ -56,16 +69,8 @@ object AlertEvaluator {
         for (alert in alerts) {
             if (!alert.enabled) continue
             val coin = quotes[alert.coinId to alert.currency] ?: continue
-            val observed = when (alert.type) {
-                AlertType.PRICE_ABOVE, AlertType.PRICE_BELOW -> coin.price
-                AlertType.CHANGE_1H -> coin.change1h ?: continue
-                AlertType.CHANGE_24H -> coin.change24h ?: continue
-            }
-            val conditionMet = when (alert.type) {
-                AlertType.PRICE_ABOVE -> observed >= alert.threshold
-                AlertType.PRICE_BELOW -> observed <= alert.threshold
-                AlertType.CHANGE_1H, AlertType.CHANGE_24H -> abs(observed) >= alert.threshold
-            }
+            val observed = observed(alert.type, coin) ?: continue
+            val conditionMet = isMet(alert.type, alert.threshold, observed)
             val reset = when (alert.type) {
                 AlertType.PRICE_ABOVE -> observed < alert.threshold * (1 - PRICE_HYSTERESIS)
                 AlertType.PRICE_BELOW -> observed > alert.threshold * (1 + PRICE_HYSTERESIS)

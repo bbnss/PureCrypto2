@@ -37,6 +37,7 @@ import com.bbnss.purecrypto2.R
 import com.bbnss.purecrypto2.core.format.Formatters
 import com.bbnss.purecrypto2.data.repository.MarketMood
 import com.bbnss.purecrypto2.domain.model.FearGreedLevel
+import com.bbnss.purecrypto2.notify.labelRes
 import com.bbnss.purecrypto2.ui.common.ChangeText
 import com.bbnss.purecrypto2.ui.common.currentLocale
 import com.bbnss.purecrypto2.ui.icons.AppIcons
@@ -45,15 +46,7 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 @Composable
-fun fearGreedLabel(level: FearGreedLevel): String = stringResource(
-    when (level) {
-        FearGreedLevel.EXTREME_FEAR -> R.string.fng_extreme_fear
-        FearGreedLevel.FEAR -> R.string.fng_fear
-        FearGreedLevel.NEUTRAL -> R.string.fng_neutral
-        FearGreedLevel.GREED -> R.string.fng_greed
-        FearGreedLevel.EXTREME_GREED -> R.string.fng_extreme_greed
-    },
-)
+fun fearGreedLabel(level: FearGreedLevel): String = stringResource(level.labelRes())
 
 private const val MEMPOOL = "mempool.space"
 

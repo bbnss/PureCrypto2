@@ -13,8 +13,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -27,7 +25,6 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -47,8 +44,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -67,6 +62,8 @@ import com.bbnss.purecrypto2.domain.model.QuoteCurrency
 import com.bbnss.purecrypto2.domain.portfolio.TxType
 import com.bbnss.purecrypto2.ui.common.AppScaffold
 import com.bbnss.purecrypto2.ui.common.CoinIcon
+import com.bbnss.purecrypto2.ui.common.CoinPicker
+import com.bbnss.purecrypto2.ui.common.CurrencyButton
 import com.bbnss.purecrypto2.ui.common.currentLocale
 import com.bbnss.purecrypto2.ui.icons.AppIcons
 import com.bbnss.purecrypto2.ui.market.currencyLabel
@@ -99,7 +96,7 @@ fun TransactionScreen(onDone: () -> Unit, vm: TransactionViewModel = viewModel(f
         val modifier = Modifier.padding(padding).fillMaxSize().imePadding()
         when {
             !form.loaded -> Unit
-            form.coin == null -> CoinPicker(state, vm, modifier)
+            form.coin == null -> CoinPicker(state.query, state.results, vm::setQuery, vm::chooseCoin, modifier)
             else -> TransactionForm(state, vm, modifier)
         }
     }
@@ -115,43 +112,6 @@ fun TransactionScreen(onDone: () -> Unit, vm: TransactionViewModel = viewModel(f
                 TextButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.action_cancel)) }
             },
         )
-    }
-}
-
-@Composable
-private fun CoinPicker(state: TxUiState, vm: TransactionViewModel, modifier: Modifier) {
-    val focus = remember { FocusRequester() }
-    LaunchedEffect(Unit) { focus.requestFocus() }
-    Column(modifier) {
-        OutlinedTextField(
-            value = state.query,
-            onValueChange = vm::setQuery,
-            label = { Text(stringResource(R.string.tx_choose_coin)) },
-            placeholder = { Text(stringResource(R.string.search_hint)) },
-            leadingIcon = { Icon(AppIcons.Search, contentDescription = null) },
-            singleLine = true,
-            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-            modifier = Modifier.fillMaxWidth().padding(16.dp).focusRequester(focus),
-        )
-        LazyColumn(Modifier.fillMaxSize()) {
-            items(state.results, key = { it.id }) { r ->
-                ListItem(
-                    headlineContent = { Text(r.name, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                    supportingContent = { Text(listOfNotNull(r.symbol, r.rank?.takeIf { it > 0 }?.let { "#$it" }).joinToString(" · ")) },
-                    leadingContent = { CoinIcon(r.thumbUrl, r.symbol) },
-                    modifier = Modifier.clickable { vm.chooseCoin(r) },
-                )
-            }
-            if (state.results.isEmpty() && state.query.trim().length >= 2) {
-                item {
-                    Text(
-                        stringResource(R.string.search_no_results),
-                        style = MaterialTheme.typography.bodyMedium,
-                        modifier = Modifier.padding(16.dp),
-                    )
-                }
-            }
-        }
     }
 }
 
@@ -309,25 +269,5 @@ private fun priceHint(state: TxUiState, error: Boolean): String {
             s.source?.displayName ?: "—",
         )
         else -> stringResource(R.string.tx_price_hint)
-    }
-}
-
-@Composable
-private fun CurrencyButton(currency: QuoteCurrency, onChange: (QuoteCurrency) -> Unit, modifier: Modifier = Modifier) {
-    var open by remember { mutableStateOf(false) }
-    Box(modifier) {
-        OutlinedButton(onClick = { open = true }) {
-            Text(currency.name)
-            Icon(AppIcons.ExpandMore, contentDescription = stringResource(R.string.tx_currency), modifier = Modifier.size(18.dp))
-        }
-        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-            QuoteCurrency.entries.forEach { c ->
-                DropdownMenuItem(
-                    text = { Text(currencyLabel(c)) },
-                    onClick = { open = false; onChange(c) },
-                    trailingIcon = { if (c == currency) Icon(AppIcons.Check, contentDescription = null) },
-                )
-            }
-        }
     }
 }

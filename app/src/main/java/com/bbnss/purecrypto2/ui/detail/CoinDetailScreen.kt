@@ -72,6 +72,7 @@ fun CoinDetailScreen(
     onBack: () -> Unit,
     onAddTransaction: (CoinRef) -> Unit,
     onEditTransaction: (Long) -> Unit,
+    onCreateAlert: (CoinRef) -> Unit,
     vm: CoinDetailViewModel = viewModel(factory = CoinDetailViewModel.Factory),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
@@ -105,6 +106,9 @@ fun CoinDetailScreen(
                     }
                 },
                 actions = {
+                    IconButton(onClick = { onCreateAlert(CoinRef(state.id, state.symbol, state.name, coin?.imageUrl ?: vm.routeImageUrl)) }) {
+                        Icon(AppIcons.AddAlert, contentDescription = stringResource(R.string.alerts_add))
+                    }
                     IconButton(onClick = vm::toggleFavorite) {
                         Icon(
                             if (state.isFavorite) AppIcons.Star else AppIcons.StarBorder,

@@ -243,6 +243,68 @@
     <string name="backup_error_newer">This backup comes from a newer version of Specula: update the app first.</string>
     <string name="backup_error_io">Couldn\'t read or write the file.</string>
 
+    <!-- Alerts -->
+    <string name="alerts_empty_title">No alerts yet</string>
+    <string name="alerts_empty_text">Get a notification when a coin crosses a price or moves sharply.</string>
+    <string name="alerts_add">Create alert</string>
+    <string name="alerts_fab">Alert</string>
+    <string name="alert_new">New alert</string>
+    <string name="alert_edit">Edit alert</string>
+    <string name="alert_type_above">Price rises above</string>
+    <string name="alert_type_below">Price falls below</string>
+    <string name="alert_type_1h">Moves up or down in 1 hour</string>
+    <string name="alert_type_24h">Moves up or down in 24 hours</string>
+    <string name="alert_threshold_price">Price</string>
+    <string name="alert_threshold_change">Change</string>
+    <string name="alert_now">Now %1$s</string>
+    <string name="alert_already_met">Already true now: you\'ll be notified at the next check.</string>
+    <string name="alert_repeat">Repeat</string>
+    <string name="alert_repeat_summary">Notify every time it happens. If off, the alert switches off after the first time.</string>
+    <string name="alert_error_threshold">Enter a value greater than zero.</string>
+    <string name="alert_delete_title">Delete this alert?</string>
+    <string name="cond_above">Above %1$s</string>
+    <string name="cond_below">Below %1$s</string>
+    <string name="cond_1h">±%1$s in 1h</string>
+    <string name="cond_24h">±%1$s in 24h</string>
+    <string name="alert_once">Once</string>
+    <string name="alert_repeating">Repeating</string>
+    <string name="alert_triggered">Triggered %1$s</string>
+    <string name="a11y_alert_switch">Alert for %1$s</string>
+    <string name="alerts_notifications_off">Notifications are off, so alerts can\'t reach you.</string>
+    <string name="action_turn_on">Turn on</string>
+    <plurals name="alerts_schedule">
+        <item quantity="one">Checked about every minute when online. Battery saving can delay the checks.</item>
+        <item quantity="other">Checked about every %1$d minutes when online. Battery saving can delay the checks.</item>
+    </plurals>
+    <string name="action_battery_settings">Battery settings</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_alerts">Price alerts</string>
+    <string name="notif_channel_alerts_desc">When a coin crosses your price or moves sharply</string>
+    <string name="notif_channel_briefing">Morning briefing</string>
+    <string name="notif_channel_briefing_desc">A daily summary of your coins</string>
+    <string name="notif_above">%1$s is above %2$s</string>
+    <string name="notif_below">%1$s is below %2$s</string>
+    <string name="notif_move_1h">%1$s moved %2$s in 1 hour</string>
+    <string name="notif_move_24h">%1$s moved %2$s in 24 hours</string>
+    <string name="notif_now">Now %1$s · 24h %2$s</string>
+    <string name="notif_alert_off">This alert is now off.</string>
+    <string name="briefing_title">Your morning briefing</string>
+    <string name="briefing_portfolio">Portfolio %1$s (%2$s in 24h)</string>
+    <string name="briefing_market">Market cap %1$s (%2$s in 24h)</string>
+    <string name="briefing_fng">Fear &amp; Greed %1$d · %2$s</string>
+
+    <!-- Settings: notifications -->
+    <string name="settings_section_notifications">Notifications</string>
+    <string name="settings_briefing">Morning briefing</string>
+    <string name="settings_briefing_summary">Every day at %1$s: favourites, portfolio and market mood</string>
+    <string name="settings_briefing_off">A daily summary of favourites, portfolio and market mood</string>
+    <string name="settings_briefing_time">Briefing time</string>
+    <string name="settings_background">Alert checks</string>
+    <string name="background_every_min">About every %1$d min</string>
+    <string name="settings_notifications_off">Notifications are off for Specula</string>
+    <string name="settings_notifications_off_summary">Tap to open the system settings</string>
+
     <!-- Debug (debug builds only) -->
     <string name="debug_title" translatable="false">Developer tools</string>
     <string name="debug_summary" translatable="false">Simulate failing or frozen sources</string>
@@ -250,6 +312,9 @@
     <string name="debug_frozen" translatable="false">Source sends frozen data (3 h old)</string>
     <string name="debug_hint" translatable="false">Changes apply to the next refresh. Sources keep their cool-down after you switch a fault off.</string>
     <string name="debug_force_refresh" translatable="false">Refresh now</string>
+    <string name="debug_background" translatable="false">Background work</string>
+    <string name="debug_check_alerts" translatable="false">Check alerts now</string>
+    <string name="debug_send_briefing" translatable="false">Send briefing now</string>
 
     <!-- Accessibility -->
     <string name="a11y_back">Back</string>

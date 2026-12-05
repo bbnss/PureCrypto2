@@ -59,6 +59,10 @@ class AlertRepository(private val dao: AlertDao) {
     suspend fun byId(id: Long): Alert? = dao.byId(id)?.toDomain()
     suspend fun save(alert: Alert): Long = dao.upsert(alert.toEntity())
     suspend fun saveAll(alerts: List<Alert>) = dao.upsertAll(alerts.map { it.toEntity() })
+
+    /** Saves what a background check decided; false if the alert changed meanwhile (then it's ignored). */
+    suspend fun recordCheck(alert: Alert): Boolean =
+        dao.updateState(alert.id, alert.type.name, alert.threshold, alert.currency.name, alert.enabled, alert.armed, alert.lastTriggeredAt) == 1
     suspend fun delete(alert: Alert) = dao.delete(alert.toEntity())
     suspend fun coinIds(): List<String> = dao.coinIds()
 

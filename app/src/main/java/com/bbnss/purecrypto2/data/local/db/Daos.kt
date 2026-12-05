@@ -174,6 +174,16 @@ interface AlertDao {
     @Upsert
     suspend fun upsertAll(alerts: List<AlertEntity>)
 
+    /**
+     * Stores the outcome of a background check, but only if the user didn't edit, switch off or
+     * delete the alert while the check was running. Returns the number of rows changed (0 or 1).
+     */
+    @Query(
+        "UPDATE alerts SET enabled = :enabled, armed = :armed, lastTriggeredAt = :lastTriggeredAt " +
+            "WHERE id = :id AND enabled = 1 AND type = :type AND threshold = :threshold AND currency = :currency",
+    )
+    suspend fun updateState(id: Long, type: String, threshold: Double, currency: String, enabled: Boolean, armed: Boolean, lastTriggeredAt: Long?): Int
+
     @Delete
     suspend fun delete(alert: AlertEntity)
 
