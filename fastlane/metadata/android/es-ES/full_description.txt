@@ -1,0 +1,37 @@
+Specula muestra los precios de Bitcoin, Ethereum y otras criptomonedas, tomados de varias fuentes gratuitas y comparados entre sí. Si una fuente deja de responder, se queda con datos viejos o no coincide con un exchange independiente, Specula pasa a la siguiente. Siempre ves de dónde viene el precio y lo reciente que es.
+
+Sin cuenta, sin anuncios, sin rastreo. Tus favoritas, tu cartera y tus alertas se quedan en tu teléfono.
+
+<b>Mercado</b>
+• Las 1.000 primeras criptomonedas, y cualquier otra con la búsqueda
+• Precio, capitalización y variación en 1 hora, 24 horas y 7 días
+• Minigráficos de 7 días, favoritas y ordenación
+• Ánimo del mercado: índice Fear & Greed, capitalización total, dominancia de BTC y comisiones de la red Bitcoin
+• Monedas: dólar, euro, libra, franco suizo, yen, BTC y sats
+
+<b>Página de la moneda</b>
+• Gráfico interactivo de 24 horas, 7 días, 30 días y 1 año
+• Capitalización, volumen, suministro en circulación y máximo histórico
+
+<b>Cartera</b>
+• Registra compras y ventas: valor total, ganancias y distribución
+• Para una fecha pasada, se rellena solo el precio de ese día
+• Oculta los importes con un toque
+• Copia de seguridad en un archivo que guardas tú
+
+<b>Alertas y resumen matutino</b>
+• Aviso cuando una moneda sube por encima de un precio, baja por debajo o se mueve con fuerza en 1 o 24 horas
+• Una notificación al día, a la hora que elijas, con tus monedas, tu cartera y el ánimo del mercado
+
+<b>Widgets</b>
+• Precio de una moneda con gráfico, lista de favoritas y total de la cartera
+• Se adaptan a su tamaño y al texto grande
+
+<b>Fuentes fiables</b>
+Specula usa CoinGecko, CoinPaprika, CoinMarketCap y Kraken, comprueba la antigüedad de los datos y compara las fuentes entre sí. Si los precios no están actualizados te lo dice, en lugar de mostrar cifras viejas como si fueran nuevas.
+
+Material You, tema claro y oscuro. En español, inglés, italiano, francés, ruso y chino.
+
+Código abierto con licencia GPL-3.0: el código está en GitHub.
+
+Specula es solo informativa: no es un exchange, no permite comprar ni vender y no ofrece asesoramiento financiero. Los precios pueden llegar con retraso o ser inexactos.

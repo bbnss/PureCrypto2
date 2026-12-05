@@ -1,0 +1,37 @@
+Specula affiche les cours du Bitcoin, d'Ethereum et des autres cryptomonnaies, issus de plusieurs sources gratuites comparées entre elles. Si une source ne répond plus, reste figée sur d'anciennes données ou ne concorde pas avec une plateforme d'échange indépendante, Specula passe à la suivante. Vous voyez toujours d'où vient le prix et de quand il date.
+
+Pas de compte, pas de publicité, pas de pistage. Vos favoris, votre portefeuille et vos alertes restent sur votre téléphone.
+
+<b>Marché</b>
+• Les 1 000 premières cryptomonnaies, et toutes les autres via la recherche
+• Prix, capitalisation et variation sur 1 heure, 24 heures et 7 jours
+• Mini-graphiques sur 7 jours, favoris et tri
+• Humeur du marché : indice Fear & Greed, capitalisation totale, dominance du BTC et frais du réseau Bitcoin
+• Devises : dollar, euro, livre, franc suisse, yen, BTC et sats
+
+<b>Page de la crypto</b>
+• Graphique interactif sur 24 heures, 7 jours, 30 jours et 1 an
+• Capitalisation, volume, offre en circulation et plus haut historique
+
+<b>Portefeuille</b>
+• Notez vos achats et ventes : valeur totale, plus-values et répartition
+• Pour une date passée, le prix de ce jour est proposé automatiquement
+• Masquez les montants d'un geste
+• Sauvegarde dans un fichier que vous gardez
+
+<b>Alertes et point du matin</b>
+• Une alerte quand une crypto passe au-dessus d'un prix, en dessous, ou bouge fortement en 1 ou 24 heures
+• Une notification par jour, à l'heure de votre choix, avec vos cryptos, votre portefeuille et l'humeur du marché
+
+<b>Widgets</b>
+• Prix d'une crypto avec graphique, liste des favoris et total du portefeuille
+• Ils s'adaptent à leur taille et aux grands caractères
+
+<b>Des sources fiables</b>
+Specula utilise CoinGecko, CoinPaprika, CoinMarketCap et Kraken, vérifie l'âge des données et compare les sources entre elles. Quand les prix ne sont plus à jour, il vous le dit au lieu d'afficher d'anciens chiffres comme s'ils étaient récents.
+
+Material You, thème clair et sombre. En français, anglais, italien, espagnol, russe et chinois.
+
+Open source sous licence GPL-3.0 : le code est sur GitHub.
+
+Specula sert uniquement à s'informer : ce n'est pas une plateforme d'échange, on ne peut ni acheter ni vendre, et ce n'est pas un conseil financier. Les prix peuvent être retardés ou inexacts.

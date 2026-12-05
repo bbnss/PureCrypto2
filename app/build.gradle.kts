@@ -19,7 +19,8 @@ android {
         applicationId = "com.bbnss.purecrypto2"
         minSdk = 24
         targetSdk = 36
-        versionCode = 5
+        // 5 was used by 1.0.5 on Google Play.
+        versionCode = 6
         versionName = "2.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -53,6 +54,8 @@ android {
     androidResources {
         // Keep only the languages we translate, so library translations don't bloat the APK.
         localeFilters += listOf("en", "it", "es", "fr", "ru", "zh")
+        // Lets Android 13+ offer a language for Specula alone (Settings › Apps › Language).
+        generateLocaleConfig = true
     }
 
     // F-Droid: no encrypted dependency metadata blob inside the APK.

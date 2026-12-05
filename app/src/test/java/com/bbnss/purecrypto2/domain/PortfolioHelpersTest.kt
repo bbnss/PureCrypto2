@@ -107,3 +107,14 @@ class PriceLookupTest {
         assertEquals(null, lookup.closest(emptyList(), 0, 36 * hour))
     }
 }
+
+class RoundPriceTest {
+    @Test
+    fun dropsCentsOnlyFromAThousandUp() {
+        assertEquals("44.572 USD", Formatters.roundPrice(44572.49, QuoteCurrency.USD, Locale.ITALY).replace(' ', ' '))
+        assertEquals("$44,572", Formatters.roundPrice(44572.49, QuoteCurrency.USD, Locale.US))
+        assertEquals("$999.50", Formatters.roundPrice(999.5, QuoteCurrency.USD, Locale.US))
+        assertEquals("$0.0000432", Formatters.roundPrice(0.0000432, QuoteCurrency.USD, Locale.US))
+        assertEquals(Formatters.PLACEHOLDER, Formatters.roundPrice(null, QuoteCurrency.USD, Locale.US))
+    }
+}

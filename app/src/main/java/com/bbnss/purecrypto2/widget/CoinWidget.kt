@@ -5,7 +5,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.datastore.preferences.core.MutablePreferences
@@ -37,13 +36,14 @@ import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import com.bbnss.purecrypto2.MainActivity
 import com.bbnss.purecrypto2.core.attempt
-import com.bbnss.purecrypto2.core.format.Formatters
+import com.bbnss.purecrypto2.domain.model.QuoteCurrency
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 /** One coin: price and 24h change; at 2×2 and up also the 7-day line. */
 class CoinWidget : GlanceAppWidget() {
-    override val sizeMode = SizeMode.Responsive(setOf(SMALL, WIDE, SQUARE))
+    // The real size, not a bucket: the price is fitted to the width it actually has.
+    override val sizeMode = SizeMode.Exact
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val c = context.appContainer
@@ -60,10 +60,6 @@ class CoinWidget : GlanceAppWidget() {
     }
 
     companion object {
-        private val SMALL = DpSize(110.dp, 40.dp)
-        private val WIDE = DpSize(220.dp, 40.dp)
-        private val SQUARE = DpSize(110.dp, 110.dp)
-
         private val KEY_ID = stringPreferencesKey("coin_id")
         private val KEY_SYMBOL = stringPreferencesKey("coin_symbol")
         private val KEY_NAME = stringPreferencesKey("coin_name")
@@ -83,61 +79,107 @@ class CoinWidget : GlanceAppWidget() {
     }
 }
 
+/** Below this height the widget is one row high. */
+private val SQUARE_HEIGHT = 130.dp
+private val WIDE_WIDTH = 220.dp
+
 @Composable
 private fun CoinContent(ref: WidgetCoinRef, data: CoinWidgetData?) {
     val context = LocalContext.current
     val size = LocalSize.current
     val coin = data?.coin
     val symbol = coin?.symbol?.ifEmpty { null } ?: ref.symbol
-    val price = if (coin?.price != null) Formatters.price(coin.price, data.currency, context.widgetLocale()) else Formatters.PLACEHOLDER
-    val open = actionStartActivity(MainActivity.coinIntent(context, ref.id, symbol, coin?.name ?: ref.name))
+    val name = coin?.name ?: ref.name
+    val locale = context.widgetLocale()
+    val currency = data?.currency ?: QuoteCurrency.USD
+    val change = changeText(coin?.change24h, locale)
+    val open = actionStartActivity(MainActivity.coinIntent(context, ref.id, symbol, name))
+    val fit = WidgetText(context)
     val text = GlanceTheme.colors.onSurface
     val muted = GlanceTheme.colors.onSurfaceVariant
 
     when {
-        size.height >= 100.dp -> Column(GlanceModifier.widgetSurface().padding(14.dp).clickable(open)) {
-            Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                CoinBadge(coin?.icon, symbol, 24.dp)
-                Spacer(GlanceModifier.width(8.dp))
-                Text(symbol, style = TextStyle(color = text, fontSize = 15.sp, fontWeight = FontWeight.Bold), maxLines = 1, modifier = GlanceModifier.defaultWeight())
-            }
-            Spacer(GlanceModifier.height(6.dp))
-            Text(price, style = TextStyle(color = text, fontSize = 20.sp, fontWeight = FontWeight.Bold), maxLines = 1)
-            ChangeLabel(coin?.change24h, 13.sp)
-            Spacer(GlanceModifier.defaultWeight())
-            SparklineImage(coin?.sparkline, width = size.width - 28.dp, height = 28.dp)
-            if (size.height >= 160.dp) {
-                context.updatedLabel(coin?.fetchedAt)?.let {
-                    Text(it, style = TextStyle(color = muted, fontSize = 10.sp), maxLines = 1, modifier = GlanceModifier.padding(top = 4.dp))
+        size.height >= SQUARE_HEIGHT -> {
+            val pad = 14.dp
+            val inner = size.width - pad * 2
+            val (price, priceSp) = fit.price(coin?.price, currency, locale, inner, max = 26f, min = 14f)
+            // Header, price and change on top; the chart takes whatever height is left.
+            val textHeight = maxOf(fit.lineHeight(15f) + fit.lineHeight(11f), 28.dp) +
+                fit.lineHeight(priceSp.value) + fit.lineHeight(13f)
+            val updated = context.updatedLabel(coin?.fetchedAt)
+            val chart = size.height - pad * 2 - textHeight - 8.dp
+            val showUpdated = updated != null && chart - fit.lineHeight(10f) >= 40.dp
+            Column(GlanceModifier.widgetSurface().padding(pad).clickable(open)) {
+                Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    CoinBadge(coin?.icon, symbol, 28.dp)
+                    Spacer(GlanceModifier.width(8.dp))
+                    Column(GlanceModifier.defaultWeight()) {
+                        Text(symbol, style = TextStyle(color = text, fontSize = 15.sp, fontWeight = FontWeight.Bold), maxLines = 1)
+                        Text(name, style = TextStyle(color = muted, fontSize = 11.sp), maxLines = 1)
+                    }
+                }
+                Spacer(GlanceModifier.height(8.dp))
+                Text(price, style = TextStyle(color = text, fontSize = priceSp, fontWeight = FontWeight.Bold), maxLines = 1)
+                ChangeLabel(coin?.change24h, 13.sp)
+                // Drawn at the estimated size, then stretched to the height really left over.
+                val lineHeight = if (showUpdated) chart - fit.lineHeight(10f) - 4.dp else chart
+                if (lineHeight >= 24.dp) {
+                    Spacer(GlanceModifier.height(4.dp))
+                    SparklineImage(
+                        coin?.sparkline, width = inner, height = lineHeight, fill = true,
+                        modifier = GlanceModifier.fillMaxWidth().defaultWeight(),
+                    )
+                } else {
+                    Spacer(GlanceModifier.defaultWeight())
+                }
+                if (showUpdated) {
+                    Text(updated, style = TextStyle(color = muted, fontSize = 10.sp), maxLines = 1, modifier = GlanceModifier.padding(top = 4.dp))
                 }
             }
         }
-        size.width >= 220.dp -> Row(
-            GlanceModifier.widgetSurface().padding(horizontal = 14.dp, vertical = 6.dp).clickable(open),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            CoinBadge(coin?.icon, symbol, 28.dp)
-            Spacer(GlanceModifier.width(10.dp))
-            Column(GlanceModifier.defaultWeight()) {
-                Text(symbol, style = TextStyle(color = text, fontSize = 15.sp, fontWeight = FontWeight.Bold), maxLines = 1)
-                Text(coin?.name ?: ref.name, style = TextStyle(color = muted, fontSize = 11.sp), maxLines = 1)
-            }
-            Column(horizontalAlignment = Alignment.End) {
-                Text(price, style = TextStyle(color = text, fontSize = 17.sp, fontWeight = FontWeight.Bold), maxLines = 1)
-                ChangeLabel(coin?.change24h, 12.sp)
+        size.width >= WIDE_WIDTH -> {
+            val inner = size.width - 28.dp
+            // Shrink everything a little if a large system font wouldn't fit one row.
+            val factor = minOf(
+                fit.heightFactor(size.height, 12.dp, 15f, 11f),
+                fit.heightFactor(size.height, 12.dp, 17f, 12f),
+            )
+            val (price, priceSp) = fit.price(coin?.price, currency, locale, (inner - 38.dp) * 0.62f, max = 17f * factor, min = 10f)
+            Row(
+                GlanceModifier.widgetSurface().padding(horizontal = 14.dp, vertical = 6.dp).clickable(open),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                CoinBadge(coin?.icon, symbol, 28.dp)
+                Spacer(GlanceModifier.width(10.dp))
+                Column(GlanceModifier.defaultWeight()) {
+                    Text(symbol, style = TextStyle(color = text, fontSize = (15f * factor).sp, fontWeight = FontWeight.Bold), maxLines = 1)
+                    Text(name, style = TextStyle(color = muted, fontSize = (11f * factor).sp), maxLines = 1)
+                }
+                Column(horizontalAlignment = Alignment.End) {
+                    Text(price, style = TextStyle(color = text, fontSize = priceSp, fontWeight = FontWeight.Bold), maxLines = 1)
+                    ChangeLabel(coin?.change24h, (12f * factor).sp)
+                }
             }
         }
-        else -> Column(
-            GlanceModifier.widgetSurface().padding(horizontal = 12.dp, vertical = 6.dp).clickable(open),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                CoinBadge(coin?.icon, symbol, 18.dp)
-                Spacer(GlanceModifier.width(6.dp))
-                Text(symbol, style = TextStyle(color = text, fontSize = 13.sp, fontWeight = FontWeight.Bold), maxLines = 1, modifier = GlanceModifier.defaultWeight())
-                ChangeLabel(coin?.change24h, 11.sp)
+        else -> {
+            val inner = size.width - 24.dp
+            val factor = fit.heightFactor(size.height, 12.dp, 13f, 17f)
+            val (price, priceSp) = fit.price(coin?.price, currency, locale, inner, max = 17f * factor, min = 9f)
+            // Symbol and change share the top line.
+            val top = factor * fit.widthFactor(inner - 18.dp - 6.dp - 8.dp, symbol to 13f * factor, change to 11f * factor)
+            val changeSp = (11f * top).sp
+            Column(
+                GlanceModifier.widgetSurface().padding(horizontal = 12.dp, vertical = 6.dp).clickable(open),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    CoinBadge(coin?.icon, symbol, 18.dp)
+                    Spacer(GlanceModifier.width(6.dp))
+                    Text(symbol, style = TextStyle(color = text, fontSize = (13f * top).sp, fontWeight = FontWeight.Bold), maxLines = 1, modifier = GlanceModifier.defaultWeight())
+                    ChangeLabel(coin?.change24h, changeSp)
+                }
+                Text(price, style = TextStyle(color = text, fontSize = priceSp, fontWeight = FontWeight.Bold), maxLines = 1)
             }
-            Text(price, style = TextStyle(color = text, fontSize = 17.sp, fontWeight = FontWeight.Bold), maxLines = 1)
         }
     }
 }

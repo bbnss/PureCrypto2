@@ -1,0 +1,349 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Navigation -->
+    <string name="nav_market">Mercado</string>
+    <string name="nav_portfolio">Cartera</string>
+    <string name="nav_alerts">Alertas</string>
+    <string name="nav_settings">Ajustes</string>
+    <string name="coming_soon">Próximamente</string>
+
+    <!-- Common actions -->
+    <string name="action_retry">Reintentar</string>
+    <string name="action_details">Detalles</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_save">Guardar</string>
+    <string name="action_remove">Quitar</string>
+    <string name="action_refresh_now">Actualizar ahora</string>
+    <string name="action_manage_sources">Gestionar fuentes</string>
+    <string name="time_just_now">ahora mismo</string>
+
+    <!-- Market -->
+    <string name="search_hint">Buscar criptomonedas</string>
+    <string name="search_other_results">Más resultados</string>
+    <string name="search_no_results">No se encontraron criptomonedas.</string>
+    <string name="filter_all">Todas</string>
+    <string name="filter_favorites">Favoritas</string>
+    <string name="favorites_empty">Aún no tienes favoritas. Mantén pulsada una moneda o toca la estrella en su página.</string>
+    <string name="favorite_added">%1$s añadida a favoritas</string>
+    <string name="favorite_removed">%1$s quitada de favoritas</string>
+    <plurals name="market_count">
+        <item quantity="one">%d cripto</item>
+        <item quantity="many">%d criptos</item>
+        <item quantity="other">%d criptos</item>
+    </plurals>
+    <string name="market_loading">Cargando precios…</string>
+    <string name="market_no_data">Aún no hay precios y ninguna fuente responde. Comprueba la conexión.</string>
+    <string name="sort_rank">Capitalización</string>
+    <string name="sort_1h">Variación 1 h</string>
+    <string name="sort_24h">Variación 24 h</string>
+    <string name="sort_7d">Variación 7 d</string>
+    <string name="sort_name">Nombre</string>
+    <string name="currency_btc">BTC · Bitcoin</string>
+    <string name="currency_sats">sats · Satoshi</string>
+
+    <!-- Data status -->
+    <string name="status_loading">Cargando…</string>
+    <string name="status_no_connection">Sin conexión</string>
+    <string name="status_source_age">%1$s · %2$s</string>
+    <string name="status_offline_age">Sin conexión · %1$s</string>
+    <string name="banner_offline">Ninguna fuente responde. Se muestran los precios de %1$s.</string>
+    <string name="banner_stale">Precios no actualizados (%1$s).</string>
+    <string name="banner_divergence">%1$s y %2$s difieren un %3$s. Los precios podrían no ser exactos.</string>
+    <string name="banner_partial">Solo se actualizaron las monedas principales (%1$s); las demás muestran el último precio conocido.</string>
+    <string name="status_title">Estado de los datos</string>
+    <string name="status_current_source">Fuente</string>
+    <string name="status_none">Ninguna todavía</string>
+    <string name="status_data_time">Precios actualizados</string>
+    <string name="status_downloaded">Descargados</string>
+    <string name="status_crosscheck">Verificación cruzada</string>
+    <string name="status_crosscheck_ok">Las fuentes coinciden · %1$s</string>
+    <string name="status_crosscheck_diff">%1$s de diferencia con %2$s</string>
+    <string name="status_crosscheck_none">Aún sin verificar</string>
+    <string name="status_explainer">Specula usa varias fuentes gratuitas. Si una falla, deja de actualizarse o no coincide con un exchange independiente, pasa a la siguiente.</string>
+    <string name="status_sources">Fuentes</string>
+    <string name="provider_ok">Funciona · %1$s</string>
+    <string name="provider_paused">En pausa hasta las %1$s · %2$s</string>
+    <string name="provider_error">Error: %1$s</string>
+    <string name="provider_disabled">Desactivada</string>
+    <string name="provider_standby">En reserva</string>
+
+    <!-- Market mood -->
+    <string name="mood_title">Ánimo del mercado</string>
+    <string name="mood_cap_short">Cap. %1$s</string>
+    <string name="mood_market_cap">Capitalización total</string>
+    <string name="mood_volume">Volumen 24 h</string>
+    <string name="mood_btc_dominance">Dominancia de BTC</string>
+    <string name="mood_btc_fees">Comisiones BTC (rápida · 30 min · 1 h)</string>
+    <string name="mood_fees_value">%1$d · %2$d · %3$d sat/vB</string>
+    <string name="mood_sources">Datos: %1$s</string>
+    <string name="fng_extreme_fear">Miedo extremo</string>
+    <string name="fng_fear">Miedo</string>
+    <string name="fng_neutral">Neutral</string>
+    <string name="fng_greed">Codicia</string>
+    <string name="fng_extreme_greed">Codicia extrema</string>
+    <string name="fng_yesterday">Ayer %1$d</string>
+
+    <!-- Coin detail -->
+    <string name="range_day">24 h</string>
+    <string name="range_week">7 d</string>
+    <string name="range_month">30 d</string>
+    <string name="range_year">1 a</string>
+    <string name="chart_source">Gráfico: %1$s</string>
+    <string name="chart_outdated">Gráfico de %1$s, %2$s (fuentes no disponibles)</string>
+    <string name="chart_unavailable">Gráfico no disponible</string>
+    <string name="detail_source">Precio de %1$s · %2$s</string>
+    <string name="detail_no_quote">No hay precio disponible para esta moneda en este momento.</string>
+    <string name="stat_market_cap">Capitalización</string>
+    <string name="stat_volume">Volumen 24 h</string>
+    <string name="stat_high_24h">Máximo 24 h</string>
+    <string name="stat_low_24h">Mínimo 24 h</string>
+    <string name="stat_change_1h">1 h</string>
+    <string name="stat_change_24h">24 h</string>
+    <string name="stat_change_7d">7 d</string>
+    <string name="stat_ath">Máximo histórico</string>
+    <string name="stat_from_ath">Desde el máximo</string>
+    <string name="stat_circulating">En circulación</string>
+    <string name="stat_max_supply">Suministro máximo</string>
+    <string name="stat_unlimited">Sin límite</string>
+
+    <!-- Settings -->
+    <string name="settings_section_data">Datos</string>
+    <string name="settings_section_look">Apariencia</string>
+    <string name="settings_section_info">Información</string>
+    <string name="settings_currency">Moneda</string>
+    <string name="settings_refresh">Actualización automática</string>
+    <string name="refresh_every_min">Cada %1$d min con la app abierta</string>
+    <string name="settings_sources">Fuentes de datos</string>
+    <string name="settings_sources_summary">Orden, estado y clave API opcional</string>
+    <string name="settings_theme">Tema</string>
+    <string name="theme_system">Predeterminado del sistema</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Oscuro</string>
+    <string name="settings_dynamic_color">Colores dinámicos</string>
+    <string name="settings_dynamic_color_summary">Usa los colores del fondo de pantalla (Material You)</string>
+    <string name="settings_show_mood">Tarjeta de ánimo del mercado</string>
+    <string name="settings_show_mood_summary">Fear &amp; Greed y capitalización encima de la lista. Toca la tarjeta para ver más.</string>
+    <string name="sources_intro">Las fuentes se prueban en este orden. Specula cambia automáticamente cuando una falla, envía datos congelados o no coincide con un exchange independiente.</string>
+    <string name="provider_desc_coingecko">Mercado completo, gráficos y búsqueda. Fuente principal.</string>
+    <string name="provider_desc_coinpaprika">Mercado completo y datos globales, sin clave.</string>
+    <string name="provider_desc_cmc">Mercado completo mediante el endpoint público, con límites estrictos.</string>
+    <string name="provider_desc_kraken">Precios de exchange de las monedas principales: último recurso y verificación independiente.</string>
+    <string name="sources_key_title">Clave API de CoinGecko (opcional)</string>
+    <string name="sources_key_explainer">Una clave Demo gratuita amplía los límites de CoinGecko. Se guarda solo en este teléfono, queda fuera de las copias en la nube y solo se envía a CoinGecko.</string>
+    <string name="sources_key_label">Clave API Demo</string>
+    <string name="sources_key_get">Obtener una clave gratuita</string>
+
+    <!-- About -->
+    <string name="about_title">Acerca de %1$s</string>
+    <string name="about_summary">Versión, licencia, privacidad y fuentes de datos</string>
+    <string name="about_version">Versión %1$s</string>
+    <string name="about_tagline">Precios cripto de varias fuentes, comparadas entre sí. Libre y de código abierto, sin anuncios ni rastreo.</string>
+    <string name="about_privacy_short">Sin cuenta y sin analíticas. Tus favoritas, tu cartera y tus alertas se quedan en este teléfono.</string>
+    <string name="about_project">Proyecto</string>
+    <string name="about_source">Código fuente</string>
+    <string name="about_issues">Informar de un problema</string>
+    <string name="about_issues_summary">Gestor de incidencias en GitHub</string>
+    <string name="about_license">Licencia</string>
+    <string name="about_privacy">Política de privacidad</string>
+    <string name="about_privacy_summary">A qué se conecta la app y por qué</string>
+    <string name="about_data">Datos proporcionados por</string>
+    <string name="credit_prices">Precios, datos de mercado y gráficos</string>
+    <string name="credit_kraken">Precios y gráficos de exchange, verificación</string>
+    <string name="credit_fng">Crypto Fear &amp; Greed Index</string>
+    <string name="credit_fees">Comisiones de la red Bitcoin</string>
+    <string name="about_disclaimer">Solo información, no asesoramiento financiero. Los precios pueden llegar con retraso o ser inexactos.</string>
+    <string name="about_libraries">Bibliotecas de código abierto</string>
+
+    <!-- Portfolio -->
+    <string name="portfolio_total_value">Valor total</string>
+    <string name="portfolio_invested">Invertido</string>
+    <string name="portfolio_gain">Ganancia</string>
+    <string name="portfolio_gain_other_currency">Ganancia no disponible en %1$s: algunas compras están en %2$s.</string>
+    <string name="portfolio_gain_missing_price">Ganancia no disponible: algunas compras no tienen precio.</string>
+    <plurals name="portfolio_unpriced">
+        <item quantity="one">%d moneda aún no tiene precio y no cuenta en el total.</item>
+        <item quantity="many">%d monedas aún no tienen precio y no cuentan en el total.</item>
+        <item quantity="other">%d monedas aún no tienen precio y no cuentan en el total.</item>
+    </plurals>
+    <string name="portfolio_holdings">Posiciones</string>
+    <string name="portfolio_holdings_hint">Valor · ganancia</string>
+    <string name="portfolio_others">Otras</string>
+    <string name="portfolio_empty_title">Tu cartera está vacía</string>
+    <string name="portfolio_empty_text">Registra lo que compras y vendes para seguir su valor y tus ganancias. Todo se queda en este teléfono.</string>
+    <string name="portfolio_add">Añadir operación</string>
+    <string name="portfolio_fab">Operación</string>
+    <string name="portfolio_restore">Restaurar una copia</string>
+    <string name="portfolio_hide">Ocultar importes</string>
+    <string name="portfolio_show">Mostrar importes</string>
+    <string name="a11y_more">Más opciones</string>
+    <string name="a11y_allocation">Distribución: %1$s</string>
+
+    <!-- Position on the coin page -->
+    <string name="position_title">Tu posición</string>
+    <string name="position_quantity">Cantidad</string>
+    <string name="position_value">Valor</string>
+    <string name="position_avg_cost">Coste medio</string>
+    <string name="position_closed">Ahora mismo no tienes ninguna.</string>
+    <string name="position_add">Añadir a la cartera</string>
+    <string name="position_transactions">Operaciones</string>
+    <string name="tx_row_buy">Comprado %1$s</string>
+    <string name="tx_row_sell">Vendido %1$s</string>
+    <string name="tx_row_at">a %1$s</string>
+
+    <!-- Transaction form -->
+    <string name="tx_new">Nueva operación</string>
+    <string name="tx_edit">Editar operación</string>
+    <string name="tx_choose_coin">Elige una moneda</string>
+    <string name="tx_change_coin">Cambiar</string>
+    <string name="tx_buy">Compra</string>
+    <string name="tx_sell">Venta</string>
+    <string name="tx_quantity">Cantidad</string>
+    <string name="tx_price">Precio por %1$s</string>
+    <string name="tx_price_hint">Opcional: sin él no se puede calcular la ganancia.</string>
+    <string name="tx_price_loading">Buscando el precio de ese día…</string>
+    <string name="tx_price_historical">Precio del %1$s según %2$s. Puedes cambiarlo.</string>
+    <string name="tx_price_unavailable">No se encontró precio para ese día: introdúcelo tú. Las fuentes gratuitas solo llegan a un año atrás.</string>
+    <string name="tx_currency">Moneda</string>
+    <string name="tx_date">Fecha</string>
+    <string name="tx_note">Nota (opcional)</string>
+    <string name="tx_total">Total: %1$s</string>
+    <string name="tx_error_quantity">Introduce una cantidad mayor que cero.</string>
+    <string name="tx_error_price">Introduce un precio válido o déjalo vacío.</string>
+    <string name="tx_error_sell">En esa fecha solo tenías %1$s.</string>
+    <string name="tx_delete_title">¿Eliminar esta operación?</string>
+    <string name="action_delete">Eliminar</string>
+    <string name="action_ok">Aceptar</string>
+
+    <!-- Backup -->
+    <string name="backup_title">Copia de seguridad</string>
+    <string name="backup_summary">Favoritas, cartera y alertas en un archivo</string>
+    <string name="backup_intro">Guarda tus favoritas, tu cartera y tus alertas en un archivo JSON y consérvalo donde quieras. No incluye los ajustes ni la clave API.</string>
+    <string name="backup_export_title">Exportar</string>
+    <string name="backup_export_button">Guardar copia</string>
+    <string name="backup_restore_title">Restaurar</string>
+    <string name="backup_restore_text">Sustituye tus favoritas, tu cartera y tus alertas actuales por las del archivo.</string>
+    <string name="backup_restore_button">Elegir archivo</string>
+    <string name="backup_confirm_title">¿Restaurar esta copia?</string>
+    <string name="backup_confirm_text">Copia del %1$s: %2$s. Tus datos actuales se sustituirán.</string>
+    <plurals name="backup_favorites">
+        <item quantity="one">%d favorita</item>
+        <item quantity="many">%d favoritas</item>
+        <item quantity="other">%d favoritas</item>
+    </plurals>
+    <plurals name="backup_transactions">
+        <item quantity="one">%d operación</item>
+        <item quantity="many">%d operaciones</item>
+        <item quantity="other">%d operaciones</item>
+    </plurals>
+    <plurals name="backup_alerts">
+        <item quantity="one">%d alerta</item>
+        <item quantity="many">%d alertas</item>
+        <item quantity="other">%d alertas</item>
+    </plurals>
+    <string name="backup_exported">Copia guardada</string>
+    <string name="backup_restored">Copia restaurada</string>
+    <string name="backup_error_invalid">Este archivo no es una copia de Specula.</string>
+    <string name="backup_error_newer">Esta copia viene de una versión más reciente de Specula: actualiza la app primero.</string>
+    <string name="backup_error_io">No se pudo leer o escribir el archivo.</string>
+
+    <!-- Alerts -->
+    <string name="alerts_empty_title">Aún no hay alertas</string>
+    <string name="alerts_empty_text">Recibe una notificación cuando una moneda cruce un precio o se mueva con fuerza.</string>
+    <string name="alerts_add">Crear alerta</string>
+    <string name="alerts_fab">Alerta</string>
+    <string name="alert_new">Nueva alerta</string>
+    <string name="alert_edit">Editar alerta</string>
+    <string name="alert_type_above">El precio sube por encima de</string>
+    <string name="alert_type_below">El precio baja por debajo de</string>
+    <string name="alert_type_1h">Sube o baja en 1 hora</string>
+    <string name="alert_type_24h">Sube o baja en 24 horas</string>
+    <string name="alert_threshold_price">Precio</string>
+    <string name="alert_threshold_change">Variación</string>
+    <string name="alert_now">Ahora %1$s</string>
+    <string name="alert_already_met">Ya se cumple ahora: recibirás el aviso en la próxima comprobación.</string>
+    <string name="alert_repeat">Repetir</string>
+    <string name="alert_repeat_summary">Avisa cada vez que ocurra. Si está desactivado, la alerta se apaga tras la primera vez.</string>
+    <string name="alert_error_threshold">Introduce un valor mayor que cero.</string>
+    <string name="alert_delete_title">¿Eliminar esta alerta?</string>
+    <string name="cond_above">Por encima de %1$s</string>
+    <string name="cond_below">Por debajo de %1$s</string>
+    <string name="cond_1h">±%1$s en 1 h</string>
+    <string name="cond_24h">±%1$s en 24 h</string>
+    <string name="alert_once">Una vez</string>
+    <string name="alert_repeating">Repetida</string>
+    <string name="alert_triggered">Activada el %1$s</string>
+    <string name="a11y_alert_switch">Alerta de %1$s</string>
+    <string name="alerts_notifications_off">Las notificaciones están desactivadas: las alertas no te llegarán.</string>
+    <string name="action_turn_on">Activar</string>
+    <plurals name="alerts_schedule">
+        <item quantity="one">Se comprueba cada minuto aproximadamente si hay conexión. El ahorro de batería puede retrasar las comprobaciones.</item>
+        <item quantity="many">Se comprueba cada %1$d minutos aproximadamente si hay conexión. El ahorro de batería puede retrasar las comprobaciones.</item>
+        <item quantity="other">Se comprueba cada %1$d minutos aproximadamente si hay conexión. El ahorro de batería puede retrasar las comprobaciones.</item>
+    </plurals>
+    <string name="action_battery_settings">Ajustes de batería</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_alerts">Alertas de precio</string>
+    <string name="notif_channel_alerts_desc">Cuando una moneda cruza tu precio o se mueve con fuerza</string>
+    <string name="notif_channel_briefing">Resumen matutino</string>
+    <string name="notif_channel_briefing_desc">Un resumen diario de tus monedas</string>
+    <string name="notif_above">%1$s está por encima de %2$s</string>
+    <string name="notif_below">%1$s está por debajo de %2$s</string>
+    <string name="notif_move_1h">%1$s se ha movido un %2$s en 1 hora</string>
+    <string name="notif_move_24h">%1$s se ha movido un %2$s en 24 horas</string>
+    <string name="notif_now">Ahora %1$s · 24 h %2$s</string>
+    <string name="notif_alert_off">Esta alerta se ha desactivado.</string>
+    <string name="briefing_title">Tu resumen de la mañana</string>
+    <string name="briefing_portfolio">Cartera %1$s (%2$s en 24 h)</string>
+    <string name="briefing_market">Capitalización %1$s (%2$s en 24 h)</string>
+    <string name="briefing_fng">Fear &amp; Greed %1$d · %2$s</string>
+
+    <!-- Settings: notifications -->
+    <string name="settings_section_notifications">Notificaciones</string>
+    <string name="settings_briefing">Resumen matutino</string>
+    <string name="settings_briefing_summary">Cada día a las %1$s: favoritas, cartera y ánimo del mercado</string>
+    <string name="settings_briefing_off">Un resumen diario de favoritas, cartera y ánimo del mercado</string>
+    <string name="settings_briefing_time">Hora del resumen</string>
+    <string name="settings_background">Actualización en segundo plano</string>
+    <string name="settings_background_summary">Cada %1$d min aproximadamente, para alertas y widgets</string>
+    <string name="background_every_min">Cada %1$d min aproximadamente</string>
+    <string name="settings_notifications_off">Las notificaciones de Specula están desactivadas</string>
+    <string name="settings_notifications_off_summary">Toca para abrir los ajustes del sistema</string>
+
+    <!-- Widgets -->
+    <string name="widget_coin_label">Precio cripto</string>
+    <string name="widget_coin_description">Precio y variación 24 h de la moneda que elijas</string>
+    <string name="widget_watchlist_label">Favoritas</string>
+    <string name="widget_watchlist_description">Tus monedas favoritas, o las principales si no tienes</string>
+    <string name="widget_portfolio_label">Cartera</string>
+    <string name="widget_portfolio_description">Valor total y variación 24 h</string>
+    <string name="widget_title_favorites">Favoritas</string>
+    <string name="widget_title_market">Top cripto</string>
+    <string name="widget_updated">Actualizado a las %1$s</string>
+    <string name="widget_no_data">Aún no hay precios. Abre Specula una vez con conexión.</string>
+    <string name="widget_portfolio_empty">Añade una operación en Specula</string>
+    <string name="settings_section_widgets">Widgets de la pantalla de inicio</string>
+    <string name="widget_add">Añadir a la pantalla de inicio</string>
+    <string name="widget_choose_coin">Moneda del widget</string>
+
+    <!-- Accessibility -->
+    <string name="a11y_back">Atrás</string>
+    <string name="a11y_search">Buscar</string>
+    <string name="a11y_close_search">Cerrar búsqueda</string>
+    <string name="a11y_clear">Borrar</string>
+    <string name="a11y_expand">Desplegar</string>
+    <string name="a11y_collapse">Contraer</string>
+    <string name="a11y_favorite">Añadir a favoritas</string>
+    <string name="a11y_unfavorite">Quitar de favoritas</string>
+    <string name="a11y_is_favorite">Favorita</string>
+    <string name="a11y_change_up">sube %1$s</string>
+    <string name="a11y_change_down">baja %1$s</string>
+    <string name="a11y_change_flat">sin cambios</string>
+    <string name="a11y_change_unknown">variación no disponible</string>
+    <string name="a11y_fng">Índice Fear and Greed %1$d, %2$s</string>
+    <string name="a11y_chart">Gráfico del precio de %1$s: mínimo %2$s, máximo %3$s, variación %4$s</string>
+    <string name="a11y_move_up">Subir %1$s</string>
+    <string name="a11y_move_down">Bajar %1$s</string>
+    <string name="a11y_show_key">Mostrar clave</string>
+    <string name="a11y_hide_key">Ocultar clave</string>
+</resources>

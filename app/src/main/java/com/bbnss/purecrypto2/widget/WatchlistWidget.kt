@@ -4,7 +4,8 @@ import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.unit.DpSize
+import androidx.compose.runtime.remember
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.glance.ColorFilter
@@ -39,12 +40,13 @@ import androidx.glance.text.TextStyle
 import com.bbnss.purecrypto2.MainActivity
 import com.bbnss.purecrypto2.R
 import com.bbnss.purecrypto2.core.format.Formatters
-import com.bbnss.purecrypto2.domain.model.QuoteCurrency
 import kotlinx.coroutines.flow.first
 
 /** Favourite coins (or the top of the market if there are none), resizable and scrollable. */
 class WatchlistWidget : GlanceAppWidget() {
-    override val sizeMode = SizeMode.Responsive(setOf(NARROW, MEDIUM, WIDE))
+    // The real size, not a bucket: prices and header are fitted to the width they actually have.
+    // It also means two layouts (portrait, landscape) per update rather than one per bucket.
+    override val sizeMode = SizeMode.Exact
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val c = context.appContainer
@@ -57,11 +59,6 @@ class WatchlistWidget : GlanceAppWidget() {
         }
     }
 
-    private companion object {
-        val NARROW = DpSize(180.dp, 110.dp)
-        val MEDIUM = DpSize(250.dp, 110.dp)
-        val WIDE = DpSize(320.dp, 110.dp)
-    }
 }
 
 @Composable
@@ -69,6 +66,12 @@ private fun WatchlistContent(data: WatchlistWidgetData) {
     val context = LocalContext.current
     val size = LocalSize.current
     val muted = GlanceTheme.colors.onSurfaceVariant
+    val fit = WidgetText(context)
+    val title = context.getString(if (data.favorites) R.string.widget_title_favorites else R.string.widget_title_market)
+    // "Updated 10:32", just "10:32" or nothing: the title keeps its room.
+    val headerRoom = size.width - 18.dp - 40.dp - 24.dp - fit.width(title, 14f) - 8.dp
+    val updated = listOfNotNull(context.updatedLabel(data.updatedAt), context.updatedTime(data.updatedAt))
+        .firstOrNull { fit.fits(it, headerRoom, 11f, bold = false) }
     Column(GlanceModifier.widgetSurface().padding(start = 14.dp, end = 4.dp, top = 6.dp, bottom = 4.dp)) {
         Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Row(
@@ -83,12 +86,12 @@ private fun WatchlistContent(data: WatchlistWidgetData) {
                 )
                 Spacer(GlanceModifier.width(6.dp))
                 Text(
-                    context.getString(if (data.favorites) R.string.widget_title_favorites else R.string.widget_title_market),
+                    title,
                     style = TextStyle(color = GlanceTheme.colors.onSurface, fontSize = 14.sp, fontWeight = FontWeight.Bold),
                     maxLines = 1,
                 )
             }
-            context.updatedLabel(data.updatedAt)?.let {
+            updated?.let {
                 Text(it, style = TextStyle(color = muted, fontSize = 11.sp), maxLines = 1)
             }
             Box(GlanceModifier.size(40.dp).clickable(actionRunCallback<RefreshAction>()), contentAlignment = Alignment.Center) {
@@ -105,9 +108,20 @@ private fun WatchlistContent(data: WatchlistWidgetData) {
                 Text(context.getString(R.string.widget_no_data), style = TextStyle(color = muted, fontSize = 13.sp))
             }
         } else {
+            val showSparkline = size.width >= 320.dp
+            val locale = context.widgetLocale()
+            // One size for every row, the one the longest price fits in; without cents if it must shrink a lot.
+            val content = size.width - 18.dp - 10.dp - 34.dp
+            val priceWidth = if (showSparkline) PRICE_WIDTH else content * 0.55f
+            val longest = data.coins.maxBy { Formatters.price(it.price, data.currency, locale).length }.price
+            val (_, priceSp) = fit.price(longest, data.currency, locale, priceWidth, max = 13f, min = 9f)
+            val whole = !fit.fits(Formatters.price(longest, data.currency, locale), priceWidth, priceSp.value)
+            val prices = data.coins.map { coin ->
+                if (whole) Formatters.roundPrice(coin.price, data.currency, locale) else Formatters.price(coin.price, data.currency, locale)
+            }
             LazyColumn(GlanceModifier.fillMaxSize()) {
-                items(data.coins, itemId = { it.id.hashCode().toLong() }) { coin ->
-                    CoinRow(coin, data.currency, showName = size.width >= 250.dp, showSparkline = size.width >= 320.dp)
+                items(data.coins.zip(prices), itemId = { it.first.id.hashCode().toLong() }) { (coin, price) ->
+                    CoinRow(coin, price, priceSp, showName = size.width >= 250.dp, showSparkline = showSparkline)
                 }
             }
         }
@@ -117,7 +131,7 @@ private fun WatchlistContent(data: WatchlistWidgetData) {
 private val PRICE_WIDTH = 104.dp
 
 @Composable
-private fun CoinRow(coin: WidgetCoin, currency: QuoteCurrency, showName: Boolean, showSparkline: Boolean) {
+private fun CoinRow(coin: WidgetCoin, price: String, priceSize: TextUnit, showName: Boolean, showSparkline: Boolean) {
     val context = LocalContext.current
     val text = GlanceTheme.colors.onSurface
     Row(
@@ -140,12 +154,8 @@ private fun CoinRow(coin: WidgetCoin, currency: QuoteCurrency, showName: Boolean
         }
         // Fixed width when there are sparklines, so they line up from row to row.
         Column(horizontalAlignment = Alignment.End, modifier = if (showSparkline) GlanceModifier.width(PRICE_WIDTH) else GlanceModifier) {
-            Text(
-                coin.price?.let { Formatters.price(it, currency, context.widgetLocale()) } ?: Formatters.PLACEHOLDER,
-                style = TextStyle(color = text, fontSize = 13.sp, fontWeight = FontWeight.Medium),
-                maxLines = 1,
-            )
-            ChangeLabel(coin.change24h, 11.sp)
+            Text(price, style = TextStyle(color = text, fontSize = priceSize, fontWeight = FontWeight.Medium), maxLines = 1)
+            ChangeLabel(coin.change24h, minOf(11f, priceSize.value).sp)
         }
     }
 }

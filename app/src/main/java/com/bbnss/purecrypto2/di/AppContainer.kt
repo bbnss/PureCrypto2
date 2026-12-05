@@ -99,6 +99,8 @@ class AppContainer(context: Context) {
     val widgets = WidgetRepository(appContext, this)
     /** Home screen widgets placed, and the coins the single-coin ones show (see Widgets.refreshState). */
     val widgetCount = MutableStateFlow(0)
+    /** Bumped when the font size, density or language changes: widgets measure their text again. */
+    val widgetLayoutVersion = MutableStateFlow(0)
     val widgetCoinIds = MutableStateFlow<Set<String>>(emptySet())
 
     /** Coins we must keep quotes for even if they leave the market list. */

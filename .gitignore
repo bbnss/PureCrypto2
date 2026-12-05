@@ -21,11 +21,16 @@ local.properties
 keystore.properties
 *.jks
 *.keystore
+*.p12
 .env
 .env.*
 
 # Release artifacts and private store assets
 /app/release/
+*.apk
+*.aab
+# Play Console proposals, approvals and receipts (local records)
+/play-store/
 # Test APKs copied here so kDrive can sync them without the build folders
 /dist/
 xPlayStore/

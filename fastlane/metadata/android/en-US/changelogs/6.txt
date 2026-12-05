@@ -1,0 +1,1 @@
+New app: Specula. Prices from several sources, portfolio, alerts, morning briefing and widgets.

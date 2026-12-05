@@ -1,0 +1,37 @@
+Specula shows the prices of Bitcoin, Ethereum and other cryptocurrencies, taken from several free sources and checked against each other. If a source stops answering, freezes on old data or disagrees with an independent exchange, Specula moves to the next one. You always see where a price comes from and how recent it is.
+
+No account, no ads, no tracking. Your favourites, portfolio and alerts stay on your phone.
+
+<b>Market</b>
+• The top 1,000 cryptocurrencies, and any other through search
+• Price, market cap and 1-hour, 24-hour and 7-day change
+• 7-day sparklines, favourites and sorting
+• Market mood: Fear & Greed index, total market cap, BTC dominance and Bitcoin network fees
+• Currencies: US dollar, euro, pound, Swiss franc, yen, BTC and sats
+
+<b>Coin page</b>
+• Interactive chart for 24 hours, 7 days, 30 days and 1 year
+• Market cap, volume, circulating supply and all-time high
+
+<b>Portfolio</b>
+• Record buys and sells: total value, gains and allocation
+• For a past date, that day's price is filled in for you
+• Hide amounts with one tap
+• Back up to a file you keep
+
+<b>Alerts and morning briefing</b>
+• Get notified when a coin rises above a price, falls below one or moves sharply in 1 or 24 hours
+• One notification a day, at the time you choose, with your coins, portfolio and market mood
+
+<b>Widgets</b>
+• Coin price with chart, favourites list and portfolio total
+• They adapt to their size and to large text
+
+<b>Sources you can trust</b>
+Specula uses CoinGecko, CoinPaprika, CoinMarketCap and Kraken, checks how old the data is and compares sources with each other. When prices are out of date it tells you, instead of showing old numbers as if they were new.
+
+Material You, light and dark theme. In English, Italian, Spanish, French, Russian and Chinese.
+
+Open source under the GPL-3.0 licence: the code is on GitHub.
+
+Specula is for information only: it is not an exchange, you can't buy or sell with it, and it gives no financial advice. Prices may be delayed or inaccurate.

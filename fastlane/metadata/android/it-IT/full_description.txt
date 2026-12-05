@@ -1,0 +1,37 @@
+Specula mostra i prezzi di Bitcoin, Ethereum e delle altre criptovalute presi da più fonti gratuite e confrontati tra loro. Se una fonte smette di rispondere, si blocca su dati vecchi o non concorda con un exchange indipendente, Specula passa alla successiva. Vedi sempre da dove viene il prezzo e quanto è recente.
+
+Niente account, niente pubblicità, nessun tracciamento. Preferiti, portfolio e avvisi restano sul telefono.
+
+<b>Mercato</b>
+• Le prime 1.000 criptovalute, e tutte le altre con la ricerca
+• Prezzo, capitalizzazione e variazione a 1 ora, 24 ore e 7 giorni
+• Mini-grafici dei 7 giorni, preferiti e ordinamento
+• Umore del mercato: indice Fear & Greed, capitalizzazione totale, dominanza di BTC e commissioni della rete Bitcoin
+• Valute: euro, dollaro, sterlina, franco svizzero, yen, BTC e sats
+
+<b>Pagina della crypto</b>
+• Grafico interattivo a 24 ore, 7 giorni, 30 giorni e 1 anno
+• Capitalizzazione, volume, offerta in circolazione e massimo storico
+
+<b>Portfolio</b>
+• Registra acquisti e vendite: valore totale, guadagno e ripartizione
+• Per una data passata propone da solo il prezzo di quel giorno
+• Nascondi gli importi con un tocco
+• Backup in un file che conservi tu
+
+<b>Avvisi e riepilogo del mattino</b>
+• Avviso quando una crypto supera un prezzo, scende sotto un prezzo o si muove forte in 1 o 24 ore
+• Una notifica al giorno, all'ora che scegli, con le tue crypto, il portfolio e l'umore del mercato
+
+<b>Widget</b>
+• Prezzo di una crypto con grafico, lista dei preferiti e totale del portfolio
+• Si adattano alla dimensione e ai caratteri grandi
+
+<b>Fonti affidabili</b>
+Specula usa CoinGecko, CoinPaprika, CoinMarketCap e Kraken, controlla l'età dei dati e confronta le fonti tra loro. Se i prezzi non sono aggiornati te lo dice, invece di mostrare numeri vecchi come se fossero nuovi.
+
+Material You, tema chiaro e scuro. In italiano, inglese, spagnolo, francese, russo e cinese.
+
+Open source con licenza GPL-3.0: il codice è su GitHub.
+
+Specula serve solo a informarsi: non è un exchange, non permette di comprare o vendere e non dà consigli finanziari. I prezzi possono essere in ritardo o imprecisi.

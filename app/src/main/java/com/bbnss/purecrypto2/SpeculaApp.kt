@@ -1,6 +1,8 @@
 package com.bbnss.purecrypto2
 
 import android.app.Application
+import android.content.pm.ActivityInfo
+import android.content.res.Configuration
 import coil3.ImageLoader
 import coil3.PlatformContext
 import coil3.SingletonImageLoader
@@ -15,6 +17,7 @@ import com.bbnss.purecrypto2.widget.Widgets
 import com.bbnss.purecrypto2.work.BackgroundWork
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class SpeculaApp : Application(), SingletonImageLoader.Factory {
@@ -22,9 +25,12 @@ class SpeculaApp : Application(), SingletonImageLoader.Factory {
     lateinit var container: AppContainer
         private set
 
+    private lateinit var lastConfig: Configuration
+
     override fun onCreate() {
         super.onCreate()
         container = AppContainer(this)
+        lastConfig = Configuration(resources.configuration)
         Notifier.createChannels(this)
         scheduleBackgroundWork()
     }
@@ -42,6 +48,21 @@ class SpeculaApp : Application(), SingletonImageLoader.Factory {
                     BackgroundWork.syncBriefing(this@SpeculaApp, plan.briefing, plan.briefingMinutes)
                 }
             }
+        }
+    }
+
+    // Widget text is sized for the font, density and language it was laid out with:
+    // when one of them changes, lay the widgets out again.
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        val changes = lastConfig.diff(newConfig)
+        lastConfig = Configuration(newConfig)
+        val widgetChanges = ActivityInfo.CONFIG_FONT_SCALE or ActivityInfo.CONFIG_DENSITY or ActivityInfo.CONFIG_LOCALE
+        if (changes and widgetChanges == 0) return
+        container.widgetLayoutVersion.update { it + 1 }
+        // A widget whose session has ended needs a new one to be laid out again.
+        if (container.widgetCount.value > 0) {
+            container.appScope.launch { attempt { Widgets.updateAll(this@SpeculaApp) } }
         }
     }
 

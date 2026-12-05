@@ -1,0 +1,355 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Navigation -->
+    <string name="nav_market">Рынок</string>
+    <string name="nav_portfolio">Портфель</string>
+    <string name="nav_alerts">Оповещения</string>
+    <string name="nav_settings">Настройки</string>
+    <string name="coming_soon">Скоро</string>
+
+    <!-- Common actions -->
+    <string name="action_retry">Повторить</string>
+    <string name="action_details">Подробнее</string>
+    <string name="action_cancel">Отмена</string>
+    <string name="action_save">Сохранить</string>
+    <string name="action_remove">Убрать</string>
+    <string name="action_refresh_now">Обновить сейчас</string>
+    <string name="action_manage_sources">Управление источниками</string>
+    <string name="time_just_now">только что</string>
+
+    <!-- Market -->
+    <string name="search_hint">Поиск монет</string>
+    <string name="search_other_results">Другие результаты</string>
+    <string name="search_no_results">Монеты не найдены.</string>
+    <string name="filter_all">Все</string>
+    <string name="filter_favorites">Избранное</string>
+    <string name="favorites_empty">В избранном пока пусто. Удерживайте монету в списке или нажмите звезду на её странице.</string>
+    <string name="favorite_added">%1$s в избранном</string>
+    <string name="favorite_removed">%1$s удалена из избранного</string>
+    <plurals name="market_count">
+        <item quantity="one">%d монета</item>
+        <item quantity="few">%d монеты</item>
+        <item quantity="many">%d монет</item>
+        <item quantity="other">%d монеты</item>
+    </plurals>
+    <string name="market_loading">Загрузка цен…</string>
+    <string name="market_no_data">Цен пока нет, и ни один источник недоступен. Проверьте подключение.</string>
+    <string name="sort_rank">Капитализация</string>
+    <string name="sort_1h">Изменение за 1 ч</string>
+    <string name="sort_24h">Изменение за 24 ч</string>
+    <string name="sort_7d">Изменение за 7 д</string>
+    <string name="sort_name">Название</string>
+    <string name="currency_btc">BTC · Биткоин</string>
+    <string name="currency_sats">sats · Сатоши</string>
+
+    <!-- Data status -->
+    <string name="status_loading">Загрузка…</string>
+    <string name="status_no_connection">Нет подключения</string>
+    <string name="status_source_age">%1$s · %2$s</string>
+    <string name="status_offline_age">Офлайн · %1$s</string>
+    <string name="banner_offline">Ни один источник недоступен. Показаны цены: %1$s.</string>
+    <string name="banner_stale">Цены устарели (%1$s).</string>
+    <string name="banner_divergence">%1$s и %2$s расходятся на %3$s. Цены могут быть неточными.</string>
+    <string name="banner_partial">Обновлены только основные монеты (%1$s); для остальных показана последняя известная цена.</string>
+    <string name="status_title">Состояние данных</string>
+    <string name="status_current_source">Источник</string>
+    <string name="status_none">Пока нет</string>
+    <string name="status_data_time">Цены обновлены</string>
+    <string name="status_downloaded">Загружено</string>
+    <string name="status_crosscheck">Перекрёстная проверка</string>
+    <string name="status_crosscheck_ok">Источники совпадают · %1$s</string>
+    <string name="status_crosscheck_diff">Расхождение %1$s с %2$s</string>
+    <string name="status_crosscheck_none">Ещё не проверено</string>
+    <string name="status_explainer">Specula использует несколько бесплатных источников. Если один из них не отвечает, перестаёт обновляться или расходится с независимой биржей, приложение переключается на следующий.</string>
+    <string name="status_sources">Источники</string>
+    <string name="provider_ok">Работает · %1$s</string>
+    <string name="provider_paused">Пауза до %1$s · %2$s</string>
+    <string name="provider_error">Ошибка: %1$s</string>
+    <string name="provider_disabled">Отключён</string>
+    <string name="provider_standby">В резерве</string>
+
+    <!-- Market mood -->
+    <string name="mood_title">Настроение рынка</string>
+    <string name="mood_cap_short">Кап. %1$s</string>
+    <string name="mood_market_cap">Общая капитализация</string>
+    <string name="mood_volume">Объём за 24 ч</string>
+    <string name="mood_btc_dominance">Доминация BTC</string>
+    <string name="mood_btc_fees">Комиссии BTC (быстро · 30 мин · 1 ч)</string>
+    <string name="mood_fees_value">%1$d · %2$d · %3$d sat/vB</string>
+    <string name="mood_sources">Данные: %1$s</string>
+    <string name="fng_extreme_fear">Крайний страх</string>
+    <string name="fng_fear">Страх</string>
+    <string name="fng_neutral">Нейтрально</string>
+    <string name="fng_greed">Жадность</string>
+    <string name="fng_extreme_greed">Крайняя жадность</string>
+    <string name="fng_yesterday">Вчера %1$d</string>
+
+    <!-- Coin detail -->
+    <string name="range_day">24 ч</string>
+    <string name="range_week">7 д</string>
+    <string name="range_month">30 д</string>
+    <string name="range_year">1 г</string>
+    <string name="chart_source">График: %1$s</string>
+    <string name="chart_outdated">График от %1$s, %2$s (источники недоступны)</string>
+    <string name="chart_unavailable">График недоступен</string>
+    <string name="detail_source">Цена от %1$s · %2$s</string>
+    <string name="detail_no_quote">Сейчас для этой монеты нет цены.</string>
+    <string name="stat_market_cap">Капитализация</string>
+    <string name="stat_volume">Объём за 24 ч</string>
+    <string name="stat_high_24h">Максимум за 24 ч</string>
+    <string name="stat_low_24h">Минимум за 24 ч</string>
+    <string name="stat_change_1h">1 ч</string>
+    <string name="stat_change_24h">24 ч</string>
+    <string name="stat_change_7d">7 д</string>
+    <string name="stat_ath">Исторический максимум</string>
+    <string name="stat_from_ath">От максимума</string>
+    <string name="stat_circulating">В обращении</string>
+    <string name="stat_max_supply">Макс. предложение</string>
+    <string name="stat_unlimited">Без ограничений</string>
+
+    <!-- Settings -->
+    <string name="settings_section_data">Данные</string>
+    <string name="settings_section_look">Оформление</string>
+    <string name="settings_section_info">Информация</string>
+    <string name="settings_currency">Валюта</string>
+    <string name="settings_refresh">Автообновление</string>
+    <string name="refresh_every_min">Каждые %1$d мин, пока приложение открыто</string>
+    <string name="settings_sources">Источники данных</string>
+    <string name="settings_sources_summary">Порядок, состояние и необязательный ключ API</string>
+    <string name="settings_theme">Тема</string>
+    <string name="theme_system">Как в системе</string>
+    <string name="theme_light">Светлая</string>
+    <string name="theme_dark">Тёмная</string>
+    <string name="settings_dynamic_color">Динамические цвета</string>
+    <string name="settings_dynamic_color_summary">Цвета из обоев (Material You)</string>
+    <string name="settings_show_mood">Карточка настроения рынка</string>
+    <string name="settings_show_mood_summary">Fear &amp; Greed и капитализация над списком. Нажмите на карточку, чтобы узнать больше.</string>
+    <string name="sources_intro">Источники опрашиваются в этом порядке. Specula переключается автоматически, если источник не отвечает, присылает замершие данные или расходится с независимой биржей.</string>
+    <string name="provider_desc_coingecko">Весь рынок, графики и поиск. Основной источник.</string>
+    <string name="provider_desc_coinpaprika">Весь рынок и общие данные, без ключа.</string>
+    <string name="provider_desc_cmc">Весь рынок через публичный доступ, со строгими лимитами.</string>
+    <string name="provider_desc_kraken">Биржевые цены основных монет: последний резерв и независимая проверка.</string>
+    <string name="sources_key_title">Ключ API CoinGecko (необязательно)</string>
+    <string name="sources_key_explainer">Бесплатный ключ Demo повышает лимиты CoinGecko. Он хранится только на этом телефоне, не попадает в облачные резервные копии и отправляется только в CoinGecko.</string>
+    <string name="sources_key_label">Ключ API Demo</string>
+    <string name="sources_key_get">Получить бесплатный ключ</string>
+
+    <!-- About -->
+    <string name="about_title">О приложении %1$s</string>
+    <string name="about_summary">Версия, лицензия, конфиденциальность и источники данных</string>
+    <string name="about_version">Версия %1$s</string>
+    <string name="about_tagline">Цены криптовалют из нескольких источников, сверенных между собой. Бесплатно и с открытым кодом, без рекламы и слежки.</string>
+    <string name="about_privacy_short">Без аккаунта и аналитики. Избранное, портфель и оповещения остаются на этом телефоне.</string>
+    <string name="about_project">Проект</string>
+    <string name="about_source">Исходный код</string>
+    <string name="about_issues">Сообщить о проблеме</string>
+    <string name="about_issues_summary">Трекер задач на GitHub</string>
+    <string name="about_license">Лицензия</string>
+    <string name="about_privacy">Политика конфиденциальности</string>
+    <string name="about_privacy_summary">К чему подключается приложение и зачем</string>
+    <string name="about_data">Данные предоставлены</string>
+    <string name="credit_prices">Цены, рыночные данные и графики</string>
+    <string name="credit_kraken">Биржевые цены и графики, перекрёстная проверка</string>
+    <string name="credit_fng">Crypto Fear &amp; Greed Index</string>
+    <string name="credit_fees">Комиссии сети Bitcoin</string>
+    <string name="about_disclaimer">Только для информации, не финансовый совет. Цены могут запаздывать или быть неточными.</string>
+    <string name="about_libraries">Библиотеки с открытым кодом</string>
+
+    <!-- Portfolio -->
+    <string name="portfolio_total_value">Общая стоимость</string>
+    <string name="portfolio_invested">Вложено</string>
+    <string name="portfolio_gain">Прибыль</string>
+    <string name="portfolio_gain_other_currency">Прибыль в %1$s недоступна: часть покупок в %2$s.</string>
+    <string name="portfolio_gain_missing_price">Прибыль недоступна: у части покупок нет цены.</string>
+    <plurals name="portfolio_unpriced">
+        <item quantity="one">У %d монеты пока нет цены, она не входит в итог.</item>
+        <item quantity="few">У %d монет пока нет цены, они не входят в итог.</item>
+        <item quantity="many">У %d монет пока нет цены, они не входят в итог.</item>
+        <item quantity="other">У %d монеты пока нет цены, они не входят в итог.</item>
+    </plurals>
+    <string name="portfolio_holdings">Активы</string>
+    <string name="portfolio_holdings_hint">Стоимость · прибыль</string>
+    <string name="portfolio_others">Прочие</string>
+    <string name="portfolio_empty_title">Портфель пуст</string>
+    <string name="portfolio_empty_text">Записывайте покупки и продажи, чтобы следить за стоимостью и прибылью. Всё остаётся на этом телефоне.</string>
+    <string name="portfolio_add">Добавить сделку</string>
+    <string name="portfolio_fab">Сделка</string>
+    <string name="portfolio_restore">Восстановить из копии</string>
+    <string name="portfolio_hide">Скрыть суммы</string>
+    <string name="portfolio_show">Показать суммы</string>
+    <string name="a11y_more">Другие действия</string>
+    <string name="a11y_allocation">Распределение: %1$s</string>
+
+    <!-- Position on the coin page -->
+    <string name="position_title">Ваша позиция</string>
+    <string name="position_quantity">Количество</string>
+    <string name="position_value">Стоимость</string>
+    <string name="position_avg_cost">Средняя цена</string>
+    <string name="position_closed">Сейчас у вас нет этой монеты.</string>
+    <string name="position_add">Добавить в портфель</string>
+    <string name="position_transactions">Сделки</string>
+    <string name="tx_row_buy">Покупка %1$s</string>
+    <string name="tx_row_sell">Продажа %1$s</string>
+    <string name="tx_row_at">по %1$s</string>
+
+    <!-- Transaction form -->
+    <string name="tx_new">Новая сделка</string>
+    <string name="tx_edit">Изменить сделку</string>
+    <string name="tx_choose_coin">Выберите монету</string>
+    <string name="tx_change_coin">Изменить</string>
+    <string name="tx_buy">Покупка</string>
+    <string name="tx_sell">Продажа</string>
+    <string name="tx_quantity">Количество</string>
+    <string name="tx_price">Цена за %1$s</string>
+    <string name="tx_price_hint">Необязательно: без цены прибыль не рассчитать.</string>
+    <string name="tx_price_loading">Ищем цену на этот день…</string>
+    <string name="tx_price_historical">Цена на %1$s по данным %2$s. Её можно изменить.</string>
+    <string name="tx_price_unavailable">Цена на этот день не найдена: введите её сами. Бесплатные источники хранят данные только за год.</string>
+    <string name="tx_currency">Валюта</string>
+    <string name="tx_date">Дата</string>
+    <string name="tx_note">Заметка (необязательно)</string>
+    <string name="tx_total">Итого: %1$s</string>
+    <string name="tx_error_quantity">Введите количество больше нуля.</string>
+    <string name="tx_error_price">Введите корректную цену или оставьте поле пустым.</string>
+    <string name="tx_error_sell">На эту дату у вас было только %1$s.</string>
+    <string name="tx_delete_title">Удалить эту сделку?</string>
+    <string name="action_delete">Удалить</string>
+    <string name="action_ok">ОК</string>
+
+    <!-- Backup -->
+    <string name="backup_title">Резервная копия</string>
+    <string name="backup_summary">Избранное, портфель и оповещения в одном файле</string>
+    <string name="backup_intro">Сохраните избранное, портфель и оповещения в файл JSON и храните его где угодно. Настройки и ключ API не включаются.</string>
+    <string name="backup_export_title">Экспорт</string>
+    <string name="backup_export_button">Сохранить копию</string>
+    <string name="backup_restore_title">Восстановление</string>
+    <string name="backup_restore_text">Заменяет текущие избранное, портфель и оповещения данными из файла.</string>
+    <string name="backup_restore_button">Выбрать файл</string>
+    <string name="backup_confirm_title">Восстановить эту копию?</string>
+    <string name="backup_confirm_text">Копия от %1$s: %2$s. Текущие данные будут заменены.</string>
+    <plurals name="backup_favorites">
+        <item quantity="one">%d избранная</item>
+        <item quantity="few">%d избранные</item>
+        <item quantity="many">%d избранных</item>
+        <item quantity="other">%d избранной</item>
+    </plurals>
+    <plurals name="backup_transactions">
+        <item quantity="one">%d сделка</item>
+        <item quantity="few">%d сделки</item>
+        <item quantity="many">%d сделок</item>
+        <item quantity="other">%d сделки</item>
+    </plurals>
+    <plurals name="backup_alerts">
+        <item quantity="one">%d оповещение</item>
+        <item quantity="few">%d оповещения</item>
+        <item quantity="many">%d оповещений</item>
+        <item quantity="other">%d оповещения</item>
+    </plurals>
+    <string name="backup_exported">Копия сохранена</string>
+    <string name="backup_restored">Копия восстановлена</string>
+    <string name="backup_error_invalid">Этот файл не является копией Specula.</string>
+    <string name="backup_error_newer">Эта копия создана в более новой версии Specula: сначала обновите приложение.</string>
+    <string name="backup_error_io">Не удалось прочитать или записать файл.</string>
+
+    <!-- Alerts -->
+    <string name="alerts_empty_title">Оповещений пока нет</string>
+    <string name="alerts_empty_text">Получайте уведомление, когда монета пересекает цену или резко меняется.</string>
+    <string name="alerts_add">Создать оповещение</string>
+    <string name="alerts_fab">Оповещение</string>
+    <string name="alert_new">Новое оповещение</string>
+    <string name="alert_edit">Изменить оповещение</string>
+    <string name="alert_type_above">Цена поднимается выше</string>
+    <string name="alert_type_below">Цена опускается ниже</string>
+    <string name="alert_type_1h">Рост или падение за 1 час</string>
+    <string name="alert_type_24h">Рост или падение за 24 часа</string>
+    <string name="alert_threshold_price">Цена</string>
+    <string name="alert_threshold_change">Изменение</string>
+    <string name="alert_now">Сейчас %1$s</string>
+    <string name="alert_already_met">Условие уже выполнено: уведомление придёт при следующей проверке.</string>
+    <string name="alert_repeat">Повторять</string>
+    <string name="alert_repeat_summary">Уведомлять каждый раз. Если выключено, оповещение отключится после первого срабатывания.</string>
+    <string name="alert_error_threshold">Введите значение больше нуля.</string>
+    <string name="alert_delete_title">Удалить это оповещение?</string>
+    <string name="cond_above">Выше %1$s</string>
+    <string name="cond_below">Ниже %1$s</string>
+    <string name="cond_1h">±%1$s за 1 ч</string>
+    <string name="cond_24h">±%1$s за 24 ч</string>
+    <string name="alert_once">Один раз</string>
+    <string name="alert_repeating">Повторяется</string>
+    <string name="alert_triggered">Сработало %1$s</string>
+    <string name="a11y_alert_switch">Оповещение: %1$s</string>
+    <string name="alerts_notifications_off">Уведомления выключены, поэтому оповещения до вас не дойдут.</string>
+    <string name="action_turn_on">Включить</string>
+    <plurals name="alerts_schedule">
+        <item quantity="one">Проверяется примерно каждую %1$d минуту при подключении к сети. Экономия заряда может задерживать проверки.</item>
+        <item quantity="few">Проверяется примерно каждые %1$d минуты при подключении к сети. Экономия заряда может задерживать проверки.</item>
+        <item quantity="many">Проверяется примерно каждые %1$d минут при подключении к сети. Экономия заряда может задерживать проверки.</item>
+        <item quantity="other">Проверяется примерно каждые %1$d минуты при подключении к сети. Экономия заряда может задерживать проверки.</item>
+    </plurals>
+    <string name="action_battery_settings">Настройки батареи</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_alerts">Ценовые оповещения</string>
+    <string name="notif_channel_alerts_desc">Когда монета пересекает вашу цену или резко меняется</string>
+    <string name="notif_channel_briefing">Утренняя сводка</string>
+    <string name="notif_channel_briefing_desc">Ежедневная сводка по вашим монетам</string>
+    <string name="notif_above">%1$s выше %2$s</string>
+    <string name="notif_below">%1$s ниже %2$s</string>
+    <string name="notif_move_1h">%1$s: изменение %2$s за 1 час</string>
+    <string name="notif_move_24h">%1$s: изменение %2$s за 24 часа</string>
+    <string name="notif_now">Сейчас %1$s · 24 ч %2$s</string>
+    <string name="notif_alert_off">Это оповещение теперь выключено.</string>
+    <string name="briefing_title">Ваша утренняя сводка</string>
+    <string name="briefing_portfolio">Портфель %1$s (%2$s за 24 ч)</string>
+    <string name="briefing_market">Капитализация %1$s (%2$s за 24 ч)</string>
+    <string name="briefing_fng">Fear &amp; Greed %1$d · %2$s</string>
+
+    <!-- Settings: notifications -->
+    <string name="settings_section_notifications">Уведомления</string>
+    <string name="settings_briefing">Утренняя сводка</string>
+    <string name="settings_briefing_summary">Каждый день в %1$s: избранное, портфель и настроение рынка</string>
+    <string name="settings_briefing_off">Ежедневная сводка: избранное, портфель и настроение рынка</string>
+    <string name="settings_briefing_time">Время сводки</string>
+    <string name="settings_background">Фоновое обновление</string>
+    <string name="settings_background_summary">Примерно каждые %1$d мин, для оповещений и виджетов</string>
+    <string name="background_every_min">Примерно каждые %1$d мин</string>
+    <string name="settings_notifications_off">Уведомления Specula выключены</string>
+    <string name="settings_notifications_off_summary">Нажмите, чтобы открыть системные настройки</string>
+
+    <!-- Widgets -->
+    <string name="widget_coin_label">Цена монеты</string>
+    <string name="widget_coin_description">Цена и изменение за 24 ч выбранной монеты</string>
+    <string name="widget_watchlist_label">Избранное</string>
+    <string name="widget_watchlist_description">Ваши избранные монеты или топ рынка, если избранного нет</string>
+    <string name="widget_portfolio_label">Портфель</string>
+    <string name="widget_portfolio_description">Общая стоимость и изменение за 24 ч</string>
+    <string name="widget_title_favorites">Избранное</string>
+    <string name="widget_title_market">Топ монет</string>
+    <string name="widget_updated">Обновлено в %1$s</string>
+    <string name="widget_no_data">Цен пока нет. Откройте Specula один раз при подключении к сети.</string>
+    <string name="widget_portfolio_empty">Добавьте сделку в Specula</string>
+    <string name="settings_section_widgets">Виджеты на главном экране</string>
+    <string name="widget_add">Добавить на главный экран</string>
+    <string name="widget_choose_coin">Монета для виджета</string>
+
+    <!-- Accessibility -->
+    <string name="a11y_back">Назад</string>
+    <string name="a11y_search">Поиск</string>
+    <string name="a11y_close_search">Закрыть поиск</string>
+    <string name="a11y_clear">Очистить</string>
+    <string name="a11y_expand">Развернуть</string>
+    <string name="a11y_collapse">Свернуть</string>
+    <string name="a11y_favorite">Добавить в избранное</string>
+    <string name="a11y_unfavorite">Убрать из избранного</string>
+    <string name="a11y_is_favorite">В избранном</string>
+    <string name="a11y_change_up">рост %1$s</string>
+    <string name="a11y_change_down">падение %1$s</string>
+    <string name="a11y_change_flat">без изменений</string>
+    <string name="a11y_change_unknown">изменение недоступно</string>
+    <string name="a11y_fng">Индекс Fear and Greed %1$d, %2$s</string>
+    <string name="a11y_chart">График цены %1$s: минимум %2$s, максимум %3$s, изменение %4$s</string>
+    <string name="a11y_move_up">Переместить %1$s выше</string>
+    <string name="a11y_move_down">Переместить %1$s ниже</string>
+    <string name="a11y_show_key">Показать ключ</string>
+    <string name="a11y_hide_key">Скрыть ключ</string>
+</resources>

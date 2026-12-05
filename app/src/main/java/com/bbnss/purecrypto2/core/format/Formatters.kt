@@ -32,7 +32,14 @@ object Formatters {
     }
 
     /** "€ 46.621,00", "$0.0000432", "₿0.00123", "1.234 sats". */
-    fun price(value: Double?, currency: QuoteCurrency, locale: Locale = Locale.getDefault()): String {
+    fun price(value: Double?, currency: QuoteCurrency, locale: Locale = Locale.getDefault()): String =
+        price(value, currency, locale, whole = false)
+
+    /** Like [price] without cents from 1,000 up ("€ 46.621"), for tight spaces such as widgets. */
+    fun roundPrice(value: Double?, currency: QuoteCurrency, locale: Locale = Locale.getDefault()): String =
+        price(value, currency, locale, whole = true)
+
+    private fun price(value: Double?, currency: QuoteCurrency, locale: Locale, whole: Boolean): String {
         if (value == null || value.isNaN()) return PLACEHOLDER
         return when (currency) {
             // Satoshi precision (8 decimals), trailing zeros removed: ₿0.03125, ₿1.5.
@@ -40,7 +47,8 @@ object Formatters {
             QuoteCurrency.SATS -> plain(value, if (abs(value) >= 100) 0 else fractionDigitsFor(value), locale) + " sats"
             else -> {
                 val fiat = Currency.getInstance(currency.isoCode)
-                val digits = fractionDigitsFor(value, minDigitsAboveOne = fiat.defaultFractionDigits.coerceAtLeast(0))
+                val digits = if (whole && abs(value) >= 1000) 0
+                else fractionDigitsFor(value, minDigitsAboveOne = fiat.defaultFractionDigits.coerceAtLeast(0))
                 val format = NumberFormat.getCurrencyInstance(locale) as DecimalFormat
                 format.currency = fiat
                 format.minimumFractionDigits = digits

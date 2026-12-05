@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Navigation -->
+    <string name="nav_market">市场</string>
+    <string name="nav_portfolio">投资组合</string>
+    <string name="nav_alerts">提醒</string>
+    <string name="nav_settings">设置</string>
+    <string name="coming_soon">即将推出</string>
+
+    <!-- Common actions -->
+    <string name="action_retry">重试</string>
+    <string name="action_details">详情</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_save">保存</string>
+    <string name="action_remove">移除</string>
+    <string name="action_refresh_now">立即刷新</string>
+    <string name="action_manage_sources">管理数据源</string>
+    <string name="time_just_now">刚刚</string>
+
+    <!-- Market -->
+    <string name="search_hint">搜索币种</string>
+    <string name="search_other_results">更多结果</string>
+    <string name="search_no_results">未找到币种。</string>
+    <string name="filter_all">全部</string>
+    <string name="filter_favorites">收藏</string>
+    <string name="favorites_empty">还没有收藏。长按列表中的币种，或点按其页面上的星标。</string>
+    <string name="favorite_added">已将 %1$s 加入收藏</string>
+    <string name="favorite_removed">已将 %1$s 移出收藏</string>
+    <plurals name="market_count">
+        <item quantity="other">%d 种币</item>
+    </plurals>
+    <string name="market_loading">正在加载价格…</string>
+    <string name="market_no_data">暂无价格，且所有数据源均无法访问。请检查网络连接。</string>
+    <string name="sort_rank">市值</string>
+    <string name="sort_1h">1 小时涨跌</string>
+    <string name="sort_24h">24 小时涨跌</string>
+    <string name="sort_7d">7 天涨跌</string>
+    <string name="sort_name">名称</string>
+    <string name="currency_btc">BTC · 比特币</string>
+    <string name="currency_sats">sats · 聪</string>
+
+    <!-- Data status -->
+    <string name="status_loading">加载中…</string>
+    <string name="status_no_connection">无网络连接</string>
+    <string name="status_source_age">%1$s · %2$s</string>
+    <string name="status_offline_age">离线 · %1$s</string>
+    <string name="banner_offline">所有数据源均无法访问。显示的是%1$s的价格。</string>
+    <string name="banner_stale">价格未更新（%1$s）。</string>
+    <string name="banner_divergence">%1$s 与 %2$s 相差 %3$s，价格可能不准确。</string>
+    <string name="banner_partial">仅更新了主要币种（%1$s），其余显示最后已知价格。</string>
+    <string name="status_title">数据状态</string>
+    <string name="status_current_source">数据源</string>
+    <string name="status_none">暂无</string>
+    <string name="status_data_time">价格更新时间</string>
+    <string name="status_downloaded">下载时间</string>
+    <string name="status_crosscheck">交叉核对</string>
+    <string name="status_crosscheck_ok">数据源一致 · %1$s</string>
+    <string name="status_crosscheck_diff">与 %2$s 相差 %1$s</string>
+    <string name="status_crosscheck_none">尚未核对</string>
+    <string name="status_explainer">Specula 使用多个免费数据源。如果某个数据源出错、停止更新或与独立交易所的价格不一致，就会自动切换到下一个。</string>
+    <string name="status_sources">数据源</string>
+    <string name="provider_ok">正常 · %1$s</string>
+    <string name="provider_paused">暂停至 %1$s · %2$s</string>
+    <string name="provider_error">错误：%1$s</string>
+    <string name="provider_disabled">已停用</string>
+    <string name="provider_standby">备用</string>
+
+    <!-- Market mood -->
+    <string name="mood_title">市场情绪</string>
+    <string name="mood_cap_short">市值 %1$s</string>
+    <string name="mood_market_cap">总市值</string>
+    <string name="mood_volume">24 小时成交量</string>
+    <string name="mood_btc_dominance">BTC 市值占比</string>
+    <string name="mood_btc_fees">BTC 手续费（快速 · 30 分钟 · 1 小时）</string>
+    <string name="mood_fees_value">%1$d · %2$d · %3$d sat/vB</string>
+    <string name="mood_sources">数据：%1$s</string>
+    <string name="fng_extreme_fear">极度恐惧</string>
+    <string name="fng_fear">恐惧</string>
+    <string name="fng_neutral">中性</string>
+    <string name="fng_greed">贪婪</string>
+    <string name="fng_extreme_greed">极度贪婪</string>
+    <string name="fng_yesterday">昨天 %1$d</string>
+
+    <!-- Coin detail -->
+    <string name="range_day">24 小时</string>
+    <string name="range_week">7 天</string>
+    <string name="range_month">30 天</string>
+    <string name="range_year">1 年</string>
+    <string name="chart_source">图表：%1$s</string>
+    <string name="chart_outdated">%1$s 的图表，%2$s（数据源不可用）</string>
+    <string name="chart_unavailable">图表不可用</string>
+    <string name="detail_source">价格来自 %1$s · %2$s</string>
+    <string name="detail_no_quote">该币种目前没有可用价格。</string>
+    <string name="stat_market_cap">市值</string>
+    <string name="stat_volume">24 小时成交量</string>
+    <string name="stat_high_24h">24 小时最高</string>
+    <string name="stat_low_24h">24 小时最低</string>
+    <string name="stat_change_1h">1 小时</string>
+    <string name="stat_change_24h">24 小时</string>
+    <string name="stat_change_7d">7 天</string>
+    <string name="stat_ath">历史最高</string>
+    <string name="stat_from_ath">距历史最高</string>
+    <string name="stat_circulating">流通量</string>
+    <string name="stat_max_supply">最大供应量</string>
+    <string name="stat_unlimited">无上限</string>
+
+    <!-- Settings -->
+    <string name="settings_section_data">数据</string>
+    <string name="settings_section_look">外观</string>
+    <string name="settings_section_info">信息</string>
+    <string name="settings_currency">货币</string>
+    <string name="settings_refresh">自动刷新</string>
+    <string name="refresh_every_min">应用打开时每 %1$d 分钟</string>
+    <string name="settings_sources">数据源</string>
+    <string name="settings_sources_summary">顺序、状态和可选的 API 密钥</string>
+    <string name="settings_theme">主题</string>
+    <string name="theme_system">跟随系统</string>
+    <string name="theme_light">浅色</string>
+    <string name="theme_dark">深色</string>
+    <string name="settings_dynamic_color">动态配色</string>
+    <string name="settings_dynamic_color_summary">使用壁纸颜色（Material You）</string>
+    <string name="settings_show_mood">市场情绪卡片</string>
+    <string name="settings_show_mood_summary">在列表上方显示 Fear &amp; Greed 和市值。点按卡片查看更多。</string>
+    <string name="sources_intro">按此顺序尝试数据源。当某个数据源出错、发送冻结数据或与独立交易所不一致时，Specula 会自动切换。</string>
+    <string name="provider_desc_coingecko">完整市场、图表和搜索。主要数据源。</string>
+    <string name="provider_desc_coinpaprika">完整市场和全局数据，无需密钥。</string>
+    <string name="provider_desc_cmc">通过公共接口获取完整市场，限制较严。</string>
+    <string name="provider_desc_kraken">主要币种的交易所价格：最后的备用源和独立核对。</string>
+    <string name="sources_key_title">CoinGecko API 密钥（可选）</string>
+    <string name="sources_key_explainer">免费的 Demo 密钥可提高 CoinGecko 的访问限制。密钥只保存在本机，不包含在云备份中，且只发送给 CoinGecko。</string>
+    <string name="sources_key_label">Demo API 密钥</string>
+    <string name="sources_key_get">获取免费密钥</string>
+
+    <!-- About -->
+    <string name="about_title">关于 %1$s</string>
+    <string name="about_summary">版本、许可证、隐私和数据源</string>
+    <string name="about_version">版本 %1$s</string>
+    <string name="about_tagline">来自多个数据源并相互核对的加密货币价格。免费开源，无广告，无跟踪。</string>
+    <string name="about_privacy_short">无需账号，没有统计分析。你的收藏、投资组合和提醒都保存在本机。</string>
+    <string name="about_project">项目</string>
+    <string name="about_source">源代码</string>
+    <string name="about_issues">报告问题</string>
+    <string name="about_issues_summary">GitHub 上的问题跟踪</string>
+    <string name="about_license">许可证</string>
+    <string name="about_privacy">隐私政策</string>
+    <string name="about_privacy_summary">应用连接哪些服务以及原因</string>
+    <string name="about_data">数据提供方</string>
+    <string name="credit_prices">价格、市场数据和图表</string>
+    <string name="credit_kraken">交易所价格和图表，交叉核对</string>
+    <string name="credit_fng">Crypto Fear &amp; Greed Index</string>
+    <string name="credit_fees">比特币网络手续费</string>
+    <string name="about_disclaimer">仅供参考，不构成投资建议。价格可能延迟或不准确。</string>
+    <string name="about_libraries">开源库</string>
+
+    <!-- Portfolio -->
+    <string name="portfolio_total_value">总价值</string>
+    <string name="portfolio_invested">投入</string>
+    <string name="portfolio_gain">收益</string>
+    <string name="portfolio_gain_other_currency">无法以 %1$s 计算收益：部分买入以 %2$s 计价。</string>
+    <string name="portfolio_gain_missing_price">无法计算收益：部分买入没有价格。</string>
+    <plurals name="portfolio_unpriced">
+        <item quantity="other">%d 种币暂无价格，未计入总额。</item>
+    </plurals>
+    <string name="portfolio_holdings">持仓</string>
+    <string name="portfolio_holdings_hint">价值 · 收益</string>
+    <string name="portfolio_others">其他</string>
+    <string name="portfolio_empty_title">投资组合为空</string>
+    <string name="portfolio_empty_text">记录你的买入和卖出，跟踪价值和收益。所有数据都保存在本机。</string>
+    <string name="portfolio_add">添加交易</string>
+    <string name="portfolio_fab">交易</string>
+    <string name="portfolio_restore">从备份恢复</string>
+    <string name="portfolio_hide">隐藏金额</string>
+    <string name="portfolio_show">显示金额</string>
+    <string name="a11y_more">更多选项</string>
+    <string name="a11y_allocation">分配：%1$s</string>
+
+    <!-- Position on the coin page -->
+    <string name="position_title">你的持仓</string>
+    <string name="position_quantity">数量</string>
+    <string name="position_value">价值</string>
+    <string name="position_avg_cost">平均成本</string>
+    <string name="position_closed">你目前没有持有该币种。</string>
+    <string name="position_add">添加到投资组合</string>
+    <string name="position_transactions">交易</string>
+    <string name="tx_row_buy">买入 %1$s</string>
+    <string name="tx_row_sell">卖出 %1$s</string>
+    <string name="tx_row_at">价格 %1$s</string>
+
+    <!-- Transaction form -->
+    <string name="tx_new">新交易</string>
+    <string name="tx_edit">编辑交易</string>
+    <string name="tx_choose_coin">选择币种</string>
+    <string name="tx_change_coin">更换</string>
+    <string name="tx_buy">买入</string>
+    <string name="tx_sell">卖出</string>
+    <string name="tx_quantity">数量</string>
+    <string name="tx_price">每个 %1$s 的价格</string>
+    <string name="tx_price_hint">可选：不填写则无法计算收益。</string>
+    <string name="tx_price_loading">正在查找当天价格…</string>
+    <string name="tx_price_historical">%1$s 的价格，来自 %2$s。你可以修改。</string>
+    <string name="tx_price_unavailable">未找到当天价格，请自行填写。免费数据源只能追溯一年。</string>
+    <string name="tx_currency">货币</string>
+    <string name="tx_date">日期</string>
+    <string name="tx_note">备注（可选）</string>
+    <string name="tx_total">总计：%1$s</string>
+    <string name="tx_error_quantity">请输入大于零的数量。</string>
+    <string name="tx_error_price">请输入有效价格，或留空。</string>
+    <string name="tx_error_sell">在该日期你只持有 %1$s。</string>
+    <string name="tx_delete_title">删除这笔交易？</string>
+    <string name="action_delete">删除</string>
+    <string name="action_ok">确定</string>
+
+    <!-- Backup -->
+    <string name="backup_title">备份与恢复</string>
+    <string name="backup_summary">将收藏、投资组合和提醒保存为一个文件</string>
+    <string name="backup_intro">将收藏、投资组合和提醒保存为 JSON 文件，放在你喜欢的地方。不包含设置和 API 密钥。</string>
+    <string name="backup_export_title">导出</string>
+    <string name="backup_export_button">保存备份文件</string>
+    <string name="backup_restore_title">恢复</string>
+    <string name="backup_restore_text">用文件中的数据替换当前的收藏、投资组合和提醒。</string>
+    <string name="backup_restore_button">选择文件</string>
+    <string name="backup_confirm_title">恢复此备份？</string>
+    <string name="backup_confirm_text">%1$s 的备份：%2$s。当前数据将被替换。</string>
+    <plurals name="backup_favorites">
+        <item quantity="other">%d 个收藏</item>
+    </plurals>
+    <plurals name="backup_transactions">
+        <item quantity="other">%d 笔交易</item>
+    </plurals>
+    <plurals name="backup_alerts">
+        <item quantity="other">%d 个提醒</item>
+    </plurals>
+    <string name="backup_exported">备份已保存</string>
+    <string name="backup_restored">备份已恢复</string>
+    <string name="backup_error_invalid">此文件不是 Specula 备份。</string>
+    <string name="backup_error_newer">此备份来自更新版本的 Specula，请先更新应用。</string>
+    <string name="backup_error_io">无法读取或写入文件。</string>
+
+    <!-- Alerts -->
+    <string name="alerts_empty_title">还没有提醒</string>
+    <string name="alerts_empty_text">当币种突破某个价格或剧烈波动时收到通知。</string>
+    <string name="alerts_add">创建提醒</string>
+    <string name="alerts_fab">提醒</string>
+    <string name="alert_new">新提醒</string>
+    <string name="alert_edit">编辑提醒</string>
+    <string name="alert_type_above">价格涨破</string>
+    <string name="alert_type_below">价格跌破</string>
+    <string name="alert_type_1h">1 小时内涨跌</string>
+    <string name="alert_type_24h">24 小时内涨跌</string>
+    <string name="alert_threshold_price">价格</string>
+    <string name="alert_threshold_change">涨跌幅</string>
+    <string name="alert_now">当前 %1$s</string>
+    <string name="alert_already_met">当前已满足条件：下次检查时会通知你。</string>
+    <string name="alert_repeat">重复</string>
+    <string name="alert_repeat_summary">每次发生都通知。关闭后，提醒在首次触发后自动关闭。</string>
+    <string name="alert_error_threshold">请输入大于零的值。</string>
+    <string name="alert_delete_title">删除此提醒？</string>
+    <string name="cond_above">高于 %1$s</string>
+    <string name="cond_below">低于 %1$s</string>
+    <string name="cond_1h">1 小时 ±%1$s</string>
+    <string name="cond_24h">24 小时 ±%1$s</string>
+    <string name="alert_once">一次</string>
+    <string name="alert_repeating">重复</string>
+    <string name="alert_triggered">触发于 %1$s</string>
+    <string name="a11y_alert_switch">%1$s 的提醒</string>
+    <string name="alerts_notifications_off">通知已关闭，提醒无法送达。</string>
+    <string name="action_turn_on">开启</string>
+    <plurals name="alerts_schedule">
+        <item quantity="other">联网时大约每 %1$d 分钟检查一次。省电模式可能会延迟检查。</item>
+    </plurals>
+    <string name="action_battery_settings">电池设置</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_alerts">价格提醒</string>
+    <string name="notif_channel_alerts_desc">当币种突破你的价格或剧烈波动时</string>
+    <string name="notif_channel_briefing">早间简报</string>
+    <string name="notif_channel_briefing_desc">你的币种每日摘要</string>
+    <string name="notif_above">%1$s 高于 %2$s</string>
+    <string name="notif_below">%1$s 低于 %2$s</string>
+    <string name="notif_move_1h">%1$s 在 1 小时内变动 %2$s</string>
+    <string name="notif_move_24h">%1$s 在 24 小时内变动 %2$s</string>
+    <string name="notif_now">当前 %1$s · 24 小时 %2$s</string>
+    <string name="notif_alert_off">此提醒已关闭。</string>
+    <string name="briefing_title">你的早间简报</string>
+    <string name="briefing_portfolio">投资组合 %1$s（24 小时 %2$s）</string>
+    <string name="briefing_market">总市值 %1$s（24 小时 %2$s）</string>
+    <string name="briefing_fng">Fear &amp; Greed %1$d · %2$s</string>
+
+    <!-- Settings: notifications -->
+    <string name="settings_section_notifications">通知</string>
+    <string name="settings_briefing">早间简报</string>
+    <string name="settings_briefing_summary">每天 %1$s：收藏、投资组合和市场情绪</string>
+    <string name="settings_briefing_off">收藏、投资组合和市场情绪的每日摘要</string>
+    <string name="settings_briefing_time">简报时间</string>
+    <string name="settings_background">后台更新</string>
+    <string name="settings_background_summary">大约每 %1$d 分钟，用于提醒和小组件</string>
+    <string name="background_every_min">大约每 %1$d 分钟</string>
+    <string name="settings_notifications_off">Specula 的通知已关闭</string>
+    <string name="settings_notifications_off_summary">点按打开系统设置</string>
+
+    <!-- Widgets -->
+    <string name="widget_coin_label">币价</string>
+    <string name="widget_coin_description">所选币种的价格和 24 小时涨跌</string>
+    <string name="widget_watchlist_label">收藏</string>
+    <string name="widget_watchlist_description">你收藏的币种；没有收藏时显示排名靠前的币种</string>
+    <string name="widget_portfolio_label">投资组合</string>
+    <string name="widget_portfolio_description">总价值和 24 小时变化</string>
+    <string name="widget_title_favorites">收藏</string>
+    <string name="widget_title_market">热门币种</string>
+    <string name="widget_updated">%1$s 更新</string>
+    <string name="widget_no_data">暂无价格。请在联网时打开一次 Specula。</string>
+    <string name="widget_portfolio_empty">在 Specula 中添加交易</string>
+    <string name="settings_section_widgets">主屏幕小组件</string>
+    <string name="widget_add">添加到主屏幕</string>
+    <string name="widget_choose_coin">小组件的币种</string>
+
+    <!-- Accessibility -->
+    <string name="a11y_back">返回</string>
+    <string name="a11y_search">搜索</string>
+    <string name="a11y_close_search">关闭搜索</string>
+    <string name="a11y_clear">清除</string>
+    <string name="a11y_expand">展开</string>
+    <string name="a11y_collapse">收起</string>
+    <string name="a11y_favorite">加入收藏</string>
+    <string name="a11y_unfavorite">移出收藏</string>
+    <string name="a11y_is_favorite">已收藏</string>
+    <string name="a11y_change_up">上涨 %1$s</string>
+    <string name="a11y_change_down">下跌 %1$s</string>
+    <string name="a11y_change_flat">无变化</string>
+    <string name="a11y_change_unknown">涨跌幅不可用</string>
+    <string name="a11y_fng">恐惧与贪婪指数 %1$d，%2$s</string>
+    <string name="a11y_chart">%1$s 价格图表：最低 %2$s，最高 %3$s，涨跌 %4$s</string>
+    <string name="a11y_move_up">上移 %1$s</string>
+    <string name="a11y_move_down">下移 %1$s</string>
+    <string name="a11y_show_key">显示密钥</string>
+    <string name="a11y_hide_key">隐藏密钥</string>
+</resources>
