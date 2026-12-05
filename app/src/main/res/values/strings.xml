@@ -76,9 +76,7 @@
     <string name="mood_btc_dominance">BTC dominance</string>
     <string name="mood_btc_fees">BTC fees (fast · 30m · 1h)</string>
     <string name="mood_fees_value">%1$d · %2$d · %3$d sat/vB</string>
-    <string name="mood_source_fng">Fear &amp; Greed: %1$s</string>
-    <string name="mood_source_global">Market: %1$s</string>
-    <string name="mood_source_fees">Fees: mempool.space</string>
+    <string name="mood_sources">Data: %1$s</string>
     <string name="fng_extreme_fear">Extreme fear</string>
     <string name="fng_fear">Fear</string>
     <string name="fng_neutral">Neutral</string>

@@ -168,6 +168,66 @@ class MarketRepositoryTest {
     }
 
     @Test
+    fun scrolledListKeepsItsSize_andExtraPagesRefreshLessOften() = runTest {
+        // A 1000-coin market served in pages of 250.
+        val full = market(1000, clock.time - 60_000)
+        var failLaterPages = false
+        gecko.pageResult = { page ->
+            if (page > 1 && failLaterPages) throw IOException("429")
+            full.drop((page - 1) * MarketRepository.PER_PAGE).take(MarketRepository.PER_PAGE)
+        }
+        repo.refresh(eur, force = true)
+        assertEquals(250, store.top(eur).size)
+        repeat(3) { repo.loadNextPage(eur) }
+        assertEquals(1000, store.top(eur).size)
+
+        // Soon after: only the first page is asked for, and the list stays at 1000.
+        clock.time += 60_000
+        gecko.topCalls = 0
+        repo.refresh(eur, force = true)
+        assertEquals(1, gecko.topCalls)
+        assertEquals(1000, store.top(eur).size)
+        assertEquals(4, store.status(eur)!!.loadedPages)
+
+        // Later the other pages are due, but they fail (rate limit): still 1000, not 250.
+        clock.time += MarketRepository.EXTRA_PAGES_TTL_MILLIS
+        failLaterPages = true
+        gecko.topCalls = 0
+        repo.refresh(eur, force = true)
+        assertEquals(2, gecko.topCalls)
+        assertEquals(1000, store.top(eur).size)
+        assertEquals(4, store.status(eur)!!.loadedPages)
+
+        // When they work again, all four pages are refreshed.
+        clock.time += MarketRepository.EXTRA_PAGES_TTL_MILLIS
+        failLaterPages = false
+        gecko.topCalls = 0
+        repo.refresh(eur, force = true)
+        assertEquals(4, gecko.topCalls)
+        assertEquals(1000, store.top(eur).size)
+        assertEquals(full.map { it.id }, store.top(eur).map { it.coin.id })
+    }
+
+    @Test
+    fun coinThatLeavesTheFirstPageStaysListedBehindIt() = runTest {
+        val full = market(500, clock.time - 60_000)
+        var firstPage = full.take(250)
+        gecko.pageResult = { page -> if (page == 1) firstPage else full.drop(250).take(250) }
+        repo.refresh(eur, force = true)
+        repo.loadNextPage(eur)
+        assertEquals(500, store.top(eur).size)
+
+        // coin250 drops out of page 1 and coin251 takes its place.
+        clock.time += 60_000
+        firstPage = full.take(249) + full[250]
+        repo.refresh(eur, force = true)
+        val ids = store.top(eur).map { it.coin.id }
+        assertEquals(500, ids.size)
+        assertEquals("coin251", ids[249])
+        assertTrue("coin250" in ids.drop(250))
+    }
+
+    @Test
     fun trackedCoinsOutsideTheListAreFetchedAndKept() = runTest {
         tracked = setOf("monero")
         gecko.extraById = listOf(coin("monero", 300.0, clock.time, 99))

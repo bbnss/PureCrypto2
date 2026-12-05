@@ -55,6 +55,12 @@ interface MarketDao {
     @Query("UPDATE market_coins SET inTopList = 0 WHERE currency = :currency AND listPosition >= :fromPosition")
     suspend fun clearTopListFrom(currency: String, fromPosition: Int)
 
+    @Query(
+        "UPDATE market_coins SET listPosition = :position WHERE currency = :currency AND inTopList = 1 " +
+            "AND listPosition < :position AND id NOT IN (:ids)"
+    )
+    suspend fun moveBehindHead(currency: String, position: Int, ids: List<String>)
+
     @Query("DELETE FROM market_coins WHERE currency = :currency AND inTopList = 0 AND id NOT IN (:keep)")
     suspend fun deleteUntracked(currency: String, keep: List<String>)
 
@@ -79,6 +85,12 @@ interface MarketDao {
         upsert(coins)
         deleteUntracked(currency, keep)
         deleteOrphanSparklines(currency)
+    }
+
+    @Transaction
+    suspend fun updateTopListHead(currency: String, coins: List<MarketCoinEntity>) {
+        moveBehindHead(currency, coins.size, coins.map { it.id })
+        upsert(coins)
     }
 }
 

@@ -38,6 +38,8 @@ class FakeProvider(
     var topCalls = 0
     var byIdCalls = 0
     var historyResult: () -> List<PricePoint> = { throw IOException("no history") }
+    /** If set, serves every page of the market list (by default only page 1 has coins). */
+    var pageResult: ((page: Int) -> List<MarketCoin>)? = null
     /** Coins only returned when asked by id (outside the market list). */
     var extraById: List<MarketCoin> = emptyList()
 
@@ -45,6 +47,7 @@ class FakeProvider(
 
     override suspend fun topCoins(currency: QuoteCurrency, page: Int, perPage: Int, sparkline: Boolean): List<MarketCoin> {
         topCalls++
+        pageResult?.let { return it(page) }
         return if (page == 1) result() else emptyList()
     }
 
@@ -96,6 +99,14 @@ class FakeStore : MarketStore {
         rows.value = kept + coins.mapIndexed { i, c ->
             (currency to c.id) to Triple(StoredCoin(c, source, fetchedAt), true, fromPosition + i)
         }
+    }
+
+    override suspend fun updateTopListHead(currency: QuoteCurrency, coins: List<MarketCoin>, source: ProviderId, fetchedAt: Long) {
+        val ids = coins.map { it.id }.toSet()
+        rows.value = rows.value.mapValues { (key, row) ->
+            val pushBack = key.first == currency && row.second && row.third < coins.size && key.second !in ids
+            if (pushBack) row.copy(third = coins.size) else row
+        } + coins.mapIndexed { i, c -> (currency to c.id) to Triple(StoredCoin(c, source, fetchedAt), true, i) }
     }
 
     override suspend fun saveCoins(currency: QuoteCurrency, coins: List<MarketCoin>, source: ProviderId, fetchedAt: Long) {

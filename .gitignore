@@ -26,6 +26,8 @@ keystore.properties
 
 # Release artifacts and private store assets
 /app/release/
+# Test APKs copied here so kDrive can sync them without the build folders
+/dist/
 xPlayStore/
 new_app_logo.png
 PureCrypto2.png

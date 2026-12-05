@@ -80,6 +80,7 @@ import com.bbnss.purecrypto2.ui.common.Sparkline
 import com.bbnss.purecrypto2.ui.common.currentLocale
 import com.bbnss.purecrypto2.ui.common.rememberNow
 import com.bbnss.purecrypto2.ui.icons.AppIcons
+import com.bbnss.purecrypto2.ui.settings.AppLogo
 import com.bbnss.purecrypto2.ui.theme.SpeculaGold
 import com.bbnss.purecrypto2.ui.theme.tabular
 import kotlinx.coroutines.launch
@@ -282,7 +283,11 @@ private fun MarketTopBar(
                     modifier = Modifier.fillMaxWidth().focusRequester(focus),
                 )
             } else {
-                Text(stringResource(R.string.app_name), fontWeight = FontWeight.SemiBold)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    AppLogo(Modifier.size(30.dp))
+                    Spacer(Modifier.width(10.dp))
+                    Text(stringResource(R.string.app_name), fontWeight = FontWeight.SemiBold)
+                }
             }
         },
         actions = {

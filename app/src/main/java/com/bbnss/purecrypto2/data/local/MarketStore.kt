@@ -46,6 +46,12 @@ interface MarketStore {
         keep: Collection<String>,
     )
 
+    /**
+     * Refreshes the first part of the market list and leaves the rest as it is. Coins that drop
+     * out of the head stay listed, just after it, until the full list is refreshed.
+     */
+    suspend fun updateTopListHead(currency: QuoteCurrency, coins: List<MarketCoin>, source: ProviderId, fetchedAt: Long)
+
     /** Upserts coins without changing the market list membership. */
     suspend fun saveCoins(currency: QuoteCurrency, coins: List<MarketCoin>, source: ProviderId, fetchedAt: Long)
 
@@ -106,6 +112,15 @@ class RoomMarketStore(db: AppDatabase) : MarketStore {
         }
         // Coins that are now in the list don't need to be "kept" separately.
         market.replaceTopList(currency.name, fromPosition, entities, keep.toList() + coins.map { it.id })
+        saveSparklines(currency, coins, fetchedAt)
+    }
+
+    override suspend fun updateTopListHead(currency: QuoteCurrency, coins: List<MarketCoin>, source: ProviderId, fetchedAt: Long) {
+        if (coins.isEmpty()) return
+        val entities = coins.mapIndexed { index, coin ->
+            coin.toEntity(currency, source, fetchedAt, inTopList = true, position = index)
+        }
+        market.updateTopListHead(currency.name, entities)
         saveSparklines(currency, coins, fetchedAt)
     }
 

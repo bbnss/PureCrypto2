@@ -31,6 +31,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.bbnss.purecrypto2.R
 import com.bbnss.purecrypto2.core.format.Formatters
@@ -53,6 +54,8 @@ fun fearGreedLabel(level: FearGreedLevel): String = stringResource(
         FearGreedLevel.EXTREME_GREED -> R.string.fng_extreme_greed
     },
 )
+
+private const val MEMPOOL = "mempool.space"
 
 private val GaugeColors = listOf(Color(0xFFD93025), Color(0xFFF29900), Color(0xFFFBBC04), Color(0xFF9CCC65), Color(0xFF1E8E3E))
 
@@ -153,14 +156,21 @@ fun MoodCard(mood: MarketMood, expanded: Boolean, onToggle: () -> Unit, modifier
                         }
                     }
                 }
+                // alternative.me and CoinGecko ask for the source next to their data: one short line.
                 val sources = listOfNotNull(
-                    mood.fearGreedSource?.let { stringResource(R.string.mood_source_fng, it) },
-                    global?.let { stringResource(R.string.mood_source_global, it.source.displayName) },
-                    mood.fees?.let { stringResource(R.string.mood_source_fees) },
-                ).joinToString(" · ")
+                    mood.fearGreedSource,
+                    global?.source?.displayName,
+                    mood.fees?.let { MEMPOOL },
+                ).distinct().joinToString(" · ")
                 if (sources.isNotEmpty()) {
-                    Spacer(Modifier.height(8.dp))
-                    Text(sources, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        stringResource(R.string.mood_sources, sources),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
             }
         }

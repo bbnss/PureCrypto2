@@ -75,9 +75,7 @@
     <string name="mood_btc_dominance">Dominanza BTC</string>
     <string name="mood_btc_fees">Commissioni BTC (veloce · 30m · 1h)</string>
     <string name="mood_fees_value">%1$d · %2$d · %3$d sat/vB</string>
-    <string name="mood_source_fng">Fear &amp; Greed: %1$s</string>
-    <string name="mood_source_global">Mercato: %1$s</string>
-    <string name="mood_source_fees">Commissioni: mempool.space</string>
+    <string name="mood_sources">Dati: %1$s</string>
     <string name="fng_extreme_fear">Paura estrema</string>
     <string name="fng_fear">Paura</string>
     <string name="fng_neutral">Neutrale</string>

@@ -57,6 +57,8 @@ class MarketRepository(
 ) {
     private val providers = providers.associateBy { it.id }
     private val refreshMutex = Mutex()
+    /** When the whole loaded list was last refreshed, per currency (guarded by [refreshMutex]). */
+    private val extraPagesAt = mutableMapOf<QuoteCurrency, Long>()
 
     val providerHealth get() = health.states
 
@@ -70,8 +72,10 @@ class MarketRepository(
         store.observeStatus(currency).map { it ?: MarketStatus(currency) }
 
     /**
-     * Refreshes the market list (pages already loaded, or [pages]) plus tracked coins.
-     * Unless [force], does nothing if the last attempt was less than [MIN_INTERVAL_MILLIS] ago.
+     * Refreshes the market list plus tracked coins. The first page is refreshed every time; the
+     * other loaded pages (infinite scroll) only every [EXTRA_PAGES_TTL_MILLIS], to stay within the
+     * free rate limits. [pages] forces a page count. Unless [force], does nothing if the last
+     * attempt was less than [MIN_INTERVAL_MILLIS] ago.
      */
     suspend fun refresh(currency: QuoteCurrency, force: Boolean = false, pages: Int? = null): RefreshOutcome =
         refreshMutex.withLock {
@@ -80,7 +84,10 @@ class MarketRepository(
             val last = status.lastAttemptAt
             if (!force && last != null && now - last in 0 until MIN_INTERVAL_MILLIS) return RefreshOutcome.Skipped
 
-            val pageCount = (pages ?: status.loadedPages).coerceIn(1, MAX_PAGES)
+            val loaded = status.loadedPages.coerceIn(1, MAX_PAGES)
+            val extraDue = extraPagesAt[currency]?.let { now - it !in 0 until EXTRA_PAGES_TTL_MILLIS } ?: true
+            val pageCount = (pages ?: if (extraDue) loaded else 1).coerceIn(1, MAX_PAGES)
+            if (pageCount >= loaded) extraPagesAt[currency] = now
             val wantSparkline = status.sparklineFetchedAt?.let { now - it > SPARKLINE_TTL_MILLIS } ?: true
             val errors = linkedMapOf<ProviderId, String>()
 
@@ -99,7 +106,12 @@ class MarketRepository(
                     health.recordSuccess(provider.id)
                     val merged = mergeWithCache(currency, fetched.coins, provider.id)
                     val full = provider.providesFullMarket
-                    if (full) {
+                    // Only the head was refreshed (by choice, or a later page failed): keep the rest of
+                    // the list as it is, so it doesn't shrink from 1000 coins back to 250.
+                    val headOnly = full && !fetched.exhausted && fetched.pages < loaded
+                    if (headOnly) {
+                        store.updateTopListHead(currency, merged, provider.id, now)
+                    } else if (full) {
                         store.replaceTopList(currency, 0, merged, provider.id, now, trackedIds())
                     } else {
                         store.saveCoins(currency, merged, provider.id, now)
@@ -115,7 +127,11 @@ class MarketRepository(
                             divergence = check.divergence,
                             crossCheckedAt = check.checkedAt,
                             sparklineFetchedAt = if (sparkline) now else status.sparklineFetchedAt,
-                            loadedPages = if (full) fetched.pages else status.loadedPages,
+                            loadedPages = when {
+                                headOnly -> loaded
+                                full -> fetched.pages
+                                else -> status.loadedPages
+                            },
                             partial = !full,
                         )
                     )
@@ -260,11 +276,14 @@ class MarketRepository(
         return available.ifEmpty { enabled.sortedBy { health.state(it.id).cooldownUntil }.take(1) }
     }
 
-    private class Fetched(val coins: List<MarketCoin>, val pages: Int)
+    /** [exhausted]: the provider has no more coins than these, so they are the whole list. */
+    private class Fetched(val coins: List<MarketCoin>, val pages: Int, val exhausted: Boolean)
 
     private suspend fun fetchPages(provider: MarketDataProvider, currency: QuoteCurrency, pages: Int, sparkline: Boolean): Fetched {
         val all = mutableListOf<MarketCoin>()
+        val seen = HashSet<String>()
         var fetchedPages = 0
+        var exhausted = false
         for (page in 1..pages) {
             val list = try {
                 provider.topCoins(currency, page, PER_PAGE, sparkline && page == 1)
@@ -273,11 +292,14 @@ class MarketRepository(
             } catch (e: Exception) {
                 if (page == 1) throw e else break // keep what we have
             }
-            all += list.filterNot { coin -> all.any { it.id == coin.id } }
+            all += list.filter { seen.add(it.id) }
             fetchedPages = page
-            if (list.size < PER_PAGE || !provider.providesFullMarket) break
+            if (list.size < PER_PAGE || !provider.providesFullMarket) {
+                exhausted = true
+                break
+            }
         }
-        return Fetched(all, fetchedPages.coerceAtLeast(1))
+        return Fetched(all, fetchedPages.coerceAtLeast(1), exhausted)
     }
 
     /** Throws if the data is empty or frozen; returns the representative data timestamp. */
@@ -365,6 +387,7 @@ class MarketRepository(
         /** Data older than this is refused and the next provider is tried. */
         const val MAX_DATA_AGE_MILLIS = 30 * 60_000L
         const val SPARKLINE_TTL_MILLIS = 45 * 60_000L
+        const val EXTRA_PAGES_TTL_MILLIS = 5 * 60_000L
         const val CROSS_CHECK_INTERVAL_MILLIS = 10 * 60_000L
         const val DIVERGENCE_WARN_PCT = 3.0
         const val DIVERGENCE_GROSS_PCT = 10.0
