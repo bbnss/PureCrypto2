@@ -24,9 +24,11 @@ import com.bbnss.purecrypto2.data.repository.PortfolioRepository
 import com.bbnss.purecrypto2.data.repository.ProviderHealth
 import com.bbnss.purecrypto2.data.repository.WatchlistRepository
 import com.bbnss.purecrypto2.data.settings.SettingsRepository
+import com.bbnss.purecrypto2.widget.WidgetRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.MutableStateFlow
 import okhttp3.Cache
 import okhttp3.OkHttpClient
 import java.io.File
@@ -94,7 +96,12 @@ class AppContainer(context: Context) {
         health = health,
     )
 
+    val widgets = WidgetRepository(appContext, this)
+    /** Home screen widgets placed, and the coins the single-coin ones show (see Widgets.refreshState). */
+    val widgetCount = MutableStateFlow(0)
+    val widgetCoinIds = MutableStateFlow<Set<String>>(emptySet())
+
     /** Coins we must keep quotes for even if they leave the market list. */
     suspend fun trackedCoinIds(): Set<String> =
-        (watchlist.all().map { it.id } + portfolio.coinIds() + alerts.coinIds()).toSet()
+        (watchlist.all().map { it.id } + portfolio.coinIds() + alerts.coinIds() + widgetCoinIds.value).toSet()
 }

@@ -18,7 +18,7 @@ import androidx.compose.ui.text.TextStyle
 import com.bbnss.purecrypto2.data.settings.ThemeMode
 
 // Brand palette from the Specula icon: emerald gem (primary), Roman gold (tertiary), night blue.
-private val LightBrand = lightColorScheme(
+internal val LightBrand = lightColorScheme(
     primary = Color(0xFF006C4E), onPrimary = Color(0xFFFFFFFF),
     primaryContainer = Color(0xFF8DF7C8), onPrimaryContainer = Color(0xFF002115),
     secondary = Color(0xFF4C6358), onSecondary = Color(0xFFFFFFFF),
@@ -38,7 +38,7 @@ private val LightBrand = lightColorScheme(
     surfaceContainerHighest = Color(0xFFE1E3E3),
 )
 
-private val DarkBrand = darkColorScheme(
+internal val DarkBrand = darkColorScheme(
     primary = Color(0xFF71DBAD), onPrimary = Color(0xFF003826),
     primaryContainer = Color(0xFF00513A), onPrimaryContainer = Color(0xFF8DF7C8),
     secondary = Color(0xFFB2CCBF), onSecondary = Color(0xFF1E352B),
@@ -62,8 +62,8 @@ private val DarkBrand = darkColorScheme(
 @Immutable
 data class MarketColors(val up: Color, val down: Color, val neutral: Color)
 
-private val LightMarket = MarketColors(up = Color(0xFF137333), down = Color(0xFFC5221F), neutral = Color(0xFF5F6368))
-private val DarkMarket = MarketColors(up = Color(0xFF81C995), down = Color(0xFFF28B82), neutral = Color(0xFF9AA0A6))
+internal val LightMarket = MarketColors(up = Color(0xFF137333), down = Color(0xFFC5221F), neutral = Color(0xFF5F6368))
+internal val DarkMarket = MarketColors(up = Color(0xFF81C995), down = Color(0xFFF28B82), neutral = Color(0xFF9AA0A6))
 
 val LocalMarketColors = staticCompositionLocalOf { LightMarket }
 

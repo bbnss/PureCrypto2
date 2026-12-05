@@ -300,10 +300,37 @@
     <string name="settings_briefing_summary">Every day at %1$s: favourites, portfolio and market mood</string>
     <string name="settings_briefing_off">A daily summary of favourites, portfolio and market mood</string>
     <string name="settings_briefing_time">Briefing time</string>
-    <string name="settings_background">Alert checks</string>
+    <string name="settings_background">Background updates</string>
+    <string name="settings_background_summary">About every %1$d min, for alerts and widgets</string>
     <string name="background_every_min">About every %1$d min</string>
     <string name="settings_notifications_off">Notifications are off for Specula</string>
     <string name="settings_notifications_off_summary">Tap to open the system settings</string>
+
+    <!-- Widgets -->
+    <string name="widget_coin_label">Coin price</string>
+    <string name="widget_coin_description">Price and 24h change of a coin you choose</string>
+    <string name="widget_watchlist_label">Favourites</string>
+    <string name="widget_watchlist_description">Your favourite coins, or the top ones if you have none</string>
+    <string name="widget_portfolio_label">Portfolio</string>
+    <string name="widget_portfolio_description">Total value and 24h change</string>
+    <string name="widget_title_favorites">Favourites</string>
+    <string name="widget_title_market">Top coins</string>
+    <string name="widget_updated">Updated %1$s</string>
+    <string name="widget_no_data">No prices yet. Open Specula once while online.</string>
+    <string name="widget_portfolio_empty">Add a transaction in Specula</string>
+    <string name="settings_section_widgets">Home screen widgets</string>
+    <string name="widget_add">Add to the home screen</string>
+    <string name="widget_choose_coin">Coin for the widget</string>
+    <string name="widget_preview_symbol" translatable="false">BTC</string>
+    <string name="widget_preview_symbol2" translatable="false">ETH</string>
+    <string name="widget_preview_symbol3" translatable="false">SOL</string>
+    <string name="widget_preview_price" translatable="false">$91,240.00</string>
+    <string name="widget_preview_price2" translatable="false">$3,412.50</string>
+    <string name="widget_preview_price3" translatable="false">$182.40</string>
+    <string name="widget_preview_up" translatable="false">▲ 2.10%</string>
+    <string name="widget_preview_down" translatable="false">▼ 0.85%</string>
+    <string name="widget_preview_total" translatable="false">$24,860.00</string>
+    <string name="widget_preview_change" translatable="false">+$512.30  ▲ 2.10%</string>
 
     <!-- Debug (debug builds only) -->
     <string name="debug_title" translatable="false">Developer tools</string>
@@ -313,7 +340,7 @@
     <string name="debug_hint" translatable="false">Changes apply to the next refresh. Sources keep their cool-down after you switch a fault off.</string>
     <string name="debug_force_refresh" translatable="false">Refresh now</string>
     <string name="debug_background" translatable="false">Background work</string>
-    <string name="debug_check_alerts" translatable="false">Check alerts now</string>
+    <string name="debug_check_alerts" translatable="false">Refresh widgets and check alerts now</string>
     <string name="debug_send_briefing" translatable="false">Send briefing now</string>
 
     <!-- Accessibility -->

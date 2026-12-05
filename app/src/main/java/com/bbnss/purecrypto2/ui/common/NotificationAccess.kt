@@ -46,7 +46,7 @@ class NotificationAccess internal constructor(private val context: Context) {
     internal fun onResult(granted: Boolean) {
         refresh()
         // Alerts already true were held back while notifications were off: check them now.
-        if (granted) BackgroundWork.checkAlertsNow(context)
+        if (granted) BackgroundWork.refreshNow(context)
         if (!granted && settingsIfDenied) openSettings()
         settingsIfDenied = false
     }

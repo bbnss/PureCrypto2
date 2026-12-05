@@ -12,21 +12,36 @@ import com.bbnss.purecrypto2.domain.model.QuoteCurrency
 import com.bbnss.purecrypto2.domain.portfolio.PortfolioCalculator
 import com.bbnss.purecrypto2.notify.BriefingData
 import com.bbnss.purecrypto2.notify.Notifier
+import com.bbnss.purecrypto2.widget.Widgets
 import kotlinx.coroutines.flow.first
 
 private val Context.container: AppContainer get() = (applicationContext as SpeculaApp).container
 
 /**
- * Periodic background check: refreshes the quotes the alerts need and notifies the ones that
- * fire. Only scheduled while at least one alert is on.
+ * Periodic background work, scheduled only while an alert is on or a widget is placed: refreshes
+ * the quotes widgets and alerts need, notifies the alerts that fire, redraws the widgets.
  */
-class AlertCheckWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
+class RefreshWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
         val c = applicationContext.container
+        val force = inputData.getBoolean(KEY_FORCE, false)
+        val widgets = Widgets.count(applicationContext) > 0
+        if (widgets) {
+            attempt {
+                val ids = Widgets.coinsToRefresh(applicationContext)
+                c.market.ensureCoins(c.settings.current().currency, ids, maxAgeMillis = if (force) 0 else REFETCH_AFTER_MILLIS)
+            }
+        }
+        checkAlerts(c)
+        if (widgets) attempt { Widgets.updateAll(applicationContext) }
+        return Result.success()
+    }
+
+    private suspend fun checkAlerts(c: AppContainer) {
         // An alert that fires while notifications are off would switch itself off unseen: keep it waiting.
-        if (!Notifier.canNotify(applicationContext, Notifier.CHANNEL_ALERTS)) return Result.success()
+        if (!Notifier.canNotify(applicationContext, Notifier.CHANNEL_ALERTS)) return
         val alerts = c.alerts.enabled()
-        if (alerts.isEmpty()) return Result.success()
+        if (alerts.isEmpty()) return
         val now = System.currentTimeMillis()
         val quotes = mutableMapOf<Pair<String, QuoteCurrency>, MarketCoin>()
         for ((currency, group) in alerts.groupBy { it.currency }) {
@@ -43,10 +58,10 @@ class AlertCheckWorker(context: Context, params: WorkerParameters) : CoroutineWo
             // Edited or deleted while we were fetching: drop the stale result, notify nothing.
             if (c.alerts.recordCheck(alert)) triggers[alert.id]?.let { Notifier.notifyAlert(applicationContext, it) }
         }
-        return Result.success()
     }
 
     companion object {
+        const val KEY_FORCE = "force"
         const val REFETCH_AFTER_MILLIS = 3 * 60_000L
         const val MAX_QUOTE_AGE_MILLIS = 20 * 60_000L
     }

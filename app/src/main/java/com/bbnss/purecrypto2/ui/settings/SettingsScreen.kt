@@ -43,6 +43,8 @@ import com.bbnss.purecrypto2.ui.common.LocalNotificationAccess
 import com.bbnss.purecrypto2.ui.common.currentLocale
 import com.bbnss.purecrypto2.ui.icons.AppIcons
 import com.bbnss.purecrypto2.ui.market.currencyLabel
+import com.bbnss.purecrypto2.widget.WidgetKind
+import com.bbnss.purecrypto2.widget.Widgets
 import java.text.DateFormat
 import java.util.Calendar
 
@@ -60,6 +62,7 @@ fun SettingsScreen(
     var dialog by rememberSaveable { mutableStateOf<SettingsDialog?>(null) }
     val s = settings ?: return
     val notifications = LocalNotificationAccess.current
+    val context = LocalContext.current
 
     AppScaffold(stringResource(R.string.nav_settings)) { padding ->
         Column(Modifier.padding(padding).verticalScroll(rememberScrollState()).padding(bottom = 16.dp)) {
@@ -85,7 +88,14 @@ fun SettingsScreen(
             if (s.briefingEnabled) {
                 ClickItem(stringResource(R.string.settings_briefing_time), timeLabel(s.briefingMinutes)) { dialog = SettingsDialog.BRIEFING_TIME }
             }
-            ClickItem(stringResource(R.string.settings_background), backgroundLabel(s.backgroundIntervalMin)) { dialog = SettingsDialog.BACKGROUND }
+            ClickItem(stringResource(R.string.settings_background), stringResource(R.string.settings_background_summary, s.backgroundIntervalMin)) { dialog = SettingsDialog.BACKGROUND }
+
+            if (Widgets.canPin(context)) {
+                SectionTitle(stringResource(R.string.settings_section_widgets))
+                WidgetKind.entries.forEach { kind ->
+                    AddItem(widgetLabel(kind), widgetDescription(kind)) { Widgets.requestPin(context, kind) }
+                }
+            }
 
             SectionTitle(stringResource(R.string.settings_section_look))
             ClickItem(stringResource(R.string.settings_theme), themeLabel(s.themeMode)) { dialog = SettingsDialog.THEME }
@@ -175,6 +185,35 @@ private fun TimeDialog(title: String, minutes: Int, onConfirm: (Int) -> Unit, on
         text = { TimePicker(state) },
         confirmButton = { TextButton(onClick = { onConfirm(state.hour * 60 + state.minute) }) { Text(stringResource(R.string.action_ok)) } },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } },
+    )
+}
+
+@Composable
+private fun widgetLabel(kind: WidgetKind) = stringResource(
+    when (kind) {
+        WidgetKind.COIN -> R.string.widget_coin_label
+        WidgetKind.WATCHLIST -> R.string.widget_watchlist_label
+        WidgetKind.PORTFOLIO -> R.string.widget_portfolio_label
+    },
+)
+
+@Composable
+private fun widgetDescription(kind: WidgetKind) = stringResource(
+    when (kind) {
+        WidgetKind.COIN -> R.string.widget_coin_description
+        WidgetKind.WATCHLIST -> R.string.widget_watchlist_description
+        WidgetKind.PORTFOLIO -> R.string.widget_portfolio_description
+    },
+)
+
+@Composable
+private fun AddItem(title: String, summary: String, onClick: () -> Unit) {
+    val action = stringResource(R.string.widget_add)
+    ListItem(
+        headlineContent = { Text(title) },
+        supportingContent = { Text(summary) },
+        trailingContent = { Icon(AppIcons.Add, contentDescription = null) },
+        modifier = Modifier.clickable(onClickLabel = action, onClick = onClick),
     )
 }
 

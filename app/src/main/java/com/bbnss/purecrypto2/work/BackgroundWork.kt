@@ -13,10 +13,12 @@ import com.bbnss.purecrypto2.domain.briefing.BriefingSchedule
 import kotlinx.coroutines.flow.first
 import java.util.concurrent.TimeUnit
 
-/** Schedules the background work; nothing runs unless alerts or the briefing are on. */
+/** Schedules the background work; nothing runs unless alerts, widgets or the briefing are on. */
 object BackgroundWork {
-    private const val ALERTS = "alert-check"
-    private const val ALERTS_NOW = "alert-check-now"
+    private const val REFRESH = "refresh"
+    private const val REFRESH_NOW = "refresh-now"
+    /** Name used by early v2 builds, before widgets: cancelled so it doesn't run twice. */
+    private const val LEGACY_ALERTS = "alert-check"
     private const val BRIEFING = "briefing"
     private const val BRIEFING_NOW = "briefing-now"
 
@@ -24,17 +26,18 @@ object BackgroundWork {
 
     private fun briefingTag(minutes: Int) = "briefing-at-$minutes"
 
-    fun syncAlerts(context: Context, active: Boolean, intervalMinutes: Int) {
+    fun syncRefresh(context: Context, active: Boolean, intervalMinutes: Int) {
         val work = WorkManager.getInstance(context)
+        work.cancelUniqueWork(LEGACY_ALERTS)
         if (!active) {
-            work.cancelUniqueWork(ALERTS)
+            work.cancelUniqueWork(REFRESH)
             return
         }
-        val request = PeriodicWorkRequestBuilder<AlertCheckWorker>(intervalMinutes.coerceAtLeast(15).toLong(), TimeUnit.MINUTES)
+        val request = PeriodicWorkRequestBuilder<RefreshWorker>(intervalMinutes.coerceAtLeast(15).toLong(), TimeUnit.MINUTES)
             .setConstraints(online)
             .build()
         // UPDATE keeps the current timing and only applies a changed interval.
-        work.enqueueUniquePeriodicWork(ALERTS, ExistingPeriodicWorkPolicy.UPDATE, request)
+        work.enqueueUniquePeriodicWork(REFRESH, ExistingPeriodicWorkPolicy.UPDATE, request)
     }
 
     suspend fun syncBriefing(context: Context, enabled: Boolean, minutes: Int) {
@@ -65,10 +68,13 @@ object BackgroundWork {
         WorkManager.getInstance(context).enqueueUniqueWork(BRIEFING, policy, request)
     }
 
-    /** Developer tools: run the alert check right away. */
-    fun checkAlertsNow(context: Context) {
-        val request = OneTimeWorkRequestBuilder<AlertCheckWorker>().build()
-        WorkManager.getInstance(context).enqueueUniqueWork(ALERTS_NOW, ExistingWorkPolicy.REPLACE, request)
+    /** Refresh widgets and check alerts right away (widget button, permission just granted, debug). */
+    fun refreshNow(context: Context) {
+        val request = OneTimeWorkRequestBuilder<RefreshWorker>()
+            .setConstraints(online)
+            .setInputData(workDataOf(RefreshWorker.KEY_FORCE to true))
+            .build()
+        WorkManager.getInstance(context).enqueueUniqueWork(REFRESH_NOW, ExistingWorkPolicy.REPLACE, request)
     }
 
     /** Developer tools: send a briefing now without touching the daily schedule. */

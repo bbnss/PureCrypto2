@@ -75,7 +75,7 @@ object Notifier {
             .setStyle(NotificationCompat.BigTextStyle().bigText(text))
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setAutoCancel(true)
-            .setContentIntent(openIntent(context, alert.id.toInt(), alert.coinId, alert.symbol, alert.name))
+            .setContentIntent(pendingIntent(context, alert.id.toInt(), MainActivity.coinIntent(context, alert.coinId, alert.symbol, alert.name)))
             .build()
         post(context, CHANNEL_ALERTS, ALERT_ID_BASE + alert.id.toInt(), notification)
     }
@@ -104,7 +104,7 @@ object Notifier {
             .setContentText(lines.take(2).joinToString(" · "))
             .setStyle(NotificationCompat.BigTextStyle().bigText(lines.joinToString("\n")))
             .setAutoCancel(true)
-            .setContentIntent(openIntent(context, 0, null, null, null))
+            .setContentIntent(pendingIntent(context, 0, MainActivity.tabIntent(context, MainActivity.TAB_MARKET)))
             .build()
         post(context, CHANNEL_BRIEFING, BRIEFING_ID, notification)
         return true
@@ -119,16 +119,6 @@ object Notifier {
         }
     }
 
-    /** Opens the app, on the coin's page when [coinId] is given. */
-    private fun openIntent(context: Context, requestCode: Int, coinId: String?, symbol: String?, name: String?): PendingIntent {
-        val intent = Intent(context, MainActivity::class.java).apply {
-            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
-            if (coinId != null) {
-                putExtra(MainActivity.EXTRA_COIN_ID, coinId)
-                putExtra(MainActivity.EXTRA_COIN_SYMBOL, symbol)
-                putExtra(MainActivity.EXTRA_COIN_NAME, name)
-            }
-        }
-        return PendingIntent.getActivity(context, requestCode, intent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
-    }
+    private fun pendingIntent(context: Context, requestCode: Int, intent: Intent): PendingIntent =
+        PendingIntent.getActivity(context, requestCode, intent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
 }

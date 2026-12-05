@@ -304,10 +304,27 @@
     <string name="settings_briefing_summary">Ogni giorno alle %1$s: preferiti, portfolio e umore del mercato</string>
     <string name="settings_briefing_off">Un riepilogo quotidiano di preferiti, portfolio e umore del mercato</string>
     <string name="settings_briefing_time">Orario del riepilogo</string>
-    <string name="settings_background">Controllo degli avvisi</string>
+    <string name="settings_background">Aggiornamento in background</string>
+    <string name="settings_background_summary">Circa ogni %1$d min, per avvisi e widget</string>
     <string name="background_every_min">Circa ogni %1$d min</string>
     <string name="settings_notifications_off">Le notifiche di Specula sono disattivate</string>
     <string name="settings_notifications_off_summary">Tocca per aprire le impostazioni di sistema</string>
+
+    <!-- Widget -->
+    <string name="widget_coin_label">Prezzo crypto</string>
+    <string name="widget_coin_description">Prezzo e variazione 24h di una crypto a scelta</string>
+    <string name="widget_watchlist_label">Preferiti</string>
+    <string name="widget_watchlist_description">Le tue crypto preferite, o le prime del mercato se non ne hai</string>
+    <string name="widget_portfolio_label">Portfolio</string>
+    <string name="widget_portfolio_description">Valore totale e variazione 24h</string>
+    <string name="widget_title_favorites">Preferiti</string>
+    <string name="widget_title_market">Top crypto</string>
+    <string name="widget_updated">Aggiornato alle %1$s</string>
+    <string name="widget_no_data">Ancora nessun prezzo. Apri Specula una volta con la connessione attiva.</string>
+    <string name="widget_portfolio_empty">Aggiungi una transazione in Specula</string>
+    <string name="settings_section_widgets">Widget sulla Home</string>
+    <string name="widget_add">Aggiungi alla schermata Home</string>
+    <string name="widget_choose_coin">Crypto del widget</string>
 
     <!-- Accessibilità -->
     <string name="a11y_back">Indietro</string>

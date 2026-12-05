@@ -1,6 +1,7 @@
 package com.bbnss.purecrypto2
 
 import android.graphics.Color
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -12,15 +13,20 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.bbnss.purecrypto2.core.attempt
 import com.bbnss.purecrypto2.ui.navigation.CoinRoute
+import com.bbnss.purecrypto2.ui.navigation.MarketRoute
+import com.bbnss.purecrypto2.ui.navigation.PortfolioRoute
+import com.bbnss.purecrypto2.widget.Widgets
+import kotlinx.coroutines.launch
 import com.bbnss.purecrypto2.ui.navigation.SpeculaNavHost
 import kotlinx.coroutines.flow.MutableStateFlow
 import com.bbnss.purecrypto2.ui.theme.SpeculaTheme
 import com.bbnss.purecrypto2.ui.theme.isAppInDarkTheme
 
 class MainActivity : ComponentActivity() {
-    /** A coin to open, from a notification tap. */
-    private val openCoin = MutableStateFlow<CoinRoute?>(null)
+    /** Where a notification or widget tap asked to go: a CoinRoute or a top-level route. */
+    private val pending = MutableStateFlow<Any?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
@@ -42,9 +48,9 @@ class MainActivity : ComponentActivity() {
                 onDispose {}
             }
             SpeculaTheme(s.themeMode, s.dynamicColor) {
-                val coin by openCoin.collectAsStateWithLifecycle()
+                val destination by pending.collectAsStateWithLifecycle()
                 Surface(color = MaterialTheme.colorScheme.background) {
-                    SpeculaNavHost(pendingCoin = coin, onCoinOpened = { openCoin.value = null })
+                    SpeculaNavHost(pending = destination, onPendingHandled = { pending.value = null })
                 }
             }
         }
@@ -55,15 +61,43 @@ class MainActivity : ComponentActivity() {
         handleIntent(intent)
     }
 
+    override fun onStop() {
+        super.onStop()
+        // Leaving the app: let the widgets show what the user just saw.
+        if (!isChangingConfigurations && Widgets.count(this) > 0) {
+            val app = application as SpeculaApp
+            app.container.appScope.launch { attempt { Widgets.updateAll(app) } }
+        }
+    }
+
     private fun handleIntent(intent: Intent?) {
-        val id = intent?.getStringExtra(EXTRA_COIN_ID) ?: return
-        openCoin.value = CoinRoute(id, intent.getStringExtra(EXTRA_COIN_SYMBOL).orEmpty(), intent.getStringExtra(EXTRA_COIN_NAME).orEmpty())
+        intent ?: return
+        val id = intent.getStringExtra(EXTRA_COIN_ID)
+        pending.value = when {
+            id != null -> CoinRoute(id, intent.getStringExtra(EXTRA_COIN_SYMBOL).orEmpty(), intent.getStringExtra(EXTRA_COIN_NAME).orEmpty())
+            intent.getStringExtra(EXTRA_TAB) == TAB_PORTFOLIO -> PortfolioRoute
+            intent.getStringExtra(EXTRA_TAB) == TAB_MARKET -> MarketRoute
+            else -> return
+        }
     }
 
     companion object {
-        const val EXTRA_COIN_ID = "com.bbnss.purecrypto2.extra.COIN_ID"
-        const val EXTRA_COIN_SYMBOL = "com.bbnss.purecrypto2.extra.COIN_SYMBOL"
-        const val EXTRA_COIN_NAME = "com.bbnss.purecrypto2.extra.COIN_NAME"
+        private const val EXTRA_COIN_ID = "com.bbnss.purecrypto2.extra.COIN_ID"
+        private const val EXTRA_COIN_SYMBOL = "com.bbnss.purecrypto2.extra.COIN_SYMBOL"
+        private const val EXTRA_COIN_NAME = "com.bbnss.purecrypto2.extra.COIN_NAME"
+        private const val EXTRA_TAB = "com.bbnss.purecrypto2.extra.TAB"
+        const val TAB_MARKET = "market"
+        const val TAB_PORTFOLIO = "portfolio"
+
+        /** Opens the app on a coin's page (from notifications and widgets). */
+        fun coinIntent(context: Context, id: String, symbol: String, name: String): Intent =
+            launchIntent(context).putExtra(EXTRA_COIN_ID, id).putExtra(EXTRA_COIN_SYMBOL, symbol).putExtra(EXTRA_COIN_NAME, name)
+
+        /** Opens the app on a main tab. */
+        fun tabIntent(context: Context, tab: String): Intent = launchIntent(context).putExtra(EXTRA_TAB, tab)
+
+        private fun launchIntent(context: Context) = Intent(context, MainActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP)
 
         // Same scrims as the AndroidX defaults, used with 3-button navigation.
         private val LIGHT_SCRIM = Color.argb(0xE6, 0xFF, 0xFF, 0xFF)

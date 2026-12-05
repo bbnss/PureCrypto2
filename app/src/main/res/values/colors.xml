@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="window_background">#FFF8FAFA</color>
+    <!-- Widget previews in the launcher's picker -->
+    <color name="widget_preview_background">#FFF1F4F3</color>
+    <color name="widget_preview_text">#FF191C1B</color>
+    <color name="widget_preview_muted">#FF5F6368</color>
+    <color name="widget_preview_up">#FF137333</color>
+    <color name="widget_preview_down">#FFC5221F</color>
+    <color name="widget_preview_accent">#FF006C4E</color>
 </resources>

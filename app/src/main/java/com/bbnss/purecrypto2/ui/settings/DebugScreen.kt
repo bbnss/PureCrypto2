@@ -48,7 +48,7 @@ fun DebugScreen(onBack: () -> Unit, vm: SettingsViewModel = viewModel(factory = 
             }
             SectionTitle(stringResource(R.string.debug_background))
             Button(
-                onClick = { notifications.request(); BackgroundWork.checkAlertsNow(context) },
+                onClick = { notifications.request(); BackgroundWork.refreshNow(context) },
                 modifier = Modifier.padding(horizontal = 16.dp),
             ) { Text(stringResource(R.string.debug_check_alerts)) }
             Button(

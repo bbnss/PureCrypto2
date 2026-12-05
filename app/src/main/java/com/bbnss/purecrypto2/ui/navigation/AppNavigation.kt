@@ -77,15 +77,21 @@ private enum class TopLevel(val route: Any, val icon: ImageVector, @StringRes va
 }
 
 @Composable
-fun SpeculaNavHost(pendingCoin: CoinRoute? = null, onCoinOpened: () -> Unit = {}) {
+fun SpeculaNavHost(pending: Any? = null, onPendingHandled: () -> Unit = {}) {
     val nav = rememberNavController()
     val notifications = rememberNotificationAccess()
-    // A coin to show from a notification tap.
-    LaunchedEffect(pendingCoin) {
-        if (pendingCoin != null) {
-            nav.navigate(pendingCoin) { launchSingleTop = true }
-            onCoinOpened()
+    // From a notification or widget tap: a coin's page, or a main tab.
+    LaunchedEffect(pending) {
+        when (pending) {
+            null -> return@LaunchedEffect
+            is CoinRoute -> nav.navigate(pending)
+            else -> nav.navigate(pending) {
+                popUpTo(nav.graph.findStartDestination().id) { saveState = true }
+                launchSingleTop = true
+                restoreState = true
+            }
         }
+        onPendingHandled()
     }
     val backStack by nav.currentBackStackEntryAsState()
     val destination = backStack?.destination
