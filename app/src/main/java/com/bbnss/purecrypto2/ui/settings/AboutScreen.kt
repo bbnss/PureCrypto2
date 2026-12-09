@@ -30,7 +30,7 @@ import com.bbnss.purecrypto2.R
 import com.bbnss.purecrypto2.ui.common.AppScaffold
 
 object Links {
-    const val SOURCE = "https://github.com/bbnss/PureCrypto2"
+    const val SOURCE = "https://github.com/bbnss/Specula"
     const val ISSUES = "$SOURCE/issues"
     const val PRIVACY = "$SOURCE/blob/master/PRIVACY.md"
     const val LICENSE = "https://www.gnu.org/licenses/gpl-3.0.html"

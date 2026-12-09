@@ -60,7 +60,7 @@ Changes to this policy are published in this file, with a new date above. The hi
 
 ## Contact
 
-Open an issue at <https://github.com/bbnss/PureCrypto2/issues>.
+Open an issue at <https://github.com/bbnss/Specula/issues>.
 
 ---
 
@@ -124,4 +124,4 @@ Le modifiche a questa informativa vengono pubblicate in questo file, con una nuo
 
 ## Contatti
 
-Apri una segnalazione su <https://github.com/bbnss/PureCrypto2/issues>.
+Apri una segnalazione su <https://github.com/bbnss/Specula/issues>.

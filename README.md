@@ -28,7 +28,7 @@ No account, no ads, no tracking. Your favourites, portfolio and alerts stay on y
 
 ## Download
 
-Get it on Google Play, or download the APK from [Releases](https://github.com/bbnss/PureCrypto2/releases). Both are signed with the same key, so you can update one with the other.
+Get it on Google Play, or download the APK from [Releases](https://github.com/bbnss/Specula/releases). Both are signed with the same key, so you can update one with the other.
 
 <a href="https://play.google.com/store/apps/details?id=com.bbnss.purecrypto2">
   <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="180"/>
